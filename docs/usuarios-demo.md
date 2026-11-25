@@ -57,6 +57,7 @@ cierre automático y las alertas del dashboard.
 | Cristina Bravo (baja) | `20000901D` | `1234` |
 | Óscar Peña (baja) | `20000902X` | `1234` |
 
-El `DemoSeeder` también siembra ~30 días de histórico realista (turnos partidos,
-pausas, ausencias), actividad de hoy (turnos abiertos, alguno que supera el
-máximo, jornadas cerradas) y trabajadores sin fichar, para poblar el panel.
+El `DemoSeeder` también siembra el histórico de todo el año en curso, del 1 de
+enero a ayer (turnos partidos, pausas, festivos, vacaciones, bajas y permisos), actividad de
+hoy (turnos abiertos, alguno que supera el máximo, jornadas cerradas) y
+trabajadores sin fichar, para poblar el panel.
