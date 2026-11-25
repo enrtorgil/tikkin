@@ -25,6 +25,14 @@ class ClockHistoryTest extends TestCase
         $this->get('/clock/history')->assertRedirect(route('login'));
     }
 
+    public function test_the_logo_links_back_to_the_clock_page(): void
+    {
+        $this->actingAs($this->worker)
+            ->get('/clock/history')
+            ->assertOk()
+            ->assertSee('<a href="'.route('clock.show').'" class="focus:outline-none">', false);
+    }
+
     public function test_worker_sees_only_their_own_entries_of_the_current_month(): void
     {
         TimeEntry::factory()->for($this->worker)->create([

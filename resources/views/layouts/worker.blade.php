@@ -21,7 +21,9 @@
 
 <main class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 py-5 lg:max-w-4xl">
     <div class="mb-6 flex items-center justify-between gap-3">
-        @include('partials.logo', ['compact' => true])
+        <a href="{{ route('clock.show') }}" class="focus:outline-none">
+            @include('partials.logo', ['compact' => true])
+        </a>
         <div class="flex items-center gap-1">
             @include('partials.theme-toggle')
             @include('partials.lang-dropdown')
