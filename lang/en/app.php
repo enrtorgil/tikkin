@@ -106,11 +106,11 @@ return [
         'tagline_accent' => 'simple and clear.',
         'bullet_clock' => 'Clock in and out with a single tap.',
         'bullet_reports' => 'Your team’s hours and reports, always up to date.',
-        'brand_suffix' => 'Time tracking',
     ],
 
     'clock' => [
         'title' => 'Clock in',
+        'tagline' => 'Time tracking you can trust',
         'greeting' => 'Hi, :name',
         'clocked_in' => 'Shift in progress',
         'not_clocked_in' => 'Off shift',
@@ -353,7 +353,7 @@ return [
         'features' => 'Application features',
         'features_hint' => 'Disabled features disappear from the worker interface and their logic no longer applies.',
         'brand_palette' => 'App colour',
-        'brand_palette_hint' => 'Tints buttons, links, logo and icon across the app, including the sign-in screen.',
+        'brand_palette_hint' => 'Tints buttons, links, the app name and the icon, including the sign-in screen.',
         'palettes' => [
             'orange' => 'Orange',
             'amber' => 'Amber',

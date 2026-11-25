@@ -106,11 +106,11 @@ return [
         'tagline_accent' => 'semplice e chiara.',
         'bullet_clock' => 'Timbra entrata e uscita con un solo tocco.',
         'bullet_reports' => 'Ore e report della tua squadra, sempre aggiornati.',
-        'brand_suffix' => 'Rilevazione presenze',
     ],
 
     'clock' => [
         'title' => 'Timbra',
+        'tagline' => 'La tua rilevazione presenze di fiducia',
         'greeting' => 'Ciao, :name',
         'clocked_in' => 'Turno in corso',
         'not_clocked_in' => 'Fuori turno',
@@ -353,7 +353,7 @@ return [
         'features' => 'Opzioni dell’applicazione',
         'features_hint' => 'Le opzioni disattivate spariscono dall’interfaccia del dipendente e la loro logica smette di applicarsi.',
         'brand_palette' => 'Colore dell’applicazione',
-        'brand_palette_hint' => 'Colora pulsanti, link, logo e icona in tutta l’app, anche nella schermata di accesso.',
+        'brand_palette_hint' => 'Colora pulsanti, link, nome dell’app e icona, anche nella schermata di accesso.',
         'palettes' => [
             'orange' => 'Arancione',
             'amber' => 'Ambra',

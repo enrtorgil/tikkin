@@ -106,11 +106,11 @@ return [
         'tagline_accent' => 'simple et clair.',
         'bullet_clock' => 'Pointez l’entrée et la sortie en un seul geste.',
         'bullet_reports' => 'Les heures et les rapports de votre équipe, toujours à jour.',
-        'brand_suffix' => 'Suivi du temps de travail',
     ],
 
     'clock' => [
         'title' => 'Pointer',
+        'tagline' => 'Votre suivi du temps en toute confiance',
         'greeting' => 'Bonjour, :name',
         'clocked_in' => 'Poste en cours',
         'not_clocked_in' => 'Pas en poste',
@@ -353,7 +353,7 @@ return [
         'features' => 'Options de l’application',
         'features_hint' => 'Les options désactivées disparaissent de l’interface du salarié et leur logique cesse de s’appliquer.',
         'brand_palette' => 'Couleur de l’application',
-        'brand_palette_hint' => 'Colore les boutons, les liens, le logo et l’icône dans toute l’app, y compris sur l’écran de connexion.',
+        'brand_palette_hint' => 'Colore les boutons, les liens, le nom de l’app et l’icône, y compris sur l’écran de connexion.',
         'palettes' => [
             'orange' => 'Orange',
             'amber' => 'Ambre',

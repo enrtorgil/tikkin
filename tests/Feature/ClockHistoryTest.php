@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Setting;
 use App\Models\TimeEntry;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -31,6 +32,19 @@ class ClockHistoryTest extends TestCase
             ->get('/clock/history')
             ->assertOk()
             ->assertSee('<a href="'.route('clock.show').'" class="focus:outline-none">', false);
+    }
+
+    /** El trabajador ve el nombre de la app con su lema, no el de la empresa. */
+    public function test_the_brand_shows_the_app_name_with_its_tagline(): void
+    {
+        Setting::set('company_name', 'Empresa Demo S.L.');
+
+        $this->actingAs($this->worker)
+            ->get('/clock/history')
+            ->assertOk()
+            ->assertSee('Tikk<span class="brand-in', false)
+            ->assertSee(__('app.clock.tagline'))
+            ->assertDontSee('Empresa Demo S.L.');
     }
 
     public function test_worker_sees_only_their_own_entries_of_the_current_month(): void

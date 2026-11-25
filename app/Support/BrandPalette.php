@@ -149,30 +149,32 @@ class BrandPalette
     }
 
     /**
-     * La marca: una «T» en un lienzo de 64×64. Se guarda como vértices de un polígono,
-     * y no como trazado SVG, para poder dibujarla también fuera de un SVG.
+     * El icono: un check centrado en un lienzo de 64×64, con trazo grueso para que se
+     * lea a 16 px. Solo se usa como favicon; dentro de la app la marca es el nombre.
+     * Se guarda como vértices de un polígono, y no como trazado SVG, para poder
+     * dibujarlo también fuera de un SVG.
      *
      * @var list<array{int, int}>
      */
-    public const MARK = [[18, 17], [46, 17], [39, 25], [36, 25], [36, 48], [28, 48], [28, 25], [18, 25]];
+    public const MARK = [[6, 35], [14, 27], [24, 37], [50, 11], [58, 19], [24, 53]];
 
     public static function markPath(): string
     {
         return 'M'.implode('L', array_map(fn (array $point) => $point[0].' '.$point[1], self::MARK)).'Z';
     }
 
-    /** Icono cuadrado: el degradado de la paleta con la marca en blanco. */
+    /**
+     * El check en el color de la paleta, sin fondo. Con el navegador en oscuro usa
+     * un tono más claro para que no se pierda sobre la pestaña.
+     */
     public static function faviconSvg(?string $key = null): string
     {
         $shades = self::shades($key);
 
         return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-            .'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-            .'<stop offset="0" stop-color="'.$shades['400'].'"/>'
-            .'<stop offset="1" stop-color="'.$shades['700'].'"/>'
-            .'</linearGradient></defs>'
-            .'<rect width="64" height="64" rx="14" fill="url(#g)"/>'
-            .'<path d="'.self::markPath().'" fill="#fff"/>'
+            .'<style>path{fill:'.$shades['600'].'}'
+            .'@media (prefers-color-scheme:dark){path{fill:'.$shades['400'].'}}</style>'
+            .'<path d="'.self::markPath().'"/>'
             .'</svg>';
     }
 

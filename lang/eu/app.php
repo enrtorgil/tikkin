@@ -106,11 +106,11 @@ return [
         'tagline_accent' => 'erraza eta argia.',
         'bullet_clock' => 'Fitxatu sarrera eta irteera ukitu bakar batez.',
         'bullet_reports' => 'Zure taldearen orduak eta txostenak, beti egunean.',
-        'brand_suffix' => 'Ordutegi-kontrola',
     ],
 
     'clock' => [
         'title' => 'Fitxatu',
+        'tagline' => 'Zure ordutegi-kontrol fidagarria',
         'greeting' => 'Kaixo, :name',
         'clocked_in' => 'Txanda martxan',
         'not_clocked_in' => 'Txandatik kanpo',
@@ -353,7 +353,7 @@ return [
         'features' => 'Aplikazioaren aukerak',
         'features_hint' => 'Desaktibatutako aukerak langilearen interfazetik desagertzen dira eta haien logika aplikatzeari uzten diote.',
         'brand_palette' => 'Aplikazioaren kolorea',
-        'brand_palette_hint' => 'Botoiak, estekak, logoa eta ikonoa koloreztatzen ditu aplikazio osoan, baita sarbide-pantailan ere.',
+        'brand_palette_hint' => 'Botoiak, estekak, aplikazioaren izena eta ikonoa koloreztatzen ditu, baita sarbide-pantailan ere.',
         'palettes' => [
             'orange' => 'Laranja',
             'amber' => 'Anbar',

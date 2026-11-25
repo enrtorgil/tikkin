@@ -106,11 +106,11 @@ return [
         'tagline_accent' => 'sinxelo e claro.',
         'bullet_clock' => 'Ficha a entrada e a saída cun só toque.',
         'bullet_reports' => 'Horas e informes do teu equipo, sempre ao día.',
-        'brand_suffix' => 'Control horario',
     ],
 
     'clock' => [
         'title' => 'Fichar',
+        'tagline' => 'O teu control horario de confianza',
         'greeting' => 'Ola, :name',
         'clocked_in' => 'Quenda en curso',
         'not_clocked_in' => 'Fóra de quenda',
@@ -353,7 +353,7 @@ return [
         'features' => 'Opcións da aplicación',
         'features_hint' => 'As opcións desactivadas desaparecen da interface do traballador e a súa lóxica deixa de aplicarse.',
         'brand_palette' => 'Cor da aplicación',
-        'brand_palette_hint' => 'Tingue botóns, ligazóns, logotipo e icona en toda a app, tamén na pantalla de acceso.',
+        'brand_palette_hint' => 'Tingue botóns, ligazóns, o nome da app e a icona, tamén na pantalla de acceso.',
         'palettes' => [
             'orange' => 'Laranxa',
             'amber' => 'Ámbar',

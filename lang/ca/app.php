@@ -106,11 +106,11 @@ return [
         'tagline_accent' => 'senzill i clar.',
         'bullet_clock' => 'Fitxa l’entrada i la sortida amb un sol toc.',
         'bullet_reports' => 'Hores i informes del teu equip, sempre al dia.',
-        'brand_suffix' => 'Control horari',
     ],
 
     'clock' => [
         'title' => 'Fitxar',
+        'tagline' => 'El teu control horari de confiança',
         'greeting' => 'Hola, :name',
         'clocked_in' => 'Torn en curs',
         'not_clocked_in' => 'Fora de torn',
@@ -353,7 +353,7 @@ return [
         'features' => 'Opcions de l’aplicació',
         'features_hint' => 'Les opcions desactivades desapareixen de la interfície del treballador i la seva lògica deixa d’aplicar-se.',
         'brand_palette' => 'Color de l’aplicació',
-        'brand_palette_hint' => 'Tenyeix botons, enllaços, logotip i icona a tota l’app, també a la pantalla d’accés.',
+        'brand_palette_hint' => 'Tenyeix botons, enllaços, el nom de l’app i la icona, també a la pantalla d’accés.',
         'palettes' => [
             'orange' => 'Taronja',
             'amber' => 'Ambre',

@@ -39,7 +39,7 @@
 
     <div class="flex h-16 shrink-0 items-center justify-between px-5">
         <a href="{{ route('panel.dashboard') }}" class="focus:outline-none">
-            @include('partials.logo', ['compact' => true])
+            @include('partials.logo')
         </a>
         <button type="button" data-sidebar-toggle aria-label="{{ __('app.nav.close_menu') }}"
                 class="rounded-lg p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-white/5 dark:hover:text-white lg:hidden">
@@ -176,17 +176,21 @@
             </svg>
         </button>
         <a href="{{ route('panel.dashboard') }}" class="focus:outline-none">
-            @include('partials.logo', ['compact' => true])
+            @include('partials.logo')
         </a>
     </div>
     @include('partials.theme-toggle')
 </header>
 
 <div class="lg:pl-72">
-    {{-- Utilidades: tema e idioma (escritorio; en móvil van en topbar y menú) --}}
-    <div class="mx-auto hidden max-w-[1720px] items-center justify-end gap-2 px-4 pt-4 sm:px-6 lg:flex lg:px-8">
-        @include('partials.theme-toggle')
-        @include('partials.lang-dropdown')
+    {{-- Utilidades (escritorio; en móvil van en topbar y menú): a la izquierda la
+         empresa que se gestiona, a la derecha tema e idioma. --}}
+    <div class="mx-auto hidden max-w-[1720px] items-center justify-between gap-4 px-4 pt-4 sm:px-6 lg:flex lg:px-8">
+        <p class="min-w-0 truncate text-sm font-medium text-neutral-500 dark:text-neutral-400">{{ \App\Models\Setting::get('company_name') }}</p>
+        <div class="flex shrink-0 items-center gap-2">
+            @include('partials.theme-toggle')
+            @include('partials.lang-dropdown')
+        </div>
     </div>
 
     <main class="mx-auto max-w-[1720px] px-4 py-6 sm:px-6 lg:px-8 lg:pt-3">

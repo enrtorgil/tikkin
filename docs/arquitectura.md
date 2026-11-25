@@ -205,6 +205,12 @@ El **saldo se calcula a cierre del último día completo**: la jornada en curso 
   color con lo que haya debajo, dejando un halo claro (pasó con Francia). Se pintan
   bandas contiguas —o polígonos, como en Galicia— para que cada esquina lleve su
   color y funda contra el fondo de la página.
+- **Marca**: dentro de la app es solo el nombre (`partials/logo.blade.php`, «Tikk» +
+  «in» en el color de la paleta), sin icono, y no lo sustituye el nombre de la empresa,
+  que va arriba a la izquierda en el panel. En la vista del trabajador lleva el lema
+  (`app.clock.tagline`). El icono es un check (`BrandPalette::MARK`) y solo se usa
+  como favicon: el SVG en línea sigue la paleta elegida y los ficheros de `public/`
+  se regeneran con `php artisan brand:icons`.
 - **Tema claro/oscuro**: clase `dark` en `<html>`, script anti-FOUC en el `<head>`,
   toggle persistido en `localStorage`.
 - **CSS**: Tailwind en `resources/css/app.css` → compilado a `public/css/app.css`

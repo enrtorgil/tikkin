@@ -106,11 +106,11 @@ return [
         'tagline_accent' => 'simplă și clară.',
         'bullet_clock' => 'Pontează intrarea și ieșirea dintr-o singură atingere.',
         'bullet_reports' => 'Orele și rapoartele echipei tale, mereu la zi.',
-        'brand_suffix' => 'Evidența timpului de lucru',
     ],
 
     'clock' => [
         'title' => 'Pontează',
+        'tagline' => 'Pontajul tău de încredere',
         'greeting' => 'Bună, :name',
         'clocked_in' => 'Tură în desfășurare',
         'not_clocked_in' => 'În afara turei',
@@ -353,7 +353,7 @@ return [
         'features' => 'Opțiunile aplicației',
         'features_hint' => 'Opțiunile dezactivate dispar din interfața angajatului, iar logica lor nu se mai aplică.',
         'brand_palette' => 'Culoarea aplicației',
-        'brand_palette_hint' => 'Colorează butoanele, linkurile, logoul și pictograma din toată aplicația, inclusiv ecranul de autentificare.',
+        'brand_palette_hint' => 'Colorează butoanele, linkurile, numele aplicației și pictograma, inclusiv ecranul de autentificare.',
         'palettes' => [
             'orange' => 'Portocaliu',
             'amber' => 'Chihlimbar',

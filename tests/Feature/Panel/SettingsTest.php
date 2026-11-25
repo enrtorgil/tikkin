@@ -165,12 +165,12 @@ class SettingsTest extends TestCase
     {
         Setting::set('brand_palette', 'green');
 
-        $green = BrandPalette::PALETTES['green']['400'];
+        $green = BrandPalette::PALETTES['green']['600'];
 
         $this->get('/login')
             ->assertOk()
             ->assertSee('data:image/svg+xml,'.rawurlencode('<svg'), false)
-            ->assertSee(rawurlencode('stop-color="'.$green.'"'), false);
+            ->assertSee(rawurlencode('path{fill:'.$green.'}'), false);
     }
 
     public function test_invalid_values_are_rejected(): void

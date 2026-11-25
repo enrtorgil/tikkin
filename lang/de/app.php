@@ -106,11 +106,11 @@ return [
         'tagline_accent' => 'einfach und klar.',
         'bullet_clock' => 'Kommen und Gehen mit einem einzigen Tippen buchen.',
         'bullet_reports' => 'Stunden und Berichte Ihres Teams, immer aktuell.',
-        'brand_suffix' => 'Zeiterfassung',
     ],
 
     'clock' => [
         'title' => 'Stempeln',
+        'tagline' => 'Ihre verlässliche Zeiterfassung',
         'greeting' => 'Hallo, :name',
         'clocked_in' => 'Schicht läuft',
         'not_clocked_in' => 'Außerhalb der Schicht',
@@ -353,7 +353,7 @@ return [
         'features' => 'Optionen der Anwendung',
         'features_hint' => 'Deaktivierte Optionen verschwinden aus der Oberfläche des Mitarbeiters und ihre Logik greift nicht mehr.',
         'brand_palette' => 'Farbe der Anwendung',
-        'brand_palette_hint' => 'Färbt Schaltflächen, Links, Logo und Symbol in der gesamten App, auch auf dem Anmeldebildschirm.',
+        'brand_palette_hint' => 'Färbt Schaltflächen, Links, den App-Namen und das Symbol, auch auf dem Anmeldebildschirm.',
         'palettes' => [
             'orange' => 'Orange',
             'amber' => 'Bernstein',

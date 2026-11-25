@@ -8,6 +8,27 @@ html.dark {
     color-scheme: dark;
 }
 
+/* ═══════════════════════ MARCA ═══════════════════════ */
+
+/* El lema va debajo del nombre en móvil y a su lado, sobre la misma línea base, desde sm. */
+.brand-lockup {
+    display: inline-flex;
+    flex-direction: column;
+}
+
+@media (min-width: 640px) {
+    .brand-lockup {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 0.75rem;
+    }
+}
+
+/* El aire entre la k y la i: lo justo para que «Tikk» e «in» se lean como dos golpes. */
+.brand-in {
+    margin-left: 0.06em;
+}
+
 /* ═══════════════════════ CONTROLES NATIVOS (TEMA) ═══════════════════════ */
 
 html.dark select,
