@@ -20,7 +20,6 @@ class GenerateBrandIcons extends Command
     /** Se dibuja a este múltiplo del tamaño final y se reduce: así salen los bordes suavizados. */
     private const SUPERSAMPLING = 4;
 
-    /** En la pantalla de inicio de iOS el check lleva margen: el sistema redondea las esquinas. */
     private const TOUCH_ICON_SCALE = 0.72;
 
     public function handle(): int
@@ -30,7 +29,6 @@ class GenerateBrandIcons extends Command
 
         $files = [
             'favicon.svg' => BrandPalette::faviconSvg(BrandPalette::DEFAULT)."\n",
-            // iOS pinta de negro lo transparente: va sobre blanco y a sangre.
             'apple-touch-icon.png' => $this->png($color, 180, opaque: true, scale: self::TOUCH_ICON_SCALE),
             'favicon.ico' => $this->ico($this->png($color, 32, opaque: false), 32),
         ];
@@ -48,7 +46,6 @@ class GenerateBrandIcons extends Command
         return self::SUCCESS;
     }
 
-    /** El check en `$color`, escalado respecto al centro, sobre transparente o sobre blanco. */
     private function png(string $color, int $size, bool $opaque, float $scale = 1.0): string
     {
         $big = $size * self::SUPERSAMPLING;

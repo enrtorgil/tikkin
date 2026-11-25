@@ -63,7 +63,7 @@
                 @if ($loginImage)
                     <img src="{{ asset($loginImage) }}" alt="" class="mx-auto max-h-72 w-auto">
                 @else
-                    <svg viewBox="0 0 460 250" fill="none" class="w-full max-w-md self-center" aria-hidden="true">
+                    <svg viewBox="0 0 460 250" fill="none" class="login-art w-full max-w-md self-center" aria-hidden="true" data-login-art>
                         <rect x="30" y="214" width="400" height="7" rx="3.5" fill="var(--color-brand-200)"/>
                         <path d="M93 190 v-26" stroke="var(--color-brand-500)" stroke-width="3" stroke-linecap="round"/>
                         <path d="M93 172 c0-11-9-17-20-17 0 13 9 17 20 17Z" fill="var(--color-brand-300)"/>
@@ -77,38 +77,17 @@
                         <path d="M170 124 a15 11 0 0 1 30 0" fill="var(--color-brand-500)"/>
                         <rect x="161" y="143" width="48" height="7" rx="3.5" fill="var(--color-brand-200)"/>
                         <rect x="168" y="156" width="34" height="7" rx="3.5" fill="var(--color-brand-100)"/>
-                        <g>
-                            <rect x="220" y="88" width="108" height="23" rx="7" fill="var(--color-brand-50)"/>
-                            <circle cx="233" cy="99.5" r="7" fill="var(--color-brand-600)"/>
-                            <path d="M230 99.5 l2.2 2.2 4-4.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            <rect x="246" y="96" width="64" height="7" rx="3.5" fill="var(--color-brand-200)"/>
-                        </g>
-                        <g>
-                            <rect x="220" y="116" width="108" height="23" rx="7" fill="var(--color-brand-50)"/>
-                            <circle cx="233" cy="127.5" r="7" fill="var(--color-brand-600)"/>
-                            <path d="M230 127.5 l2.2 2.2 4-4.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            <rect x="246" y="124" width="50" height="7" rx="3.5" fill="var(--color-brand-200)"/>
-                        </g>
-                        <g>
-                            <rect x="220" y="144" width="108" height="23" rx="7" fill="var(--color-brand-50)"/>
-                            <circle cx="233" cy="155.5" r="7" fill="none" stroke="var(--color-brand-300)" stroke-width="2"/>
-                            <rect x="246" y="152" width="57" height="7" rx="3.5" fill="var(--color-brand-100)"/>
-                        </g>
-                        <rect x="220" y="175" width="108" height="18" rx="9" fill="var(--color-brand-600)"/>
-                        <rect x="253" y="181" width="42" height="6" rx="3" fill="var(--color-brand-300)"/>
-                        {{-- Taza: platillo, asa, cuerpo algo más ancho arriba, boca con el café
-                             y vapor. El check repite el del favicon. --}}
-                        <g>
-                            <path d="M378 165 c-3.5-4 3.5-7 0-11 s3.5-7 0-11" stroke="var(--color-brand-300)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-                            <path d="M387 163 c-3.5-4.5 3.5-7.5 0-12 s3.5-7.5 0-12" stroke="var(--color-brand-300)" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M396 165 c-3.5-4 3.5-7 0-11 s3.5-7 0-11" stroke="var(--color-brand-300)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-                            <path d="M359 208.5 H415 Q415 214 408 214 H366 Q359 214 359 208.5 Z" fill="var(--color-brand-300)"/>
-                            <path d="M403.5 183 h3.5 a7.5 7.5 0 0 1 0 15 h-4.5" stroke="var(--color-brand-500)" stroke-width="4.5" stroke-linejoin="round"/>
-                            <path d="M369 176 H405 L402.4 200.5 C401.9 205.3 397.9 209 393 209 H381 C376.1 209 372.1 205.3 371.6 200.5 Z" fill="var(--color-brand-400)"/>
-                            <path d="M375 182 l1.6 17" stroke="var(--color-brand-300)" stroke-width="3" stroke-linecap="round"/>
-                            <ellipse cx="387" cy="176" rx="18" ry="3.5" fill="var(--color-brand-500)"/>
-                            <ellipse cx="387" cy="176.4" rx="15" ry="2.3" fill="var(--color-brand-900)"/>
-                            <path d="M382.5 193 l3 3 6-6.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        @foreach ([[88, 64, true], [116, 50, true], [144, 57, false]] as [$y, $width, $done])
+                            <g data-row @class(['is-done' => $done])>
+                                <rect class="row-bg" x="220" y="{{ $y }}" width="108" height="23" rx="7" fill="var(--color-brand-50)"/>
+                                <circle class="row-dot" cx="233" cy="{{ $y + 11.5 }}" r="7"/>
+                                <path class="row-tick" d="M230 {{ $y + 11.5 }} l2.2 2.2 4-4.4" pathLength="1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect class="row-bar" x="246" y="{{ $y + 8 }}" width="{{ $width }}" height="7" rx="3.5"/>
+                            </g>
+                        @endforeach
+                        <g data-press>
+                            <rect class="press-bg" x="220" y="175" width="108" height="18" rx="9" fill="var(--color-brand-600)"/>
+                            <rect x="253" y="181" width="42" height="6" rx="3" fill="var(--color-brand-300)"/>
                         </g>
                     </svg>
                 @endif
@@ -256,7 +235,6 @@
 
             tabs.forEach(tab => {
                 const active = tab.dataset.tab === name;
-                // La pestaña activa va en el color de la paleta, igual que el botón de entrar
                 tab.classList.toggle('bg-brand-600', active);
                 tab.classList.toggle('text-white', active);
                 tab.classList.toggle('shadow-sm', active);
@@ -296,6 +274,16 @@
 
         // Recalcular cuando carguen las fuentes (cambia la altura del texto)
         if (document.fonts?.ready) document.fonts.ready.then(syncHeight);
+
+        const art = document.querySelector('[data-login-art]');
+        if (art) {
+            const rows = [...art.querySelectorAll('[data-row]')];
+            rows.forEach(row => row.addEventListener('click', () => row.classList.toggle('is-done')));
+            art.querySelector('[data-press]').addEventListener('click', () => {
+                const next = rows.find(row => !row.classList.contains('is-done'));
+                next ? next.classList.add('is-done') : rows.forEach(row => row.classList.remove('is-done'));
+            });
+        }
     })();
 </script>
 

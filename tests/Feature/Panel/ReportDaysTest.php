@@ -162,10 +162,6 @@ class ReportDaysTest extends TestCase
         $this->assertStringNotContainsString('12:00', $html);
     }
 
-    /**
-     * Sin las ausencias, los totales del resumido descontaban horas que el
-     * documento no explicaba.
-     */
     public function test_the_summary_pdf_shows_absences_on_their_day(): void
     {
         TimeEntry::factory()->for($this->worker)->create([

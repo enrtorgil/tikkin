@@ -10,8 +10,6 @@ html.dark {
 
 /* ═══════════════════════ MARCA ═══════════════════════ */
 
-/* El lema va al lado del nombre, sobre la misma línea base. En móvil no cabe bien
-   (debajo del nombre quedaba apretado) y se oculta. */
 .brand-lockup {
     display: inline-flex;
     align-items: baseline;
@@ -29,9 +27,69 @@ html.dark {
     }
 }
 
-/* El aire entre la k y la i: lo justo para que «Tikk» e «in» se lean como dos golpes. */
 .brand-in {
     margin-left: 0.06em;
+}
+
+/* ═══════════════════════ ILUSTRACIÓN DEL LOGIN ═══════════════════════ */
+
+.login-art [data-row],
+.login-art [data-press] {
+    cursor: pointer;
+}
+
+.login-art .row-bg,
+.login-art .row-bar,
+.login-art .press-bg {
+    transition: fill 0.2s;
+}
+
+.login-art [data-row]:hover .row-bg {
+    fill: var(--color-brand-100);
+}
+
+.login-art .row-dot {
+    fill: transparent;
+    stroke: var(--color-brand-300);
+    stroke-width: 2;
+    transition: fill 0.25s, stroke 0.25s;
+}
+
+.login-art .row-tick {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.3s ease 0.1s;
+}
+
+.login-art .row-bar {
+    fill: var(--color-brand-100);
+}
+
+.login-art .is-done .row-dot {
+    fill: var(--color-brand-600);
+    stroke: var(--color-brand-600);
+}
+
+.login-art .is-done .row-tick {
+    stroke-dashoffset: 0;
+}
+
+.login-art .is-done .row-bar {
+    fill: var(--color-brand-200);
+}
+
+.login-art [data-press] {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.15s;
+}
+
+.login-art [data-press]:hover .press-bg {
+    fill: var(--color-brand-500);
+}
+
+.login-art [data-press]:active {
+    transform: scale(0.96);
 }
 
 /* ═══════════════════════ CONTROLES NATIVOS (TEMA) ═══════════════════════ */

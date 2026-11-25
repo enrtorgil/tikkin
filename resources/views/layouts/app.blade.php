@@ -183,8 +183,6 @@
 </header>
 
 <div class="lg:pl-72">
-    {{-- Utilidades (escritorio; en móvil van en topbar y menú): a la izquierda la
-         empresa que se gestiona, a la derecha tema e idioma. --}}
     <div class="mx-auto hidden max-w-[1720px] items-center justify-between gap-4 px-4 pt-4 sm:px-6 lg:flex lg:px-8">
         <p class="min-w-0 truncate text-sm font-medium text-neutral-500 dark:text-neutral-400">{{ \App\Models\Setting::get('company_name') }}</p>
         <div class="flex shrink-0 items-center gap-2">

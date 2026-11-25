@@ -9,9 +9,6 @@ use Tests\TestCase;
 /**
  * Con diez idiomas, una clave nueva se olvida en alguno sin que nadie lo note:
  * Laravel cae al idioma por defecto en silencio. Estas pruebas hacen ruido.
- *
- * Revisan también los idiomas apagados (`SetLocale::HIDDEN_LANGUAGES`): así se
- * pueden volver a encender sin descubrir que se quedaron atrás.
  */
 class TranslationParityTest extends TestCase
 {

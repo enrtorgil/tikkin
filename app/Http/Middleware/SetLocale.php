@@ -9,13 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SetLocale
 {
-    /**
-     * Idiomas disponibles: código => nombre en su propio idioma.
-     * Fuente única para el selector de idioma y la ruta que lo cambia.
-     *
-     * El orden es el del selector: castellano (por defecto) e inglés arriba, después
-     * el resto. Reordenar = mover líneas aquí.
-     */
+    /** Idiomas del selector, en su orden: código => nombre en su idioma. */
     public const LANGUAGES = [
         'es' => 'Español',
         'en' => 'English',
@@ -25,15 +19,7 @@ class SetLocale
         'it' => 'Italiano',
     ];
 
-    /**
-     * Traducidos pero apagados: no salen en el selector, la ruta no los acepta y
-     * quien los tuviera en sesión vuelve al idioma por defecto. Para encender uno,
-     * pasar su línea a LANGUAGES. Las pruebas de traducción los siguen revisando
-     * para que no se queden atrás.
-     *
-     * `ca` es el código ISO de la lengua (compartido con el catalán) y se queda:
-     * cambiarlo rompería `lang/ca`. Lo que se muestra es «Valencià».
-     */
+    /** Traducidos pero ocultos. Para activar uno, pasarlo a LANGUAGES. */
     public const HIDDEN_LANGUAGES = [
         'ca' => 'Valencià',
         'gl' => 'Galego',

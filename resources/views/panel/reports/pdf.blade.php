@@ -278,8 +278,6 @@
                 </tr>
             </thead>
             <tbody>
-                {{-- Las ausencias también salen aquí: sin ellas, el descuento de los
-                     totales sería una cifra sin explicar. --}}
                 @foreach ($days as $day)
                     @php($printed = false)
                     @if ($day['segments']->isNotEmpty())
@@ -358,8 +356,6 @@
          conflictos con ausencias) son de uso interno y solo se muestran en la
          previsualización del panel: el PDF es el documento oficial que se firma. --}}
 
-    {{-- Solo se firma el detallado, que es el registro de jornada. El resumido es un
-         documento de gestión. --}}
     @if ($detailed ?? true)
         <div class="signatures-wrap">
             <table class="signatures">

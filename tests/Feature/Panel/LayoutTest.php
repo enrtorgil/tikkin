@@ -12,7 +12,6 @@ class LayoutTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** Barra lateral (escritorio) y cabecera (móvil): las dos llevan al inicio del panel. */
     public function test_both_logos_link_to_the_dashboard(): void
     {
         $html = $this->actingAs(User::factory()->admin()->create())
@@ -26,10 +25,6 @@ class LayoutTest extends TestCase
         ));
     }
 
-    /**
-     * La marca es el nombre de la app, sin icono, y no lo sustituye el de la empresa:
-     * ese va aparte, arriba a la izquierda, junto al tema y el idioma.
-     */
     public function test_the_brand_is_the_app_name_and_the_company_goes_apart(): void
     {
         Setting::set('company_name', 'Empresa Demo S.L.');

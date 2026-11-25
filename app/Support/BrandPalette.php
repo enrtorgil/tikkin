@@ -148,14 +148,7 @@ class BrandPalette
         return ':root{'.$declarations.'}';
     }
 
-    /**
-     * El icono: un check centrado en un lienzo de 64×64, con trazo grueso para que se
-     * lea a 16 px. Solo se usa como favicon; dentro de la app la marca es el nombre.
-     * Se guarda como vértices de un polígono, y no como trazado SVG, para poder
-     * dibujarlo también fuera de un SVG.
-     *
-     * @var list<array{int, int}>
-     */
+    /** @var list<array{int, int}> Check del favicon en un lienzo de 64×64 */
     public const MARK = [[6, 35], [14, 27], [24, 37], [50, 11], [58, 19], [24, 53]];
 
     public static function markPath(): string
@@ -163,10 +156,6 @@ class BrandPalette
         return 'M'.implode('L', array_map(fn (array $point) => $point[0].' '.$point[1], self::MARK)).'Z';
     }
 
-    /**
-     * El check en el color de la paleta, sin fondo. Con el navegador en oscuro usa
-     * un tono más claro para que no se pierda sobre la pestaña.
-     */
     public static function faviconSvg(?string $key = null): string
     {
         $shades = self::shades($key);
