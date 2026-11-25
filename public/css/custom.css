@@ -78,14 +78,29 @@ html.dark {
     transform-origin: 12px 10.4px;
 }
 
-.brand-check {
+.brand-clock {
     position: absolute;
-    left: 5.62em;
-    bottom: 0.8em;
-    width: 0.55em;
-    height: 0.55em;
+    left: 5.66em;
+    bottom: -0.02em;
+    width: 0.8em;
+    height: 0.8em;
+    overflow: visible;
     opacity: 0;
-    transform: scale(0);
+    transform: scale(0.4);
+}
+
+.brand-clock circle {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.clock-ripple {
+    opacity: 0;
+}
+
+.clock-tick {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
 }
 
 .brand:hover .brand-runner {
@@ -113,11 +128,31 @@ html.dark {
 }
 
 .brand:hover .runner-wave {
-    animation: runner-wave 0.9s 1.25s ease-in-out forwards;
+    animation: runner-press 0.9s 1.25s ease-in-out forwards;
 }
 
-.brand:hover .brand-check {
-    animation: brand-check-pop 0.45s 1.5s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
+.brand:hover .runner-figure {
+    animation: runner-hop 0.45s 1.65s ease-out;
+}
+
+.brand:hover .brand-clock {
+    animation: clock-in 0.35s 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) forwards, clock-press 0.5s 1.45s ease-out;
+}
+
+.brand:hover .clock-face {
+    animation: clock-fill 0.2s 1.45s forwards;
+}
+
+.brand:hover .clock-hands {
+    animation: runner-hide 0.15s 1.45s forwards;
+}
+
+.brand:hover .clock-tick {
+    animation: clock-tick 0.35s 1.55s ease-out forwards;
+}
+
+.brand:hover .clock-ripple {
+    animation: clock-ripple 0.7s 1.45s ease-out;
 }
 
 @keyframes runner-go {
@@ -157,17 +192,40 @@ html.dark {
     to { opacity: 1; }
 }
 
-@keyframes runner-wave {
+@keyframes runner-press {
     0% { transform: rotate(0deg); }
-    35% { transform: rotate(-100deg); }
-    55% { transform: rotate(-78deg); }
-    75% { transform: rotate(-100deg); }
-    100% { transform: rotate(-92deg); }
+    22%, 42% { transform: rotate(-52deg); }
+    70% { transform: rotate(-92deg); }
+    85% { transform: rotate(-78deg); }
+    100% { transform: rotate(-84deg); }
 }
 
-@keyframes brand-check-pop {
-    from { opacity: 0; transform: scale(0); }
+@keyframes runner-hop {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-0.14em); }
+}
+
+@keyframes clock-in {
     to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes clock-press {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(0.88); }
+    60% { transform: scale(1.12); }
+}
+
+@keyframes clock-fill {
+    to { fill: currentColor; }
+}
+
+@keyframes clock-tick {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes clock-ripple {
+    from { opacity: 0.6; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.8); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -177,7 +235,7 @@ html.dark {
 
     .brand-step,
     .brand-runner,
-    .brand-check {
+    .brand-clock {
         display: none;
     }
 }
