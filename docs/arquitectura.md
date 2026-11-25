@@ -213,8 +213,9 @@ El **saldo se calcula a cierre del último día completo**: la jornada en curso 
   sobre una celda pierde contra la regla de la columna ordenada, que es más específica.
   Por eso `.row-pending` marca con relleno y no con un borde lateral.
 - **JS**: `public/js/app.js` (sin build; sidebar, dropdowns, tema, menús de acciones…).
-- **Tests**: `php artisan test` (usan la BDD `tikkin_test`). **Pint** para el estilo:
-  `vendor/bin/pint --dirty`.
+- **Tests**: `php artisan test`. Usan la BDD `tikkin` y la vacían al arrancar: después
+  hay que volver a sembrarla con `php artisan migrate:fresh --seed`. **Pint** para el
+  estilo: `vendor/bin/pint --dirty`.
 
 ## Puesta en marcha
 
