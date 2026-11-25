@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('app.balance.title') . ' · ' . __('app.brand'))
+@section('title', __('app.balance.title'))
 
 @php
     use App\Support\HoursBalance;

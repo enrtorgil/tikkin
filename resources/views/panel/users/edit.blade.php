@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('app.users.edit_title', ['name' => $user->name]).' · '.__('app.brand'))
+@section('title', __('app.users.edit_title', ['name' => $user->name]))
 
 @section('content')
     <div class="max-w-[1720px]">

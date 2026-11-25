@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('app.absences.title').' · '.__('app.brand'))
+@section('title', __('app.absences.title'))
 
 @section('content')
     <div class="mb-6 flex flex-wrap items-center justify-between gap-3">

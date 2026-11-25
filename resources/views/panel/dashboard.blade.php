@@ -2,7 +2,7 @@
 
 @use('App\Support\Duration')
 
-@section('title', __('app.dashboard.title').' · '.__('app.brand'))
+@section('title', __('app.dashboard.title'))
 
 @php($hour = now()->hour)
 @php($greeting = $hour < 12

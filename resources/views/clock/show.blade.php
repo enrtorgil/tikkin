@@ -1,6 +1,6 @@
 @extends('layouts.worker')
 
-@section('title', __('app.clock.title').' · '.__('app.brand'))
+@section('title', __('app.clock.title'))
 
 @use('App\Support\Duration')
 @use('App\Support\HoursBalance')

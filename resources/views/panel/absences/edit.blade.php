@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('app.absences.edit').' · '.__('app.brand'))
+@section('title', __('app.absences.edit'))
 
 @section('content')
     <div class="max-w-[1720px]">

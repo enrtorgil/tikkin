@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('app.entries.title').' · '.__('app.brand'))
+@section('title', __('app.entries.title'))
 
 @php($inputClasses = 'block w-full rounded-md border-0 px-3 py-2 text-sm text-neutral-900 ring-1 ring-inset ring-neutral-300 focus:ring-2 focus:ring-inset focus:ring-neutral-500 dark:bg-neutral-800 dark:text-white dark:ring-neutral-700')
 @php($labelClasses = 'mb-1 block text-xs font-medium uppercase tracking-wide text-neutral-500 dark:text-neutral-400')

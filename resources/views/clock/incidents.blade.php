@@ -1,6 +1,6 @@
 @extends('layouts.worker')
 
-@section('title', __('app.clock.incidents_title').' · '.__('app.brand'))
+@section('title', __('app.clock.incidents_title'))
 
 @php($badge = 'inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1 ring-inset')
 

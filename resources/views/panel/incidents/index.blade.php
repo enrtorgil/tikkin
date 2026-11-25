@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('app.incidents.title') . ' · ' . __('app.brand'))
+@section('title', __('app.incidents.title'))
 
 @section('content')
     <div class="mb-6">
