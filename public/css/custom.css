@@ -132,7 +132,7 @@ html.dark {
 }
 
 .brand:hover .runner-figure {
-    animation: runner-hop 0.45s 1.65s ease-out;
+    animation: runner-hop 0.45s 1.65s ease-out forwards;
 }
 
 .brand:hover .brand-clock {
@@ -201,8 +201,9 @@ html.dark {
 }
 
 @keyframes runner-hop {
-    0%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-0.14em); }
+    0% { transform: translate(0, 0); }
+    40% { transform: translate(-0.14em, -0.14em); }
+    100% { transform: translate(-0.3em, 0); }
 }
 
 @keyframes clock-in {
