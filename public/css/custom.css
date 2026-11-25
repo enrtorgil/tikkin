@@ -1,4 +1,4 @@
-/* ═══════════════════════ FICHAJES · CSS PROPIO (NO TAILWIND) ═══════════════════════ */
+/* ═══════════════════════ TIKKIN - CSS PROPIO (NO TAILWIND) ═══════════════════════ */
 
 html {
     color-scheme: light;
@@ -224,7 +224,7 @@ dialog:has(.ss-root) {
     }
 }
 
-/* ═══════════════════════ DATATABLES · CONTROLES ═══════════════════════ */
+/* ═══════════════════════ DATATABLES - CONTROLES ═══════════════════════ */
 
 div.dt-container .dt-length,
 div.dt-container .dt-search,
@@ -278,7 +278,7 @@ table.dataTable td.dt-actions {
 }
 
 
-/* ═══════════════════════ DATATABLES · PAGINACIÓN ═══════════════════════ */
+/* ═══════════════════════ DATATABLES - PAGINACIÓN ═══════════════════════ */
 
 div.dt-container .dt-paging .dt-paging-button {
     position: relative;
@@ -361,7 +361,7 @@ div.dt-container .dt-paging .ellipsis {
     cursor: default;
 }
 
-/* ═══════════════════════ DATATABLES · RESPONSIVE ═══════════════════════ */
+/* ═══════════════════════ DATATABLES - RESPONSIVE ═══════════════════════ */
 
 table.dataTable.dtr-inline.collapsed>tbody>tr>td.dtr-control {
     position: relative;
@@ -453,7 +453,7 @@ table.dataTable ul.dtr-details .dtr-data {
 }
 
 
-/* ═══════════════════════ TOAST · FEEDBACK AL CURSOR ═══════════════════════ */
+/* ═══════════════════════ TOAST - FEEDBACK AL CURSOR ═══════════════════════ */
 
 .app-toast {
     cursor: pointer;

@@ -62,7 +62,7 @@ class UserController extends Controller
     private function patternSuffix(User $user): string
     {
         if ($user->hasRotatingPattern()) {
-            return ' · '.__('app.users.pattern_rotating_short', ['days' => $user->effectiveDaysPerWeek()]);
+            return ' - '.__('app.users.pattern_rotating_short', ['days' => $user->effectiveDaysPerWeek()]);
         }
 
         $days = $user->effectiveWorkingDays();
@@ -71,7 +71,7 @@ class UserController extends Controller
             return '';
         }
 
-        return ' · '.implode(' ', array_map(fn (string $day) => __('app.users.weekday_initials.'.$day), $days));
+        return ' - '.implode(' ', array_map(fn (string $day) => __('app.users.weekday_initials.'.$day), $days));
     }
 
     public function create(): View

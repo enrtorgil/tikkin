@@ -17,7 +17,7 @@
         $text = __('app.absences.types.' . $absence->type);
 
         if ($absence->subtype) {
-            $text .= ' · ' . __('app.absences.subtypes.' . $absence->subtype);
+            $text .= ' - ' . __('app.absences.subtypes.' . $absence->subtype);
         }
 
         if ($absence->isPartial()) {

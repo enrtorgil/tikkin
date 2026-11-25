@@ -200,7 +200,7 @@
                             'weight' => 'font-semibold',
                         ])</h2>
                         <p class="text-xs text-neutral-500">
-                            {{ $report->worker->nif }} · {{ __('app.reports.entries_count', ['count' => $report->entries->count()]) }}
+                            {{ $report->worker->nif }} - {{ __('app.reports.entries_count', ['count' => $report->entries->count()]) }}
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">

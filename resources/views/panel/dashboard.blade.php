@@ -138,11 +138,11 @@
                             <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3 text-white">
                                 <p class="truncate text-sm font-semibold">{{ $geo->user->name }}</p>
                                 <p class="mt-0.5 text-xs text-white/70">
-                                    {{ $geo->clock_in->translatedFormat('D j M') }} ·
+                                    {{ $geo->clock_in->translatedFormat('D j M') }} -
                                     @if ($geo->isOpen())
                                         {{ __('app.dashboard.since') }} {{ $geo->clock_in->format('H:i') }}
                                     @else
-                                        {{ $geo->clock_in->format('H:i') }} · {{ Duration::format($secs) }}
+                                        {{ $geo->clock_in->format('H:i') }} - {{ Duration::format($secs) }}
                                     @endif
                                 </p>
                                 @if ($pct !== null)
@@ -223,7 +223,7 @@
                             <span class="font-mono font-semibold tabular-nums {{ $row->overMax ? 'text-red-600 dark:text-red-400' : 'text-neutral-700 dark:text-neutral-200' }}"
                                   data-elapsed data-start="{{ $row->segmentStart->timestamp }}" data-base="{{ $row->workedBefore }}">–:––:––</span>
                             <span class="hidden text-neutral-500 dark:text-neutral-400 sm:inline">
-                                {{ __('app.dashboard.since') }} {{ $row->clockIn->format('H:i') }}@unless ($row->clockIn->isToday()) · {{ $row->clockIn->format('d/m') }}@endunless
+                                {{ __('app.dashboard.since') }} {{ $row->clockIn->format('H:i') }}@unless ($row->clockIn->isToday()) - {{ $row->clockIn->format('d/m') }}@endunless
                             </span>
                         @elseif ($row->status === 'paused')
                             @if ($row->todaySeconds > 0)

@@ -223,7 +223,7 @@
                 modal.classList.replace('hidden', 'flex');
 
                 const line = modal.querySelector('[data-worker-event]');
-                line.textContent = event ? event.at_label + ' · ' + i18n[event.type] : '';
+                line.textContent = event ? event.at_label + ' - ' + i18n[event.type] : '';
                 line.classList.toggle('hidden', ! event);
 
                 modal.querySelector('[data-worker-recent]').innerHTML =
@@ -318,7 +318,7 @@
                     cluster.zoomToShowLayer(entry.marker, () => L.popup({ offset: [0, -8] })
                         .setLatLng(entry.marker.getLatLng())
                         .setContent('<strong>' + escape(entry.event.worker) + '</strong><br>'
-                            + escape(entry.event.at_label) + ' · ' + escape(i18n[entry.event.type]))
+                            + escape(entry.event.at_label) + ' - ' + escape(i18n[entry.event.type]))
                         .openOn(map));
 
                     return;

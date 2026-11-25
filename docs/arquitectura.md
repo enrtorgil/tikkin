@@ -5,9 +5,9 @@
 
 ## Stack
 
-Laravel 13 (PHP 8.3) · Blade · Tailwind CSS v4 (sin Vite, compilado con
-`tailwindcss.exe`) · DataTables (yajra) para las tablas del panel ·
-`barryvdh/laravel-dompdf` para los PDF · MySQL 8 · zona horaria `Europe/Madrid`.
+Laravel 13 (PHP 8.3), Blade, Tailwind CSS v4 (sin Vite, compilado con
+`tailwindcss.exe`), DataTables (yajra) para las tablas del panel,
+`barryvdh/laravel-dompdf` para los PDF, MySQL 8 y zona horaria `Europe/Madrid`.
 
 Despliegue **single-empresa** (un dominio por cliente). Sin multiempresa.
 
@@ -57,7 +57,7 @@ Query params: historial usa `?month=YYYY-MM`; dashboard usa `?day=YYYY-MM-DD`.
   `end_reason` (`shift` = fin de jornada, `break` = pausa; lo declara el trabajador),
   `closed_automatically`, `edited_by`, lat/lng. Scope `overlapping()`, `durationInSeconds()`.
 - **`absences`** — no-trabajo que excusa el objetivo: `type` + `subtype`
-  (vacation → personal/company · holiday → regional/national · leave →
+  (vacation → personal/company, holiday → regional/national, leave →
   permit/sick/**compensation**/unjustified). Todas reducen el objetivo salvo la
   **injustificada** (`NON_TARGET_REDUCING_SUBTYPES`), que queda como déficit.
   `start_date`/`end_date`, `start_time`/`end_time` (solo en `leave` de un único día;

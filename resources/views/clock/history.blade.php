@@ -109,7 +109,7 @@
                                                 data-open="{{ $entry->clock_out === null ? '1' : '0' }}"
                                                 data-clock-in="{{ $entry->clock_in->format('Y-m-d\TH:i') }}"
                                                 data-clock-out="{{ $entry->clock_out?->format('Y-m-d\TH:i') }}"
-                                                data-label="{{ $entry->clock_in->translatedFormat('D j M').' · '.$entry->clock_in->format('H:i').' → '.($entry->clock_out?->format('H:i') ?? __('app.clock.open_badge')) }}"
+                                                data-label="{{ $entry->clock_in->translatedFormat('D j M').' - '.$entry->clock_in->format('H:i').' → '.($entry->clock_out?->format('H:i') ?? __('app.clock.open_badge')) }}"
                                                 aria-label="{{ __('app.clock.request_change') }}" title="{{ __('app.clock.request_change') }}"
                                                 class="shrink-0 rounded-md p-1.5 text-neutral-500 dark:text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-white/5 dark:hover:text-neutral-200">
                                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -126,7 +126,7 @@
                                         </svg>
                                     </span>
                                     <p class="min-w-0 flex-1 text-xs text-neutral-500">
-                                        {{ __('app.clock.break_label') }} · {{ $row['from']->format('H:i') }} – {{ $row['to']->format('H:i') }}
+                                        {{ __('app.clock.break_label') }} - {{ $row['from']->format('H:i') }} – {{ $row['to']->format('H:i') }}
                                     </p>
                                     <p class="font-mono text-xs font-medium tabular-nums text-neutral-500 dark:text-neutral-400">
                                         {{ Duration::format($row['seconds']) }}

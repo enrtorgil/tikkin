@@ -11,7 +11,7 @@ use Tests\TestCase;
 /**
  * El estado del personal habla de la JORNADA, igual que la pantalla del
  * trabajador. Midiendo solo el turno abierto, tras una pausa el panel decía
- * "desde las 09:35 · 5 min" mientras el trabajador veía "desde las 08:30".
+ * "desde las 09:35 - 5 min" mientras el trabajador veía "desde las 08:30".
  */
 class DashboardRosterTest extends TestCase
 {

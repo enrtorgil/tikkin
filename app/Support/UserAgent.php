@@ -3,7 +3,7 @@
 namespace App\Support;
 
 /**
- * Resume un user agent en «Navegador · Sistema». Heurística a propósito: la cadena
+ * Resume un user agent en «Navegador - Sistema». Heurística a propósito: la cadena
  * completa se guarda y se enseña al pasar el ratón, así que fallar no pierde nada.
  */
 class UserAgent
@@ -35,7 +35,7 @@ class UserAgent
 
         return $parts === []
             ? mb_strimwidth($agent, 0, 40, '…')
-            : implode(' · ', $parts);
+            : implode(' - ', $parts);
     }
 
     private static function browser(string $agent): ?string

@@ -128,8 +128,8 @@ class DashboardController extends Controller
 
                 // La jornada, no el segmento: tras una pausa el turno abierto empieza
                 // al reanudar, pero el trabajador lleva fichado desde antes. Midiendo
-                // el segmento, el panel decía "desde las 09:05 · 3 min" mientras el
-                // trabajador veía "desde las 08:30 · 38 min" en su pantalla.
+                // el segmento, el panel decía "desde las 09:05 - 3 min" mientras el
+                // trabajador veía "desde las 08:30 - 38 min" en su pantalla.
                 [$sessionStart, $workedBefore] = $open ? $open->sessionContext($entries) : [null, 0];
                 $sessionSeconds = $open ? $workedBefore + $open->durationInSeconds() : 0;
 

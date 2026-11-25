@@ -49,10 +49,10 @@ class DashboardGeolocationTest extends TestCase
 
         // Una sola tarjeta para Enrique: la de su fichaje más reciente (18:00), no las 4.
         // Se busca la hora junto a la duración para no chocar con otras horas de la página.
-        $response->assertSee('18:00 · 0h 30m', false);
-        $response->assertDontSee('14:00 · 0h 30m', false);
-        $response->assertDontSee('10:00 · 0h 30m', false);
-        $response->assertDontSee('08:00 · 0h 30m', false);
+        $response->assertSee('18:00 - 0h 30m', false);
+        $response->assertDontSee('14:00 - 0h 30m', false);
+        $response->assertDontSee('10:00 - 0h 30m', false);
+        $response->assertDontSee('08:00 - 0h 30m', false);
     }
 
     /**
@@ -86,6 +86,6 @@ class DashboardGeolocationTest extends TestCase
 
         $response->assertOk();
         $response->assertSee(__('app.dashboard.since').' 23:50', false);
-        $response->assertDontSee('08:00 · 8h 00m', false);
+        $response->assertDontSee('08:00 - 8h 00m', false);
     }
 }

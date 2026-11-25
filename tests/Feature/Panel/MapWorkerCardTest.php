@@ -11,7 +11,7 @@ class MapWorkerCardTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** Un turno abierto cuenta hasta ahora: sin excluirlo daba «1 fichaje · 193 h». */
+    /** Un turno abierto cuenta hasta ahora: sin excluirlo daba «1 fichaje - 193 h». */
     public function test_open_shifts_do_not_inflate_the_worked_hours(): void
     {
         $admin = User::factory()->admin()->create();

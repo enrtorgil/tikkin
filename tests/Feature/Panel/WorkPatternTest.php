@@ -206,15 +206,15 @@ class WorkPatternTest extends TestCase
     {
         return [
             // período, horas, días fijos, días/semana rotativos, objetivo de la semana
-            'día · patrón L–V' => ['day', 8, User::DEFAULT_WORKING_DAYS, null, 40.0],
-            'día · 4 días' => ['day', 10, ['monday', 'tuesday', 'wednesday', 'thursday'], null, 40.0],
-            'día · rotativo 5' => ['day', 8, null, 5, 40.0],
-            'semana · patrón L–V' => ['week', 40, User::DEFAULT_WORKING_DAYS, null, 40.0],
-            'semana · 4 días' => ['week', 40, ['monday', 'tuesday', 'wednesday', 'thursday'], null, 40.0],
-            'semana · rotativo 6' => ['week', 40, null, 6, 40.0],
+            'día - patrón L–V' => ['day', 8, User::DEFAULT_WORKING_DAYS, null, 40.0],
+            'día - 4 días' => ['day', 10, ['monday', 'tuesday', 'wednesday', 'thursday'], null, 40.0],
+            'día - rotativo 5' => ['day', 8, null, 5, 40.0],
+            'semana - patrón L–V' => ['week', 40, User::DEFAULT_WORKING_DAYS, null, 40.0],
+            'semana - 4 días' => ['week', 40, ['monday', 'tuesday', 'wednesday', 'thursday'], null, 40.0],
+            'semana - rotativo 6' => ['week', 40, null, 6, 40.0],
             // Mensual: 160 h/mes ÷ 4,333 semanas = 36,92 h por semana natural.
-            'mes · patrón L–V' => ['month', 160, User::DEFAULT_WORKING_DAYS, null, 36.92],
-            'mes · rotativo 5' => ['month', 160, null, 5, 36.92],
+            'mes - patrón L–V' => ['month', 160, User::DEFAULT_WORKING_DAYS, null, 36.92],
+            'mes - rotativo 5' => ['month', 160, null, 5, 36.92],
         ];
     }
 

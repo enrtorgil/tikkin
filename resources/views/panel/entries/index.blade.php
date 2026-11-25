@@ -187,7 +187,7 @@
                 if (deleteButton) {
                     const entry = JSON.parse(deleteButton.dataset.deleteEntry);
                     document.getElementById('delete-form').action = destroyUrl.replace(':id', entry.id);
-                    document.getElementById('delete-summary').textContent = `${entry.worker} · ${entry.summary}`;
+                    document.getElementById('delete-summary').textContent = `${entry.worker} - ${entry.summary}`;
                     document.getElementById('delete-reason').value = '';
                     deleteModal.showModal();
                 }
