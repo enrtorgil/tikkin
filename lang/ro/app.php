@@ -2,8 +2,6 @@
 
 return [
 
-    'brand' => 'Pontaje',
-
     'nav' => [
         'dashboard' => 'Acasă',
         'users' => 'Utilizatori',

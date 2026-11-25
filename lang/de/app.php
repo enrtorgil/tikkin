@@ -2,8 +2,6 @@
 
 return [
 
-    'brand' => 'Zeiterfassung',
-
     'nav' => [
         'dashboard' => 'Start',
         'users' => 'Benutzer',

@@ -1,4 +1,4 @@
-# Arquitectura — Control Horario (Fichajes)
+# Arquitectura de Tikkin
 
 > Guía práctica de cómo está montada la app y **dónde mirar** cuando algo falla.
 > El brief funcional vive en `CLAUDE.md`; esto es el mapa técnico.

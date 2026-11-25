@@ -2,8 +2,6 @@
 
 return [
 
-    'brand' => 'Fitxaketak',
-
     'nav' => [
         'dashboard' => 'Hasiera',
         'users' => 'Erabiltzaileak',

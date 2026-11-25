@@ -2,8 +2,6 @@
 
 return [
 
-    'brand' => 'Fitxatges',
-
     'nav' => [
         'dashboard' => 'Inici',
         'users' => 'Usuaris',

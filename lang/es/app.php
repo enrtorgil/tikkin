@@ -2,8 +2,6 @@
 
 return [
 
-    'brand' => 'Fichajes',
-
     'nav' => [
         'dashboard' => 'Inicio',
         'users' => 'Usuarios',

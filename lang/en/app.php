@@ -2,8 +2,6 @@
 
 return [
 
-    'brand' => 'Clock-ins',
-
     'nav' => [
         'dashboard' => 'Home',
         'users' => 'Users',

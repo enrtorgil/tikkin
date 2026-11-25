@@ -2,8 +2,6 @@
 
 return [
 
-    'brand' => 'Timbrature',
-
     'nav' => [
         'dashboard' => 'Home',
         'users' => 'Utenti',

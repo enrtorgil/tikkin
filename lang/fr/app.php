@@ -2,8 +2,6 @@
 
 return [
 
-    'brand' => 'Pointages',
-
     'nav' => [
         'dashboard' => 'Accueil',
         'users' => 'Utilisateurs',
