@@ -26,7 +26,7 @@ Employee time clock for companies. Staff clock in and out with one tap from any 
 ### Everywhere
 
 - Mobile first, with light and dark themes
-- 10 languages: English, Spanish, Catalan, Basque, Galician, French, German, Italian, Portuguese and Romanian
+- 6 languages: Spanish, English, French, German, Portuguese and Italian
 
 ---
 
