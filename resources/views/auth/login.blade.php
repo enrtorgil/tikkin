@@ -46,7 +46,8 @@
     <div class="w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl shadow-brand-950/30 ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
 
         <div class="flex items-center justify-between gap-3 border-b border-neutral-100 px-4 py-4 dark:border-white/5 sm:px-8">
-            @include('partials.logo')
+            {{-- El lema solo cuando no se ve el panel de la izquierda (lg), que ya lo dice --}}
+            @include('partials.logo', ['tagline' => true, 'taglineClass' => 'lg:hidden'])
             <div class="flex items-center gap-2">
                 @include('partials.theme-toggle')
                 @include('partials.lang-dropdown')
@@ -245,10 +246,10 @@
 
             tabs.forEach(tab => {
                 const active = tab.dataset.tab === name;
-                tab.classList.toggle('bg-neutral-900', active);
+                // La pestaña activa va en el color de la paleta, igual que el botón de entrar
+                tab.classList.toggle('bg-brand-600', active);
                 tab.classList.toggle('text-white', active);
-                tab.classList.toggle('dark:bg-white', active);
-                tab.classList.toggle('dark:text-black', active);
+                tab.classList.toggle('shadow-sm', active);
                 tab.classList.toggle('text-neutral-500', !active);
                 tab.classList.toggle('hover:text-neutral-800', !active);
                 tab.classList.toggle('dark:hover:text-neutral-200', !active);
