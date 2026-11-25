@@ -15,7 +15,7 @@ class BrandPalette
 {
     public const SETTING_KEY = 'brand_palette';
 
-    public const DEFAULT = 'orange';
+    public const DEFAULT = 'teal';
 
     /**
      * Los tonos claros van desplazados uno o dos pasos respecto a la rampa de Tailwind:

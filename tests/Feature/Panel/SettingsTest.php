@@ -80,7 +80,7 @@ class SettingsTest extends TestCase
         $this->get('/login')
             ->assertOk()
             ->assertSee('--color-brand-600:'.$blue, false)
-            ->assertDontSee('--color-brand-600:'.BrandPalette::PALETTES['orange']['600'], false);
+            ->assertDontSee('--color-brand-600:'.BrandPalette::PALETTES[BrandPalette::DEFAULT]['600'], false);
     }
 
     public function test_an_unknown_palette_is_rejected_and_the_app_falls_back(): void
@@ -92,8 +92,8 @@ class SettingsTest extends TestCase
         Setting::set('brand_palette', 'ya-no-existe');
         auth()->logout();
 
-        $this->assertSame('orange', BrandPalette::current());
-        $this->get('/login')->assertSee('--color-brand-600:'.BrandPalette::PALETTES['orange']['600'], false);
+        $this->assertSame(BrandPalette::DEFAULT, BrandPalette::current());
+        $this->get('/login')->assertSee('--color-brand-600:'.BrandPalette::PALETTES[BrandPalette::DEFAULT]['600'], false);
     }
 
     /** Sin esto, una paleta nueva mal elegida deja la app ilegible y nada falla. */
