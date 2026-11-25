@@ -1,4 +1,5 @@
 <?php
+
 namespace Tests\Feature\Panel;
 
 use App\Models\User;
@@ -126,7 +127,7 @@ class NavOrderTest extends TestCase
     public function test_reordering_is_blocked_while_impersonating(): void
     {
         $superadmin = User::factory()->create(['role' => User::ROLE_SUPERADMIN]);
-        $admin      = User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
 
         $this->actingAs($superadmin)->post("/panel/impersonate/{$admin->id}");
 

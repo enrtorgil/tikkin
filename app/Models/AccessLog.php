@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -69,12 +70,12 @@ class AccessLog extends Model
     public static function record(string $event, ?int $userId = null, ?string $identifier = null, ?int $targetUserId = null): void
     {
         static::create([
-            'user_id'        => $userId,
-            'identifier'     => $identifier,
-            'event'          => $event,
+            'user_id' => $userId,
+            'identifier' => $identifier,
+            'event' => $event,
             'target_user_id' => $targetUserId,
-            'ip'             => request()?->ip(),
-            'user_agent'     => request()?->userAgent(),
+            'ip' => request()?->ip(),
+            'user_agent' => request()?->userAgent(),
         ]);
     }
 

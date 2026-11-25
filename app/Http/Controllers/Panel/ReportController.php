@@ -7,6 +7,7 @@ use App\Models\Setting;
 use App\Models\User;
 use App\Support\WorkerReport;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\View\View;
@@ -125,7 +126,7 @@ class ReportController extends Controller
      * Los de baja siguen entrando si trabajaron en el período: su registro de jornada
      * hay que poder emitirlo aunque ya no estén en plantilla (art. 34.9 ET, 4 años).
      *
-     * @return \Illuminate\Database\Eloquent\Collection<int, User>
+     * @return Collection<int, User>
      */
     private function workers(Carbon $from, Carbon $to)
     {

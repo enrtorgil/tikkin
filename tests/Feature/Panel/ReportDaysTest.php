@@ -1,4 +1,5 @@
 <?php
+
 namespace Tests\Feature\Panel;
 
 use App\Models\Absence;
@@ -29,18 +30,18 @@ class ReportDaysTest extends TestCase
     {
         parent::setUp();
 
-        $this->admin  = User::factory()->admin()->create();
+        $this->admin = User::factory()->admin()->create();
         $this->worker = User::factory()->worker()->create(['name' => 'Ana Jornada']);
     }
 
     public function test_a_day_groups_its_segments_with_the_break_between_them(): void
     {
         TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => '2026-06-01 08:00:00',
+            'clock_in' => '2026-06-01 08:00:00',
             'clock_out' => '2026-06-01 12:00:00',
         ]);
         TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => '2026-06-01 13:00:00',
+            'clock_in' => '2026-06-01 13:00:00',
             'clock_out' => '2026-06-01 17:00:00',
         ]);
 
@@ -56,11 +57,11 @@ class ReportDaysTest extends TestCase
     public function test_a_gap_over_six_hours_is_not_counted_as_a_break(): void
     {
         TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => '2026-06-01 06:00:00',
+            'clock_in' => '2026-06-01 06:00:00',
             'clock_out' => '2026-06-01 08:00:00',
         ]);
         TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => '2026-06-01 21:00:00',
+            'clock_in' => '2026-06-01 21:00:00',
             'clock_out' => '2026-06-01 23:00:00',
         ]);
 
@@ -73,11 +74,11 @@ class ReportDaysTest extends TestCase
     public function test_days_without_entries_appear_when_there_is_an_absence(): void
     {
         Absence::create([
-            'user_id'    => $this->worker->id,
-            'type'       => Absence::TYPE_VACATION,
-            'subtype'    => Absence::SUBTYPE_PERSONAL,
+            'user_id' => $this->worker->id,
+            'type' => Absence::TYPE_VACATION,
+            'subtype' => Absence::SUBTYPE_PERSONAL,
             'start_date' => '2026-06-02',
-            'end_date'   => '2026-06-03',
+            'end_date' => '2026-06-03',
         ]);
 
         $days = (new WorkerReport($this->worker, Carbon::parse('2026-06-01'), Carbon::parse('2026-06-07')))->days();
@@ -93,11 +94,11 @@ class ReportDaysTest extends TestCase
     public function test_company_wide_absences_are_included(): void
     {
         Absence::create([
-            'user_id'    => null,
-            'type'       => Absence::TYPE_HOLIDAY,
-            'subtype'    => Absence::SUBTYPE_NATIONAL,
+            'user_id' => null,
+            'type' => Absence::TYPE_HOLIDAY,
+            'subtype' => Absence::SUBTYPE_NATIONAL,
             'start_date' => '2026-06-01',
-            'end_date'   => '2026-06-01',
+            'end_date' => '2026-06-01',
         ]);
 
         $days = (new WorkerReport($this->worker, Carbon::parse('2026-06-01'), Carbon::parse('2026-06-07')))->days();
@@ -109,16 +110,16 @@ class ReportDaysTest extends TestCase
     public function test_an_absence_starting_before_the_range_only_shows_its_days_inside(): void
     {
         Absence::create([
-            'user_id'    => $this->worker->id,
-            'type'       => Absence::TYPE_VACATION,
+            'user_id' => $this->worker->id,
+            'type' => Absence::TYPE_VACATION,
             'start_date' => '2026-05-28',
-            'end_date'   => '2026-06-02',
+            'end_date' => '2026-06-02',
         ]);
 
         $days = (new WorkerReport($this->worker, Carbon::parse('2026-06-01'), Carbon::parse('2026-06-07')))->days();
 
         $this->assertSame(['2026-06-01', '2026-06-02'], array_map(
-            fn(array $day) => $day['date']->toDateString(),
+            fn (array $day) => $day['date']->toDateString(),
             $days,
         ));
     }
@@ -126,16 +127,16 @@ class ReportDaysTest extends TestCase
     public function test_the_detailed_pdf_shows_the_absence_on_its_day(): void
     {
         Absence::create([
-            'user_id'    => $this->worker->id,
-            'type'       => Absence::TYPE_HOLIDAY,
-            'subtype'    => Absence::SUBTYPE_NATIONAL,
+            'user_id' => $this->worker->id,
+            'type' => Absence::TYPE_HOLIDAY,
+            'subtype' => Absence::SUBTYPE_NATIONAL,
             'start_date' => '2026-06-02',
-            'end_date'   => '2026-06-02',
+            'end_date' => '2026-06-02',
         ]);
 
         $html = view('panel.reports.pdf', [
-            'report'   => new WorkerReport($this->worker, Carbon::parse('2026-06-01'), Carbon::parse('2026-06-07')),
-            'company'  => self::COMPANY,
+            'report' => new WorkerReport($this->worker, Carbon::parse('2026-06-01'), Carbon::parse('2026-06-07')),
+            'company' => self::COMPANY,
             'detailed' => true,
         ])->render();
 
@@ -155,16 +156,16 @@ class ReportDaysTest extends TestCase
         }
 
         Absence::create([
-            'user_id'    => $this->worker->id,
-            'type'       => Absence::TYPE_HOLIDAY,
-            'subtype'    => Absence::SUBTYPE_NATIONAL,
+            'user_id' => $this->worker->id,
+            'type' => Absence::TYPE_HOLIDAY,
+            'subtype' => Absence::SUBTYPE_NATIONAL,
             'start_date' => '2026-06-02',
-            'end_date'   => '2026-06-02',
+            'end_date' => '2026-06-02',
         ]);
 
         $html = view('panel.reports.pdf', [
-            'report'   => new WorkerReport($this->worker, Carbon::parse('2026-06-01'), Carbon::parse('2026-06-07')),
-            'company'  => self::COMPANY,
+            'report' => new WorkerReport($this->worker, Carbon::parse('2026-06-01'), Carbon::parse('2026-06-07')),
+            'company' => self::COMPANY,
             'detailed' => false,
         ])->render();
 

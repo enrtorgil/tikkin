@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Panel;
 
 use App\Http\Controllers\Controller;
@@ -38,24 +39,24 @@ class AccessLogController extends Controller
                 'users.name as user_name', 'users.role as user_role',
                 'targets.name as target_name', 'targets.role as target_role',
             ])
-            ->when($request->filled('user_id'), fn($query) => $query->where('access_logs.user_id', $request->integer('user_id')))
+            ->when($request->filled('user_id'), fn ($query) => $query->where('access_logs.user_id', $request->integer('user_id')))
             ->when($request->filled('event') && in_array($request->input('event'), AccessLog::EVENTS, true),
-                fn($query) => $query->where('access_logs.event', $request->input('event')))
-            ->when($request->filled('from'), fn($query) => $query->where('access_logs.created_at', '>=', $request->date('from')->startOfDay()))
-            ->when($request->filled('to'), fn($query) => $query->where('access_logs.created_at', '<=', $request->date('to')->endOfDay()));
+                fn ($query) => $query->where('access_logs.event', $request->input('event')))
+            ->when($request->filled('from'), fn ($query) => $query->where('access_logs.created_at', '>=', $request->date('from')->startOfDay()))
+            ->when($request->filled('to'), fn ($query) => $query->where('access_logs.created_at', '<=', $request->date('to')->endOfDay()));
 
         return DataTables::eloquent($logs)
-            ->editColumn('created_at', fn(AccessLog $log) => $log->created_at->format('d/m/Y H:i:s'))
-            ->addColumn('who', fn(AccessLog $log) => view('panel.access-logs.partials.who', ['log' => $log])->render())
-            ->addColumn('event_label', fn(AccessLog $log) => view('panel.access-logs.partials.event-badge', ['log' => $log])->render())
-            ->editColumn('ip', fn(AccessLog $log) => $log->ip ?? '—')
-            ->addColumn('device', fn(AccessLog $log) => view('panel.access-logs.partials.device', [
+            ->editColumn('created_at', fn (AccessLog $log) => $log->created_at->format('d/m/Y H:i:s'))
+            ->addColumn('who', fn (AccessLog $log) => view('panel.access-logs.partials.who', ['log' => $log])->render())
+            ->addColumn('event_label', fn (AccessLog $log) => view('panel.access-logs.partials.event-badge', ['log' => $log])->render())
+            ->editColumn('ip', fn (AccessLog $log) => $log->ip ?? '—')
+            ->addColumn('device', fn (AccessLog $log) => view('panel.access-logs.partials.device', [
                 'summary' => UserAgent::summarize($log->user_agent), 'agent' => $log->user_agent,
             ])->render())
-            ->filterColumn('who', fn($query, $keyword) => $query
-                    ->where('users.name', 'like', "%{$keyword}%")
-                    ->orWhere('access_logs.identifier', 'like', "%{$keyword}%"))
-            ->setRowClass(fn(AccessLog $log) => $log->event === AccessLog::FAILED ? 'row-pending' : '')
+            ->filterColumn('who', fn ($query, $keyword) => $query
+                ->where('users.name', 'like', "%{$keyword}%")
+                ->orWhere('access_logs.identifier', 'like', "%{$keyword}%"))
+            ->setRowClass(fn (AccessLog $log) => $log->event === AccessLog::FAILED ? 'row-pending' : '')
             ->rawColumns(['who', 'event_label', 'device'])
             ->orderColumn('created_at', 'access_logs.created_at $1')
             ->toJson();

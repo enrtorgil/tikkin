@@ -1,4 +1,5 @@
 <?php
+
 namespace Tests\Feature;
 
 use App\Models\Absence;
@@ -29,7 +30,7 @@ class ImpersonationTest extends TestCase
         parent::setUp();
 
         $this->superadmin = User::factory()->superadmin()->create();
-        $this->worker     = User::factory()->worker()->create();
+        $this->worker = User::factory()->worker()->create();
         Setting::set('feature_control_turnos', '1');
     }
 
@@ -116,16 +117,16 @@ class ImpersonationTest extends TestCase
     {
         $admin = User::factory()->admin()->create();
         $entry = TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => now()->subDay()->setTime(8, 0),
+            'clock_in' => now()->subDay()->setTime(8, 0),
             'clock_out' => now()->subDay()->setTime(16, 0),
         ]);
 
         $this->actingAs($this->superadmin)->post(route('panel.impersonate.start', $admin));
 
         $this->put(route('panel.entries.update', $entry), [
-            'clock_in'  => now()->subDay()->setTime(8, 0)->format('Y-m-d H:i'),
+            'clock_in' => now()->subDay()->setTime(8, 0)->format('Y-m-d H:i'),
             'clock_out' => now()->subDay()->setTime(17, 0)->format('Y-m-d H:i'),
-            'reason'    => 'El trabajador avisa de que salió a las 17:00.',
+            'reason' => 'El trabajador avisa de que salió a las 17:00.',
         ])->assertRedirect();
 
         $this->assertSame('17:00', $entry->fresh()->clock_out->format('H:i'));
@@ -142,21 +143,21 @@ class ImpersonationTest extends TestCase
     {
         $admin = User::factory()->admin()->create(['name' => 'Admin Cliente']);
         $entry = TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => now()->subDay()->setTime(8, 0),
+            'clock_in' => now()->subDay()->setTime(8, 0),
             'clock_out' => now()->subDay()->setTime(16, 0),
         ]);
 
         $this->actingAs($this->superadmin)->post(route('panel.impersonate.start', $admin));
         $this->put(route('panel.entries.update', $entry), [
-            'clock_in'  => now()->subDay()->setTime(8, 0)->format('Y-m-d H:i'),
+            'clock_in' => now()->subDay()->setTime(8, 0)->format('Y-m-d H:i'),
             'clock_out' => now()->subDay()->setTime(17, 0)->format('Y-m-d H:i'),
-            'reason'    => 'Corrección hecha desde soporte.',
+            'reason' => 'Corrección hecha desde soporte.',
         ]);
         $this->delete(route('impersonate.stop'));
 
         // En el registro de trazabilidad el autor es el superadmin, que es quien
         // pulsó el botón, no «Admin Cliente», cuya identidad solo estaba usando.
-        $response = $this->getJson(route('panel.incidents.data') . '?draw=1&start=0&length=25');
+        $response = $this->getJson(route('panel.incidents.data').'?draw=1&start=0&length=25');
 
         $response->assertOk();
         $author = $response->json('data.0.author');

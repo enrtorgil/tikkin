@@ -1,4 +1,5 @@
 <?php
+
 namespace Tests\Feature\Panel;
 
 use App\Models\Setting;
@@ -36,13 +37,13 @@ class SettingsTest extends TestCase
     public function test_admin_can_update_company_and_toggles(): void
     {
         $response = $this->actingAs($this->admin)->put('/panel/settings', [
-            'company_name'               => 'Empresa Demo S.L.',
-            'company_cif'                => 'B12345678',
-            'company_email'              => 'info@example.com',
-            'feature_control_turnos'     => '1',
-            'feature_geolocalizacion'    => '1',
+            'company_name' => 'Empresa Demo S.L.',
+            'company_cif' => 'B12345678',
+            'company_email' => 'info@example.com',
+            'feature_control_turnos' => '1',
+            'feature_geolocalizacion' => '1',
             // cierre automático y duración máxima sin marcar → '0'
-            'default_auto_close_time'    => '22:00',
+            'default_auto_close_time' => '22:00',
             'default_max_shift_duration' => '600',
         ]);
 
@@ -69,17 +70,17 @@ class SettingsTest extends TestCase
         $blue = BrandPalette::PALETTES['blue']['600'];
 
         $this->actingAs($this->admin)->get('/panel/settings')
-            ->assertSee('--color-brand-600:' . $blue, false);
+            ->assertSee('--color-brand-600:'.$blue, false);
 
         $this->actingAs(User::factory()->worker()->create())->get('/clock')
-            ->assertSee('--color-brand-600:' . $blue, false);
+            ->assertSee('--color-brand-600:'.$blue, false);
 
         auth()->logout();
 
         $this->get('/login')
             ->assertOk()
-            ->assertSee('--color-brand-600:' . $blue, false)
-            ->assertDontSee('--color-brand-600:' . BrandPalette::PALETTES['orange']['600'], false);
+            ->assertSee('--color-brand-600:'.$blue, false)
+            ->assertDontSee('--color-brand-600:'.BrandPalette::PALETTES['orange']['600'], false);
     }
 
     public function test_an_unknown_palette_is_rejected_and_the_app_falls_back(): void
@@ -92,7 +93,7 @@ class SettingsTest extends TestCase
         auth()->logout();
 
         $this->assertSame('orange', BrandPalette::current());
-        $this->get('/login')->assertSee('--color-brand-600:' . BrandPalette::PALETTES['orange']['600'], false);
+        $this->get('/login')->assertSee('--color-brand-600:'.BrandPalette::PALETTES['orange']['600'], false);
     }
 
     /** Sin esto, una paleta nueva mal elegida deja la app ilegible y nada falla. */
@@ -101,7 +102,7 @@ class SettingsTest extends TestCase
         // PHP convierte las claves numéricas a int, así que se comparan como tal.
         $shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
-        $orange   = BrandPalette::PALETTES['orange'];
+        $orange = BrandPalette::PALETTES['orange'];
         $minOn600 = $this->contrast('#ffffff', $orange['600']);
         $minOn500 = $this->contrast('#ffffff', $orange['500']);
 
@@ -147,7 +148,7 @@ class SettingsTest extends TestCase
             $channels = [];
 
             foreach ([0, 2, 4] as $offset) {
-                $value      = hexdec(substr(ltrim($hex, '#'), $offset, 2)) / 255;
+                $value = hexdec(substr(ltrim($hex, '#'), $offset, 2)) / 255;
                 $channels[] = $value <= 0.03928 ? $value / 12.92 : (($value + 0.055) / 1.055) ** 2.4;
             }
 
@@ -155,7 +156,7 @@ class SettingsTest extends TestCase
         };
 
         $light = max($luminance($a), $luminance($b));
-        $dark  = min($luminance($a), $luminance($b));
+        $dark = min($luminance($a), $luminance($b));
 
         return ($light + 0.05) / ($dark + 0.05);
     }
@@ -168,15 +169,15 @@ class SettingsTest extends TestCase
 
         $this->get('/login')
             ->assertOk()
-            ->assertSee('data:image/svg+xml,' . rawurlencode('<svg'), false)
-            ->assertSee(rawurlencode('stop-color="' . $green . '"'), false);
+            ->assertSee('data:image/svg+xml,'.rawurlencode('<svg'), false)
+            ->assertSee(rawurlencode('stop-color="'.$green.'"'), false);
     }
 
     public function test_invalid_values_are_rejected(): void
     {
         $this->actingAs($this->admin)->put('/panel/settings', [
-            'company_email'              => 'no-es-un-email',
-            'default_auto_close_time'    => '25:99',
+            'company_email' => 'no-es-un-email',
+            'default_auto_close_time' => '25:99',
             'default_max_shift_duration' => '5',
         ])->assertSessionHasErrors(['company_email', 'default_auto_close_time', 'default_max_shift_duration']);
     }

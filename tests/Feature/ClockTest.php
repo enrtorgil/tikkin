@@ -1,4 +1,5 @@
 <?php
+
 namespace Tests\Feature;
 
 use App\Models\Setting;
@@ -53,7 +54,7 @@ class ClockTest extends TestCase
         // Regresión: un fichaje CERRADO con entrada posterior (p. ej. añadido o
         // corregido hacia el futuro) no debe tapar al turno realmente abierto
         TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => now()->addHours(2),
+            'clock_in' => now()->addHours(2),
             'clock_out' => now()->addHours(4),
         ]);
         TimeEntry::factory()->for($this->worker)->open()->create(['clock_in' => now()->subHour()]);
@@ -96,8 +97,8 @@ class ClockTest extends TestCase
 
         // Mañana de 4 h cerrada como pausa (turno sin finalizar)
         TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'   => '2026-07-08 09:00:00',
-            'clock_out'  => '2026-07-08 13:00:00',
+            'clock_in' => '2026-07-08 09:00:00',
+            'clock_out' => '2026-07-08 13:00:00',
             'end_reason' => TimeEntry::END_BREAK,
         ]);
 
@@ -111,8 +112,8 @@ class ClockTest extends TestCase
     public function test_resume_after_a_break_opens_a_new_shift(): void
     {
         TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'   => now()->subHours(3),
-            'clock_out'  => now()->subHour(),
+            'clock_in' => now()->subHours(3),
+            'clock_out' => now()->subHour(),
             'end_reason' => TimeEntry::END_BREAK,
         ]);
 
@@ -128,8 +129,8 @@ class ClockTest extends TestCase
 
         // Mañana trabajada (4 h) + pausa, y turno reanudado a las 14:00
         TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'   => '2026-07-08 09:00:00',
-            'clock_out'  => '2026-07-08 13:00:00',
+            'clock_in' => '2026-07-08 09:00:00',
+            'clock_out' => '2026-07-08 13:00:00',
             'end_reason' => TimeEntry::END_BREAK,
         ]);
         TimeEntry::factory()->for($this->worker)->open()->create(['clock_in' => '2026-07-08 14:00:00']);
@@ -148,8 +149,8 @@ class ClockTest extends TestCase
 
         // Jornada de la mañana FINALIZADA (end_reason = shift), no una pausa
         TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'   => '2026-07-08 09:00:00',
-            'clock_out'  => '2026-07-08 13:00:00',
+            'clock_in' => '2026-07-08 09:00:00',
+            'clock_out' => '2026-07-08 13:00:00',
             'end_reason' => TimeEntry::END_SHIFT,
         ]);
         // Turno nuevo iniciado a las 14:00
@@ -169,8 +170,8 @@ class ClockTest extends TestCase
 
         // Jornada anterior finalizada hace 2 h
         TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'   => '2026-07-08 09:00:00',
-            'clock_out'  => '2026-07-08 13:00:00',
+            'clock_in' => '2026-07-08 09:00:00',
+            'clock_out' => '2026-07-08 13:00:00',
             'end_reason' => TimeEntry::END_SHIFT,
         ]);
 
@@ -182,8 +183,8 @@ class ClockTest extends TestCase
     public function test_finish_from_a_break_marks_the_last_segment_as_shift_end(): void
     {
         $break = TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'   => now()->subHours(3),
-            'clock_out'  => now()->subHour(),
+            'clock_in' => now()->subHours(3),
+            'clock_out' => now()->subHour(),
             'end_reason' => TimeEntry::END_BREAK,
         ]);
 
@@ -196,7 +197,7 @@ class ClockTest extends TestCase
 
     public function test_toggle_only_affects_own_entries(): void
     {
-        $other      = User::factory()->worker()->create();
+        $other = User::factory()->worker()->create();
         $othersOpen = TimeEntry::factory()->for($other)->open()->create();
 
         $this->actingAs($this->worker)->post('/clock');
@@ -209,7 +210,7 @@ class ClockTest extends TestCase
     {
         foreach (range(1, 6) as $daysAgo) {
             TimeEntry::factory()->for($this->worker)->create([
-                'clock_in'  => now()->subDays($daysAgo)->setTime(5 + $daysAgo, $daysAgo),
+                'clock_in' => now()->subDays($daysAgo)->setTime(5 + $daysAgo, $daysAgo),
                 'clock_out' => now()->subDays($daysAgo)->setTime(14 + $daysAgo, $daysAgo),
             ]);
         }
@@ -242,7 +243,7 @@ class ClockTest extends TestCase
         Setting::set('feature_geolocalizacion', '1');
 
         $this->actingAs($this->worker)->post('/clock', [
-            'latitude'  => '39.4699075',
+            'latitude' => '39.4699075',
             'longitude' => '-0.3762881',
         ]);
 
@@ -256,7 +257,7 @@ class ClockTest extends TestCase
         Setting::set('feature_geolocalizacion', '0');
 
         $this->actingAs($this->worker)->post('/clock', [
-            'latitude'  => '39.4699075',
+            'latitude' => '39.4699075',
             'longitude' => '-0.3762881',
         ]);
 
@@ -274,7 +275,7 @@ class ClockTest extends TestCase
         ]);
 
         $this->actingAs($this->worker)->post('/clock', [
-            'action'   => 'finish',
+            'action' => 'finish',
             'latitude' => '39.4780000', 'longitude' => '-0.3810000',
         ]);
 
@@ -292,7 +293,7 @@ class ClockTest extends TestCase
         ]);
 
         $this->actingAs($this->worker)->post('/clock', [
-            'action'   => 'pause',
+            'action' => 'pause',
             'latitude' => '39.4780000', 'longitude' => '-0.3810000',
         ]);
 

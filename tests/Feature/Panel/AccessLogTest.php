@@ -1,4 +1,5 @@
 <?php
+
 namespace Tests\Feature\Panel;
 
 use App\Models\AccessLog;
@@ -14,8 +15,8 @@ class AccessLogTest extends TestCase
     public function test_admin_login_is_recorded(): void
     {
         $admin = User::factory()->create([
-            'role'     => User::ROLE_ADMIN,
-            'email'    => 'jefa@empresa.com',
+            'role' => User::ROLE_ADMIN,
+            'email' => 'jefa@empresa.com',
             'password' => Hash::make('secreto123'),
         ]);
 
@@ -96,7 +97,7 @@ class AccessLogTest extends TestCase
     public function test_impersonation_is_recorded_as_such_and_not_as_a_login(): void
     {
         $superadmin = User::factory()->create(['role' => User::ROLE_SUPERADMIN]);
-        $worker     = User::factory()->create(['role' => User::ROLE_USER, 'active' => true]);
+        $worker = User::factory()->create(['role' => User::ROLE_USER, 'active' => true]);
 
         $this->actingAs($superadmin)->post("/panel/impersonate/{$worker->id}");
 
@@ -109,7 +110,7 @@ class AccessLogTest extends TestCase
     public function test_ending_impersonation_is_recorded(): void
     {
         $superadmin = User::factory()->create(['role' => User::ROLE_SUPERADMIN]);
-        $worker     = User::factory()->create(['role' => User::ROLE_USER, 'active' => true]);
+        $worker = User::factory()->create(['role' => User::ROLE_USER, 'active' => true]);
 
         $this->actingAs($superadmin)->post("/panel/impersonate/{$worker->id}");
         $this->delete('/impersonate');
@@ -122,7 +123,7 @@ class AccessLogTest extends TestCase
 
     public function test_only_the_superadmin_reaches_the_page(): void
     {
-        $admin      = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
         $superadmin = User::factory()->create(['role' => User::ROLE_SUPERADMIN]);
 
         $this->actingAs($admin)->get('/panel/access-logs')->assertForbidden();
@@ -132,7 +133,7 @@ class AccessLogTest extends TestCase
 
     public function test_the_menu_entry_is_superadmin_only(): void
     {
-        $admin      = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
         $superadmin = User::factory()->create(['role' => User::ROLE_SUPERADMIN]);
 
         $this->actingAs($admin)->get('/panel')->assertDontSee(route('panel.access-logs.index'));

@@ -11,13 +11,13 @@ use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__ . '/../routes/web.php',
-        commands: __DIR__ . '/../routes/console.php',
+        web: __DIR__.'/../routes/web.php',
+        commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'admin'  => EnsureUserIsAdmin::class,
+            'admin' => EnsureUserIsAdmin::class,
             'active' => EnsureUserIsActive::class,
         ]);
 
@@ -25,21 +25,21 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Invitados al login unificado: con la pestaña de admin activa si venían del panel
         $middleware->redirectGuestsTo(
-            fn(Request $request) => $request->is('panel*')
+            fn (Request $request) => $request->is('panel*')
                 ? route('login', ['tab' => 'admin'])
                 : route('login'),
         );
 
         // Usuarios autenticados en rutas de invitado: cada rol a su pantalla
         $middleware->redirectUsersTo(
-            fn(Request $request) => $request->user()?->isAdmin()
+            fn (Request $request) => $request->user()?->isAdmin()
                 ? route('panel.dashboard')
                 : route('clock.show'),
         );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn(Request $request) => $request->is('api/*'),
+            fn (Request $request) => $request->is('api/*'),
         );
 
         // CSRF caducado (página abierta demasiado tiempo): en vez del 419,

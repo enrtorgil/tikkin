@@ -1,4 +1,5 @@
 <?php
+
 namespace Tests\Feature\Panel;
 
 use App\Models\TimeEntry;
@@ -19,7 +20,7 @@ class TimeEntryHistoryTest extends TestCase
     {
         parent::setUp();
 
-        $this->admin  = User::factory()->admin()->create();
+        $this->admin = User::factory()->admin()->create();
         $this->worker = User::factory()->worker()->create();
     }
 
@@ -31,7 +32,7 @@ class TimeEntryHistoryTest extends TestCase
         $this->actingAs($this->admin)->get('/panel/entries')->assertOk();
 
         $response = $this->actingAs($this->admin)->getJson(
-            '/panel/entries/data?draw=1&start=0&length=25&worker_id=' . $this->worker->id . '&from=2026-06-01&to=2026-06-30',
+            '/panel/entries/data?draw=1&start=0&length=25&worker_id='.$this->worker->id.'&from=2026-06-01&to=2026-06-30',
         );
 
         $response->assertOk()->assertJsonPath('recordsFiltered', 1);
@@ -57,14 +58,14 @@ class TimeEntryHistoryTest extends TestCase
     public function test_correcting_an_entry_creates_an_edit_incident(): void
     {
         $entry = TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => '2026-06-15 09:00:00',
+            'clock_in' => '2026-06-15 09:00:00',
             'clock_out' => '2026-06-15 17:00:00',
         ]);
 
         $this->actingAs($this->admin)->put("/panel/entries/{$entry->id}", [
-            'clock_in'  => '2026-06-15T08:30',
+            'clock_in' => '2026-06-15T08:30',
             'clock_out' => '2026-06-15T17:00',
-            'reason'    => 'El trabajador olvidó fichar a su hora real de entrada.',
+            'reason' => 'El trabajador olvidó fichar a su hora real de entrada.',
         ])->assertSessionHasNoErrors();
 
         $entry->refresh();
@@ -84,7 +85,7 @@ class TimeEntryHistoryTest extends TestCase
         $entry = TimeEntry::factory()->for($this->worker)->create();
 
         $this->actingAs($this->admin)->put("/panel/entries/{$entry->id}", [
-            'clock_in'  => '2026-06-15T08:30',
+            'clock_in' => '2026-06-15T08:30',
             'clock_out' => '2026-06-15T17:00',
         ])->assertSessionHasErrors('reason');
 
@@ -96,23 +97,23 @@ class TimeEntryHistoryTest extends TestCase
         $entry = TimeEntry::factory()->for($this->worker)->create();
 
         $this->actingAs($this->admin)->put("/panel/entries/{$entry->id}", [
-            'clock_in'  => '2026-06-15T17:00',
+            'clock_in' => '2026-06-15T17:00',
             'clock_out' => '2026-06-15T09:00',
-            'reason'    => 'Motivo cualquiera de prueba.',
+            'reason' => 'Motivo cualquiera de prueba.',
         ])->assertSessionHasErrors('clock_out');
     }
 
     public function test_correction_without_changes_is_rejected(): void
     {
         $entry = TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => '2026-06-15 09:00:00',
+            'clock_in' => '2026-06-15 09:00:00',
             'clock_out' => '2026-06-15 17:00:00',
         ]);
 
         $this->actingAs($this->admin)->put("/panel/entries/{$entry->id}", [
-            'clock_in'  => '2026-06-15T09:00',
+            'clock_in' => '2026-06-15T09:00',
             'clock_out' => '2026-06-15T17:00',
-            'reason'    => 'No cambia nada realmente.',
+            'reason' => 'No cambia nada realmente.',
         ])->assertSessionHasErrors('reason');
 
         $this->assertDatabaseCount('time_entry_incidents', 0);
@@ -122,19 +123,19 @@ class TimeEntryHistoryTest extends TestCase
     {
         // El trabajador ya tiene un fichaje de 09:00 a 12:00
         TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => '2026-06-15 09:00:00',
+            'clock_in' => '2026-06-15 09:00:00',
             'clock_out' => '2026-06-15 12:00:00',
         ]);
         // Otro de 14:00 a 17:00 que intentamos estirar hacia atrás, pisando el primero
         $entry = TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => '2026-06-15 14:00:00',
+            'clock_in' => '2026-06-15 14:00:00',
             'clock_out' => '2026-06-15 17:00:00',
         ]);
 
         $this->actingAs($this->admin)->put("/panel/entries/{$entry->id}", [
-            'clock_in'  => '2026-06-15T11:00',
+            'clock_in' => '2026-06-15T11:00',
             'clock_out' => '2026-06-15T17:00',
-            'reason'    => 'Corrección que solapa el fichaje de la mañana.',
+            'reason' => 'Corrección que solapa el fichaje de la mañana.',
         ])->assertSessionHasErrors('clock_in');
 
         $this->assertSame('14:00', $entry->fresh()->clock_in->format('H:i'));
@@ -144,7 +145,7 @@ class TimeEntryHistoryTest extends TestCase
     public function test_deleting_an_entry_creates_a_surviving_delete_incident(): void
     {
         $entry = TimeEntry::factory()->for($this->worker)->create([
-            'clock_in'  => '2026-06-15 09:00:00',
+            'clock_in' => '2026-06-15 09:00:00',
             'clock_out' => '2026-06-15 17:00:00',
         ]);
 
@@ -175,10 +176,10 @@ class TimeEntryHistoryTest extends TestCase
     public function test_incidents_log_is_visible_and_readonly_for_admin(): void
     {
         TimeEntryIncident::create([
-            'user_id'      => $this->worker->id,
-            'created_by'   => $this->admin->id,
-            'action'       => TimeEntryIncident::ACTION_DELETE,
-            'reason'       => 'Prueba de registro.',
+            'user_id' => $this->worker->id,
+            'created_by' => $this->admin->id,
+            'action' => TimeEntryIncident::ACTION_DELETE,
+            'reason' => 'Prueba de registro.',
             'old_clock_in' => '2026-06-15 09:00:00',
         ]);
 

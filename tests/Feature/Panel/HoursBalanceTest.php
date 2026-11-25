@@ -1,4 +1,5 @@
 <?php
+
 namespace Tests\Feature\Panel;
 
 use App\Models\Absence;
@@ -19,15 +20,15 @@ class HoursBalanceTest extends TestCase
     {
         // Contrato 8 h/día, corte el lunes 6-jul, saldo inicial +5 h.
         $worker = User::factory()->worker()->create([
-            'contract_hours'  => 8,
+            'contract_hours' => 8,
             'contract_period' => 'day',
             'balance_opening' => 5,
-            'balance_since'   => '2026-07-06',
+            'balance_since' => '2026-07-06',
         ]);
 
         // Trabaja 10 h ese lunes → +2 h frente al objetivo diario de 8 h.
         TimeEntry::factory()->for($worker)->create([
-            'clock_in'  => '2026-07-06 08:00:00',
+            'clock_in' => '2026-07-06 08:00:00',
             'clock_out' => '2026-07-06 18:00:00',
         ]);
 
@@ -39,18 +40,18 @@ class HoursBalanceTest extends TestCase
 
     public function test_justified_absence_is_neutral_but_unjustified_counts_against(): void
     {
-        $make = fn(string $subtype) => tap(User::factory()->worker()->create([
-            'contract_hours'  => 8,
+        $make = fn (string $subtype) => tap(User::factory()->worker()->create([
+            'contract_hours' => 8,
             'contract_period' => 'day',
-            'balance_since'   => '2026-07-06',
+            'balance_since' => '2026-07-06',
         ]), function (User $worker) use ($subtype) {
             // Sin fichar, ausencia de día completo lunes+martes (2 días laborables).
             Absence::create([
-                'user_id'    => $worker->id,
-                'type'       => $subtype === Absence::SUBTYPE_UNJUSTIFIED ? Absence::TYPE_LEAVE : Absence::TYPE_VACATION,
-                'subtype'    => $subtype,
+                'user_id' => $worker->id,
+                'type' => $subtype === Absence::SUBTYPE_UNJUSTIFIED ? Absence::TYPE_LEAVE : Absence::TYPE_VACATION,
+                'subtype' => $subtype,
                 'start_date' => '2026-07-06',
-                'end_date'   => '2026-07-07',
+                'end_date' => '2026-07-07',
                 'created_by' => $worker->id,
             ]);
         });
@@ -69,14 +70,14 @@ class HoursBalanceTest extends TestCase
     public function test_adjustments_settle_hours_from_the_balance(): void
     {
         $worker = User::factory()->worker()->create([
-            'contract_hours'  => 8,
+            'contract_hours' => 8,
             'contract_period' => 'day',
-            'balance_since'   => '2026-07-06',
+            'balance_since' => '2026-07-06',
         ]);
 
         // Trabaja justo el objetivo del lunes → diferencia 0, saldo 0.
         TimeEntry::factory()->for($worker)->create([
-            'clock_in'  => '2026-07-06 08:00:00',
+            'clock_in' => '2026-07-06 08:00:00',
             'clock_out' => '2026-07-06 16:00:00',
         ]);
 
@@ -92,7 +93,7 @@ class HoursBalanceTest extends TestCase
 
     public function test_admin_can_add_and_delete_a_balance_adjustment(): void
     {
-        $admin  = User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
         $worker = User::factory()->worker()->create(['contract_hours' => 40, 'contract_period' => 'week']);
 
         $this->actingAs($admin)->post(route('panel.users.adjustments.store', $worker), [
@@ -111,19 +112,19 @@ class HoursBalanceTest extends TestCase
 
     public function test_compensation_absence_spends_the_balance_exactly_once(): void
     {
-        $admin  = User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
         $worker = User::factory()->worker()->create([
-            'contract_hours'  => 8,
+            'contract_hours' => 8,
             'contract_period' => 'day',
             'balance_opening' => 8, // +8 h de superávit por compensar
-            'balance_since'   => '2026-07-06',
+            'balance_since' => '2026-07-06',
         ]);
 
         // Libranza de un día completo (lunes 6-jul) a cuenta de la bolsa.
         $this->actingAs($admin)->post('/panel/absences', [
-            'user_id'    => $worker->id,
-            'type'       => Absence::TYPE_LEAVE,
-            'subtype'    => Absence::SUBTYPE_COMPENSATION,
+            'user_id' => $worker->id,
+            'type' => Absence::TYPE_LEAVE,
+            'subtype' => Absence::SUBTYPE_COMPENSATION,
             'start_date' => '2026-07-06',
         ])->assertRedirect(route('panel.absences.index'));
 
@@ -138,20 +139,20 @@ class HoursBalanceTest extends TestCase
 
     public function test_deleting_a_compensation_absence_leaves_no_charge_behind(): void
     {
-        $admin  = User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
         $worker = User::factory()->worker()->create([
-            'contract_hours'  => 8, 'contract_period' => 'day',
-            'balance_opening' => 8, 'balance_since'   => '2026-07-06',
+            'contract_hours' => 8, 'contract_period' => 'day',
+            'balance_opening' => 8, 'balance_since' => '2026-07-06',
         ]);
 
         $this->actingAs($admin)->post('/panel/absences', [
-            'user_id'    => $worker->id,
-            'type'       => Absence::TYPE_LEAVE,
-            'subtype'    => Absence::SUBTYPE_COMPENSATION,
+            'user_id' => $worker->id,
+            'type' => Absence::TYPE_LEAVE,
+            'subtype' => Absence::SUBTYPE_COMPENSATION,
             'start_date' => '2026-07-06',
         ]);
 
-        $on     = Carbon::parse('2026-07-06');
+        $on = Carbon::parse('2026-07-06');
         $before = new HoursBalance($worker->refresh(), $on);
         $this->assertSame(0.0, $before->periodDifference(), 'la libranza excusa el objetivo');
         $this->assertSame(8.0, $before->compensationHours(), 'y gasta el saldo');
@@ -169,7 +170,7 @@ class HoursBalanceTest extends TestCase
 
     public function test_time_off_cannot_be_registered_as_a_manual_adjustment(): void
     {
-        $admin  = User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
         $worker = User::factory()->worker()->create(['contract_hours' => 40, 'contract_period' => 'week']);
 
         // Anotar una libranza a mano restaría dos veces: solo existe como ausencia.
@@ -186,17 +187,17 @@ class HoursBalanceTest extends TestCase
      */
     public function test_compensation_charge_follows_the_balance_window(): void
     {
-        $admin  = User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
         $worker = User::factory()->worker()->create([
-            'contract_hours'  => 40, 'contract_period' => 'week',
-            'balance_opening' => 0, 'balance_since'    => '2026-07-06',
+            'contract_hours' => 40, 'contract_period' => 'week',
+            'balance_opening' => 0, 'balance_since' => '2026-07-06',
         ]);
 
         // Libranza de lunes a viernes: 5 jornadas de 8 h.
         $this->actingAs($admin)->post('/panel/absences', [
-            'user_id'    => $worker->id,
-            'type'       => Absence::TYPE_LEAVE,
-            'subtype'    => Absence::SUBTYPE_COMPENSATION,
+            'user_id' => $worker->id,
+            'type' => Absence::TYPE_LEAVE,
+            'subtype' => Absence::SUBTYPE_COMPENSATION,
             'start_date' => '2026-07-06', 'end_date' => '2026-07-10',
         ]);
 
@@ -210,16 +211,16 @@ class HoursBalanceTest extends TestCase
 
     public function test_compensation_charge_follows_the_current_contract(): void
     {
-        $admin  = User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
         $worker = User::factory()->worker()->create([
-            'contract_hours'  => 40, 'contract_period' => 'week',
-            'balance_opening' => 8, 'balance_since'    => '2026-07-06',
+            'contract_hours' => 40, 'contract_period' => 'week',
+            'balance_opening' => 8, 'balance_since' => '2026-07-06',
         ]);
 
         $this->actingAs($admin)->post('/panel/absences', [
-            'user_id'    => $worker->id,
-            'type'       => Absence::TYPE_LEAVE,
-            'subtype'    => Absence::SUBTYPE_COMPENSATION,
+            'user_id' => $worker->id,
+            'type' => Absence::TYPE_LEAVE,
+            'subtype' => Absence::SUBTYPE_COMPENSATION,
             'start_date' => '2026-07-06',
         ]);
 
@@ -233,22 +234,22 @@ class HoursBalanceTest extends TestCase
 
     public function test_compensation_does_not_charge_a_day_that_was_already_free(): void
     {
-        $admin  = User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
         $worker = User::factory()->worker()->create([
-            'contract_hours'  => 40, 'contract_period' => 'week',
-            'balance_opening' => 40, 'balance_since'   => '2026-07-06',
+            'contract_hours' => 40, 'contract_period' => 'week',
+            'balance_opening' => 40, 'balance_since' => '2026-07-06',
         ]);
 
         // Festivo de empresa antiguo (sin trabajador) el miércoles.
         Absence::create([
-            'user_id'    => null, 'type'             => Absence::TYPE_HOLIDAY, 'subtype' => Absence::SUBTYPE_NATIONAL,
-            'start_date' => '2026-07-08', 'end_date' => '2026-07-08', 'created_by'       => $admin->id,
+            'user_id' => null, 'type' => Absence::TYPE_HOLIDAY, 'subtype' => Absence::SUBTYPE_NATIONAL,
+            'start_date' => '2026-07-08', 'end_date' => '2026-07-08', 'created_by' => $admin->id,
         ]);
 
         $this->actingAs($admin)->post('/panel/absences', [
-            'user_id'    => $worker->id,
-            'type'       => Absence::TYPE_LEAVE,
-            'subtype'    => Absence::SUBTYPE_COMPENSATION,
+            'user_id' => $worker->id,
+            'type' => Absence::TYPE_LEAVE,
+            'subtype' => Absence::SUBTYPE_COMPENSATION,
             'start_date' => '2026-07-06', 'end_date' => '2026-07-10',
         ]);
 
@@ -260,10 +261,10 @@ class HoursBalanceTest extends TestCase
 
     public function test_adjustment_outside_the_balance_window_is_rejected(): void
     {
-        $admin  = User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
         $worker = User::factory()->worker()->create([
             'contract_hours' => 40, 'contract_period' => 'week',
-            'balance_since'  => now()->startOfYear()->toDateString(),
+            'balance_since' => now()->startOfYear()->toDateString(),
         ]);
 
         // Fuera de [fecha de corte, hoy] el ajuste se guardaría pero no computaría.
@@ -287,7 +288,7 @@ class HoursBalanceTest extends TestCase
         // por días naturales, un lunes suelto daba 40/7 = 5,71 h y el año 8,03 h, así
         // que la misma ausencia excusaba cantidades distintas → compensaciones descuadradas.)
         $oneDay = new WorkerReport($worker, Carbon::parse('2026-07-06'), Carbon::parse('2026-07-06'));
-        $year   = new WorkerReport($worker, Carbon::parse('2026-01-01'), Carbon::parse('2026-12-31'));
+        $year = new WorkerReport($worker, Carbon::parse('2026-01-01'), Carbon::parse('2026-12-31'));
 
         $this->assertSame(8.0, round($oneDay->dailyTarget(), 2));
         $this->assertSame(8.0, round($year->dailyTarget(), 2));
@@ -300,7 +301,7 @@ class HoursBalanceTest extends TestCase
     public function test_worker_without_contract_has_no_balance(): void
     {
         $worker = User::factory()->worker()->create([
-            'contract_hours'  => null,
+            'contract_hours' => null,
             'contract_period' => null,
         ]);
 
@@ -316,14 +317,14 @@ class HoursBalanceTest extends TestCase
         // solo fichaje el déficit se come el superávit y todo saldría 0.
         $build = function (bool $compensated, bool $paid) use ($on) {
             $worker = User::factory()->worker()->create(['contract_hours' => 8, 'contract_period' => 'day']);
-            $rows   = [];
+            $rows = [];
 
             for ($day = Carbon::parse('2026-01-01'); $day->lte($on); $day->addDay()) {
                 if ($day->isWeekend()) {
                     continue;
                 }
 
-                $date    = $day->toDateString();
+                $date = $day->toDateString();
                 $partial = $compensated && $date === '2026-03-09';
 
                 // El día de la libranza trabaja 6 h: las otras 2 las excusa la ausencia.
@@ -331,9 +332,9 @@ class HoursBalanceTest extends TestCase
                 $hours = $date === '2026-01-05' ? 10 : ($partial ? 6 : 8);
 
                 $rows[] = [
-                    'user_id'    => $worker->id,
-                    'clock_in'   => $start,
-                    'clock_out'  => $start->copy()->addHours($hours),
+                    'user_id' => $worker->id,
+                    'clock_in' => $start,
+                    'clock_out' => $start->copy()->addHours($hours),
                     'created_at' => now(),
                     'updated_at' => now(),
                 ];
@@ -343,10 +344,10 @@ class HoursBalanceTest extends TestCase
 
             if ($compensated) {
                 Absence::create([
-                    'user_id'    => $worker->id, 'type'      => Absence::TYPE_LEAVE,
-                    'subtype'    => Absence::SUBTYPE_COMPENSATION,
+                    'user_id' => $worker->id, 'type' => Absence::TYPE_LEAVE,
+                    'subtype' => Absence::SUBTYPE_COMPENSATION,
                     'start_date' => '2026-03-09', 'end_date' => '2026-03-09',
-                    'start_time' => '08:00', 'end_time'      => '10:00',
+                    'start_time' => '08:00', 'end_time' => '10:00',
                     'created_by' => $worker->id,
                 ]);
             }
@@ -354,7 +355,7 @@ class HoursBalanceTest extends TestCase
             if ($paid) {
                 HoursAdjustment::create([
                     'user_id' => $worker->id, 'date' => '2026-01-05',
-                    'hours'   => -2, 'kind'          => HoursAdjustment::KIND_PAID,
+                    'hours' => -2, 'kind' => HoursAdjustment::KIND_PAID,
                 ]);
             }
 
@@ -381,8 +382,8 @@ class HoursBalanceTest extends TestCase
 
             if ($compensationDate !== null) {
                 Absence::create([
-                    'user_id'    => $worker->id, 'type'           => Absence::TYPE_LEAVE,
-                    'subtype'    => Absence::SUBTYPE_COMPENSATION,
+                    'user_id' => $worker->id, 'type' => Absence::TYPE_LEAVE,
+                    'subtype' => Absence::SUBTYPE_COMPENSATION,
                     'start_date' => $compensationDate, 'end_date' => $compensationDate,
                     'created_by' => $worker->id,
                 ]);
@@ -399,9 +400,9 @@ class HoursBalanceTest extends TestCase
                 $hours = $day->toDateString() === '2026-01-05' ? 16 : 8; // el exceso
 
                 $rows[] = [
-                    'user_id'    => $worker->id,
-                    'clock_in'   => $start,
-                    'clock_out'  => $start->copy()->addHours($hours),
+                    'user_id' => $worker->id,
+                    'clock_in' => $start,
+                    'clock_out' => $start->copy()->addHours($hours),
                     'created_at' => now(),
                     'updated_at' => now(),
                 ];
@@ -555,7 +556,7 @@ class HoursBalanceTest extends TestCase
 
     public function test_admin_can_view_a_worker_balance_page(): void
     {
-        $admin  = User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
         $worker = User::factory()->worker()->create(['name' => 'Bolsa Worker']);
 
         $this->actingAs($admin)
@@ -567,7 +568,7 @@ class HoursBalanceTest extends TestCase
 
     public function test_admin_cannot_view_a_superadmin_balance(): void
     {
-        $admin      = User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
         $superadmin = User::factory()->superadmin()->create();
 
         $this->actingAs($admin)
