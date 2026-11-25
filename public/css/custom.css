@@ -10,112 +10,118 @@ html.dark {
 
 /* ═══════════════════════ MARCA ═══════════════════════ */
 
+.brand {
+    display: inline-flex;
+    align-items: baseline;
+}
+
 .brand-in {
+    margin-left: 0.06em;
+}
+
+.brand-track {
     position: relative;
     display: inline-block;
-    margin-left: 0.06em;
-    transform-origin: 50% 100%;
+    width: 0;
+    height: 1em;
+    transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.brand:hover .brand-track {
+    width: 3em;
 }
 
 .brand-runner {
     position: absolute;
-    left: -0.08em;
-    bottom: 1.06em;
-    width: 0.48em;
-    height: 0.72em;
-    overflow: visible;
+    left: 0.15em;
+    bottom: -0.09em;
+    width: 1.05em;
+    height: 1.05em;
     opacity: 0;
-    pointer-events: none;
-    transform-origin: 50% 100%;
 }
 
-.brand-runner path {
+.runner-stand {
+    opacity: 0;
+}
+
+.runner-wave {
     transform-box: view-box;
+    transform-origin: 11.8px 8px;
 }
 
-.runner-arm-l,
-.runner-arm-r {
-    transform-origin: 8px 9.6px;
-}
-
-.runner-leg-l,
-.runner-leg-r {
-    transform-origin: 8px 15px;
+.brand-check {
+    position: absolute;
+    left: 2.42em;
+    bottom: 0.78em;
+    width: 0.5em;
+    height: 0.5em;
+    opacity: 0;
+    transform: scale(0);
 }
 
 .brand:hover .brand-runner {
-    animation: runner-trip 2.4s ease-out forwards;
+    animation: runner-go 0.85s cubic-bezier(0.3, 0.5, 0.4, 1) forwards;
 }
 
-.brand:hover .brand-in {
-    animation: brand-press 0.5s 1.1s ease-out;
+.brand:hover .runner-frames {
+    animation: runner-cycle 0.36s steps(4) infinite;
 }
 
-.brand:hover .runner-leg-l {
-    animation: runner-swing 0.15s ease-in-out 6 alternate;
+.brand:hover .runner-run {
+    animation: runner-hide 0s 0.85s forwards;
 }
 
-.brand:hover .runner-leg-r {
-    animation: runner-swing-back 0.15s ease-in-out 6 alternate;
+.brand:hover .runner-stand {
+    animation: runner-show 0s 0.85s forwards;
 }
 
-.brand:hover .runner-arm-l {
-    animation: runner-swing-back 0.15s ease-in-out 6 alternate, runner-cheer-l 0.8s 1.15s ease-out forwards;
+.brand:hover .runner-wave {
+    animation: runner-wave 0.9s 0.85s ease-in-out forwards;
 }
 
-.brand:hover .runner-arm-r {
-    animation: runner-swing 0.15s ease-in-out 6 alternate, runner-cheer-r 0.8s 1.15s ease-out forwards;
+.brand:hover .brand-check {
+    animation: brand-check-pop 0.45s 1.1s cubic-bezier(0.3, 1.6, 0.5, 1) forwards;
 }
 
-@keyframes runner-trip {
-    0% { opacity: 0; transform: translate(-2.3em, 0) rotate(12deg); }
-    6% { opacity: 1; }
-    36% { transform: translate(-0.12em, 0) rotate(12deg); }
-    42% { transform: translate(-0.04em, -0.24em) rotate(4deg); }
-    47% { transform: translate(0, 0.03em) rotate(0deg); }
-    58% { transform: translate(0, -0.1em) rotate(0deg); }
-    64% { transform: translate(0, 0.03em) rotate(0deg); }
-    85% { opacity: 1; transform: translate(0, 0.03em) rotate(0deg); }
-    100% { opacity: 0; transform: translate(0, 0.03em) rotate(0deg); }
+@keyframes runner-go {
+    0% { opacity: 0; transform: translateX(0); }
+    12% { opacity: 1; }
+    100% { opacity: 1; transform: translateX(1.45em); }
 }
 
-@keyframes runner-swing {
-    from { transform: rotate(-38deg); }
-    to { transform: rotate(38deg); }
+@keyframes runner-cycle {
+    to { transform: translateX(-96px); }
 }
 
-@keyframes runner-swing-back {
-    from { transform: rotate(38deg); }
-    to { transform: rotate(-38deg); }
+@keyframes runner-hide {
+    to { opacity: 0; }
 }
 
-@keyframes runner-cheer-l {
+@keyframes runner-show {
+    to { opacity: 1; }
+}
+
+@keyframes runner-wave {
     0% { transform: rotate(0deg); }
-    30% { transform: rotate(108deg); }
-    55% { transform: rotate(88deg); }
-    80% { transform: rotate(108deg); }
-    100% { transform: rotate(100deg); }
+    35% { transform: rotate(-120deg); }
+    55% { transform: rotate(-98deg); }
+    75% { transform: rotate(-120deg); }
+    100% { transform: rotate(-110deg); }
 }
 
-@keyframes runner-cheer-r {
-    0% { transform: rotate(0deg); }
-    30% { transform: rotate(-108deg); }
-    55% { transform: rotate(-88deg); }
-    80% { transform: rotate(-108deg); }
-    100% { transform: rotate(-100deg); }
-}
-
-@keyframes brand-press {
-    0%, 100% { transform: none; }
-    30% { transform: scale(1.06, 0.86); }
-    65% { transform: scale(0.97, 1.05); }
+@keyframes brand-check-pop {
+    from { opacity: 0; transform: scale(0); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .brand:hover .brand-runner,
-    .brand:hover .brand-in,
-    .brand:hover .brand-runner path {
-        animation: none;
+    .brand:hover .brand-track {
+        width: 0;
+    }
+
+    .brand-runner,
+    .brand-check {
+        display: none;
     }
 }
 
