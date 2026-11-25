@@ -578,7 +578,7 @@ return [
         'zip_name' => 'Time_entry_reports',
         'zip_hint' => 'One PDF per worker with activity between :from and :to. Choose the version:',
         'detailed_hint' => 'Every clock-in and clock-out, breaks and absences. This is the signed working time record.',
-        'simple_hint' => 'One row per day with the total worked. Management summary.',
+        'simple_hint' => 'One row per day with the total worked and absences. Management summary, not signed.',
     ],
 
     'profile' => [

@@ -145,8 +145,7 @@ class ReportDaysTest extends TestCase
         $this->assertStringContainsString(__('app.absences.subtypes.national'), $html);
     }
 
-    /** El resumido es solo de fichajes: las ausencias no salen. */
-    public function test_the_summary_pdf_has_one_row_per_day_and_no_absences(): void
+    public function test_the_summary_pdf_has_one_row_per_day(): void
     {
         foreach (['08:00' => '12:00', '13:00' => '17:00'] as $in => $out) {
             TimeEntry::factory()->for($this->worker)->create([
@@ -155,6 +154,34 @@ class ReportDaysTest extends TestCase
             ]);
         }
 
+        $html = $this->renderPdf(detailed: false);
+
+        // Primera entrada y última salida del día, con su pausa y su total
+        $this->assertStringContainsString('08:00', $html);
+        $this->assertStringContainsString('17:00', $html);
+        $this->assertStringNotContainsString('12:00', $html);
+    }
+
+    /**
+     * Sin las ausencias, los totales del resumido descontaban horas que el
+     * documento no explicaba.
+     */
+    public function test_the_summary_pdf_shows_absences_on_their_day(): void
+    {
+        TimeEntry::factory()->for($this->worker)->create([
+            'clock_in' => '2026-06-01 08:00:00',
+            'clock_out' => '2026-06-01 14:00:00',
+        ]);
+
+        // Permiso de horas en un día trabajado y festivo en un día sin fichajes
+        Absence::create([
+            'user_id' => $this->worker->id,
+            'type' => Absence::TYPE_LEAVE,
+            'start_date' => '2026-06-01',
+            'end_date' => '2026-06-01',
+            'start_time' => '15:00',
+            'end_time' => '17:00',
+        ]);
         Absence::create([
             'user_id' => $this->worker->id,
             'type' => Absence::TYPE_HOLIDAY,
@@ -163,17 +190,28 @@ class ReportDaysTest extends TestCase
             'end_date' => '2026-06-02',
         ]);
 
-        $html = view('panel.reports.pdf', [
+        $html = $this->renderPdf(detailed: false);
+
+        $this->assertStringContainsString(__('app.absences.types.leave').' 15:00–17:00', $html);
+        $this->assertStringContainsString('2 '.__('app.reports.hours_suffix'), $html);
+        $this->assertStringContainsString('02/06/2026', $html);
+        $this->assertStringContainsString(__('app.absences.subtypes.national'), $html);
+    }
+
+    /** Solo se firma el registro de jornada; el resumido es de gestión. */
+    public function test_only_the_detailed_pdf_has_signatures(): void
+    {
+        $this->assertStringContainsString(__('app.reports.worker_signature'), $this->renderPdf(detailed: true));
+        $this->assertStringNotContainsString(__('app.reports.worker_signature'), $this->renderPdf(detailed: false));
+    }
+
+    private function renderPdf(bool $detailed): string
+    {
+        return view('panel.reports.pdf', [
             'report' => new WorkerReport($this->worker, Carbon::parse('2026-06-01'), Carbon::parse('2026-06-07')),
             'company' => self::COMPANY,
-            'detailed' => false,
+            'detailed' => $detailed,
         ])->render();
-
-        // Primera entrada y última salida del día, con su pausa y su total
-        $this->assertStringContainsString('08:00', $html);
-        $this->assertStringContainsString('17:00', $html);
-        $this->assertStringNotContainsString('12:00', $html);
-        $this->assertStringNotContainsString(__('app.absences.subtypes.national'), $html);
     }
 
     /**

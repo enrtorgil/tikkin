@@ -578,7 +578,7 @@ return [
         'zip_name' => 'Informes_fitxatges',
         'zip_hint' => 'Un PDF per treballador amb activitat entre :from i :to. Tria la versió:',
         'detailed_hint' => 'Cada entrada i sortida, pauses i absències. És el registre de jornada que se signa.',
-        'simple_hint' => 'Una fila per dia amb el total treballat. Resum de gestió.',
+        'simple_hint' => 'Una fila per dia amb el total treballat i les absències. Resum de gestió, sense signatures.',
     ],
 
     'profile' => [

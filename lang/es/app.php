@@ -578,7 +578,7 @@ return [
         'zip_name' => 'Informes_fichajes',
         'zip_hint' => 'Un PDF por trabajador con actividad entre :from y :to. Elige la versión:',
         'detailed_hint' => 'Cada entrada y salida, pausas y ausencias. Es el registro de jornada que se firma.',
-        'simple_hint' => 'Una fila por día con el total trabajado. Resumen de gestión.',
+        'simple_hint' => 'Una fila por día con el total trabajado y las ausencias. Resumen de gestión, sin firmas.',
     ],
 
     'profile' => [

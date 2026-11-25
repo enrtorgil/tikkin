@@ -578,7 +578,7 @@ return [
         'zip_name' => 'Relatorios_marcacoes',
         'zip_hint' => 'Um PDF por trabalhador com atividade entre :from e :to. Escolhe a versão:',
         'detailed_hint' => 'Cada entrada e saída, pausas e ausências. É o registo de jornada que se assina.',
-        'simple_hint' => 'Uma linha por dia com o total trabalhado. Resumo de gestão.',
+        'simple_hint' => 'Uma linha por dia com o total trabalhado e as ausências. Resumo de gestão, sem assinaturas.',
     ],
 
     'profile' => [

@@ -578,7 +578,7 @@ return [
         'zip_name' => 'Fitxaketa_txostenak',
         'zip_hint' => 'PDF bat langile bakoitzeko, :from eta :to artean jarduera izan badu. Aukeratu bertsioa:',
         'detailed_hint' => 'Sarrera eta irteera bakoitza, etenaldiak eta absentziak. Sinatzen den lan-jardunaren erregistroa da.',
-        'simple_hint' => 'Errenkada bat eguneko, landutako guztizkoarekin. Kudeaketa-laburpena.',
+        'simple_hint' => 'Errenkada bat eguneko, landutako guztizkoarekin eta absentziekin. Kudeaketa-laburpena, sinadurarik gabe.',
     ],
 
     'profile' => [

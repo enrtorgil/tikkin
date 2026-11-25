@@ -278,15 +278,33 @@
                 </tr>
             </thead>
             <tbody>
+                {{-- Las ausencias también salen aquí: sin ellas, el descuento de los
+                     totales sería una cifra sin explicar. --}}
                 @foreach ($days as $day)
-                    @continue($day['segments']->isEmpty())
-                    <tr>
-                        <td>{{ $day['date']->format('d/m/Y') }}</td>
-                        <td>{{ $day['segments']->first()->clock_in->format('H:i') }}</td>
-                        <td>{{ $out($day['segments']->last(), $day['date']) }}</td>
-                        <td class="right">{{ $hm($day['breakSeconds']) }}</td>
-                        <td class="right">{{ $hm($day['workedSeconds']) }}</td>
-                    </tr>
+                    @php($printed = false)
+                    @if ($day['segments']->isNotEmpty())
+                        <tr>
+                            <td>{{ $day['date']->format('d/m/Y') }}@php($printed = true)</td>
+                            <td>{{ $day['segments']->first()->clock_in->format('H:i') }}</td>
+                            <td>{{ $out($day['segments']->last(), $day['date']) }}</td>
+                            <td class="right">{{ $hm($day['breakSeconds']) }}</td>
+                            <td class="right">{{ $hm($day['workedSeconds']) }}</td>
+                        </tr>
+                    @endif
+
+                    @foreach ($day['absences'] as $absence)
+                        <tr>
+                            <td>
+                                @unless ($printed)
+                                    {{ $day['date']->format('d/m/Y') }}@php($printed = true)
+                                @endunless
+                            </td>
+                            <td colspan="3" class="absence">{{ $label($absence) }}</td>
+                            <td class="right absence">
+                                {{ $absence->isPartial() ? Numbers::trim($absence->partialHours()) . ' ' . __('app.reports.hours_suffix') : '—' }}
+                            </td>
+                        </tr>
+                    @endforeach
                 @endforeach
             </tbody>
         </table>
@@ -340,20 +358,24 @@
          conflictos con ausencias) son de uso interno y solo se muestran en la
          previsualización del panel: el PDF es el documento oficial que se firma. --}}
 
-    <div class="signatures-wrap">
-        <table class="signatures">
-            {{-- El hueco para firmar es la altura de esta fila, no un margen: al saltar
-                 de página dompdf descarta los márgenes superiores. --}}
-            <tr>
-                <td class="space"></td>
-                <td class="space"></td>
-            </tr>
-            <tr>
-                <td class="caption">{{ __('app.reports.worker_signature') }}</td>
-                <td class="caption">{{ __('app.reports.company_signature') }}</td>
-            </tr>
-        </table>
-    </div>
+    {{-- Solo se firma el detallado, que es el registro de jornada. El resumido es un
+         documento de gestión. --}}
+    @if ($detailed ?? true)
+        <div class="signatures-wrap">
+            <table class="signatures">
+                {{-- El hueco para firmar es la altura de esta fila, no un margen: al saltar
+                     de página dompdf descarta los márgenes superiores. --}}
+                <tr>
+                    <td class="space"></td>
+                    <td class="space"></td>
+                </tr>
+                <tr>
+                    <td class="caption">{{ __('app.reports.worker_signature') }}</td>
+                    <td class="caption">{{ __('app.reports.company_signature') }}</td>
+                </tr>
+            </table>
+        </div>
+    @endif
 
     <p class="footer">{{ __('app.reports.generated_at', ['date' => now()->format('d/m/Y H:i')]) }}</p>
 </body>

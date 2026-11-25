@@ -578,7 +578,7 @@ return [
         'zip_name' => 'Rapports_pointages',
         'zip_hint' => 'Un PDF par salarié ayant travaillé entre le :from et le :to. Choisissez la version :',
         'detailed_hint' => 'Chaque entrée et sortie, pauses et absences. C’est le registre du temps de travail signé.',
-        'simple_hint' => 'Une ligne par jour avec le total travaillé. Résumé de gestion.',
+        'simple_hint' => 'Une ligne par jour avec le total travaillé et les absences. Résumé de gestion, sans signatures.',
     ],
 
     'profile' => [

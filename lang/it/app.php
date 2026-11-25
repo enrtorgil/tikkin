@@ -578,7 +578,7 @@ return [
         'zip_name' => 'Report_timbrature',
         'zip_hint' => 'Un PDF per ogni dipendente con attività tra il :from e il :to. Scegli la versione:',
         'detailed_hint' => 'Ogni entrata e uscita, pause e assenze. È il registro dell’orario che si firma.',
-        'simple_hint' => 'Una riga al giorno con il totale lavorato. Riepilogo gestionale.',
+        'simple_hint' => 'Una riga al giorno con il totale lavorato e le assenze. Riepilogo gestionale, senza firme.',
     ],
 
     'profile' => [

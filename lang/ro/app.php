@@ -578,7 +578,7 @@ return [
         'zip_name' => 'Rapoarte_pontaje',
         'zip_hint' => 'Un PDF pentru fiecare angajat cu activitate între :from și :to. Alege versiunea:',
         'detailed_hint' => 'Fiecare intrare și ieșire, pauze și absențe. Este registrul de pontaj care se semnează.',
-        'simple_hint' => 'Un rând pe zi cu totalul lucrat. Rezumat de gestiune.',
+        'simple_hint' => 'Un rând pe zi cu totalul lucrat și absențele. Rezumat de gestiune, fără semnături.',
     ],
 
     'profile' => [

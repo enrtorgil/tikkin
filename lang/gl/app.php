@@ -578,7 +578,7 @@ return [
         'zip_name' => 'Informes_fichaxes',
         'zip_hint' => 'Un PDF por traballador con actividade entre :from e :to. Escolle a versión:',
         'detailed_hint' => 'Cada entrada e saída, pausas e ausencias. É o rexistro de xornada que se asina.',
-        'simple_hint' => 'Unha fila por día co total traballado. Resumo de xestión.',
+        'simple_hint' => 'Unha fila por día co total traballado e as ausencias. Resumo de xestión, sen sinaturas.',
     ],
 
     'profile' => [

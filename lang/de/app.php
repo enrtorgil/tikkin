@@ -578,7 +578,7 @@ return [
         'zip_name' => 'Zeitberichte',
         'zip_hint' => 'Ein PDF je Mitarbeiter mit Tätigkeit zwischen :from und :to. Wählen Sie die Version:',
         'detailed_hint' => 'Jede Kommt- und Geht-Buchung, Pausen und Abwesenheiten. Das ist die unterzeichnete Arbeitszeiterfassung.',
-        'simple_hint' => 'Eine Zeile pro Tag mit der Gesamtarbeitszeit. Management-Übersicht.',
+        'simple_hint' => 'Eine Zeile pro Tag mit der Gesamtarbeitszeit und den Abwesenheiten. Management-Übersicht ohne Unterschriften.',
     ],
 
     'profile' => [
