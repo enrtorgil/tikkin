@@ -10,17 +10,22 @@ html.dark {
 
 /* ═══════════════════════ MARCA ═══════════════════════ */
 
-/* El lema va debajo del nombre en móvil y a su lado, sobre la misma línea base, desde sm. */
+/* El lema va al lado del nombre, sobre la misma línea base. En móvil no cabe bien
+   (debajo del nombre quedaba apretado) y se oculta. */
 .brand-lockup {
     display: inline-flex;
-    flex-direction: column;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.brand-tagline {
+    display: none;
+    min-width: 0;
 }
 
 @media (min-width: 640px) {
-    .brand-lockup {
-        flex-direction: row;
-        align-items: baseline;
-        gap: 0.75rem;
+    .brand-tagline {
+        display: block;
     }
 }
 

@@ -46,8 +46,7 @@
     <div class="w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl shadow-brand-950/30 ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
 
         <div class="flex items-center justify-between gap-3 border-b border-neutral-100 px-4 py-4 dark:border-white/5 sm:px-8">
-            {{-- El lema solo cuando no se ve el panel de la izquierda (lg), que ya lo dice --}}
-            @include('partials.logo', ['tagline' => true, 'taglineClass' => 'lg:hidden'])
+            @include('partials.logo', ['tagline' => true])
             <div class="flex items-center gap-2">
                 @include('partials.theme-toggle')
                 @include('partials.lang-dropdown')
@@ -97,9 +96,20 @@
                         </g>
                         <rect x="220" y="175" width="108" height="18" rx="9" fill="var(--color-brand-600)"/>
                         <rect x="253" y="181" width="42" height="6" rx="3" fill="var(--color-brand-300)"/>
-                        <path d="M368 188 h34 v14 a12 12 0 0 1 -12 12 h-10 a12 12 0 0 1 -12 -12 Z" fill="var(--color-brand-400)"/>
-                        <path d="M402 192 a9 9 0 0 1 0 16" stroke="var(--color-brand-400)" stroke-width="4" stroke-linecap="round"/>
-                        <path d="M378 178 c0-4 3-4 3-8 M392 178 c0-4 3-4 3-8" stroke="var(--color-brand-300)" stroke-width="2.5" stroke-linecap="round"/>
+                        {{-- Taza: platillo, asa, cuerpo algo más ancho arriba, boca con el café
+                             y vapor. El check repite el del favicon. --}}
+                        <g>
+                            <path d="M378 165 c-3.5-4 3.5-7 0-11 s3.5-7 0-11" stroke="var(--color-brand-300)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+                            <path d="M387 163 c-3.5-4.5 3.5-7.5 0-12 s3.5-7.5 0-12" stroke="var(--color-brand-300)" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M396 165 c-3.5-4 3.5-7 0-11 s3.5-7 0-11" stroke="var(--color-brand-300)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+                            <path d="M359 208.5 H415 Q415 214 408 214 H366 Q359 214 359 208.5 Z" fill="var(--color-brand-300)"/>
+                            <path d="M403.5 183 h3.5 a7.5 7.5 0 0 1 0 15 h-4.5" stroke="var(--color-brand-500)" stroke-width="4.5" stroke-linejoin="round"/>
+                            <path d="M369 176 H405 L402.4 200.5 C401.9 205.3 397.9 209 393 209 H381 C376.1 209 372.1 205.3 371.6 200.5 Z" fill="var(--color-brand-400)"/>
+                            <path d="M375 182 l1.6 17" stroke="var(--color-brand-300)" stroke-width="3" stroke-linecap="round"/>
+                            <ellipse cx="387" cy="176" rx="18" ry="3.5" fill="var(--color-brand-500)"/>
+                            <ellipse cx="387" cy="176.4" rx="15" ry="2.3" fill="var(--color-brand-900)"/>
+                            <path d="M382.5 193 l3 3 6-6.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
                     </svg>
                 @endif
 

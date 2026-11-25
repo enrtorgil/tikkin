@@ -74,12 +74,13 @@ class WorkerLoginTest extends TestCase
             ->assertSee('name="email"', false);
     }
 
-    /** El lema solo sale cuando no se ve el panel de la izquierda (lg), que ya lo dice. */
-    public function test_the_login_shows_the_tagline_only_without_the_side_panel(): void
+    /** Sin el lema, en pantallas anchas el nombre quedaba aislado en la cabecera. */
+    public function test_the_login_shows_the_tagline_next_to_the_name(): void
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee('lg:hidden">'.__('app.clock.tagline'), false);
+            ->assertSee('brand-tagline', false)
+            ->assertSee(__('app.clock.tagline'));
     }
 
     public function test_the_active_login_tab_uses_the_palette_colour(): void
