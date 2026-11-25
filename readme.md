@@ -1,34 +1,37 @@
-# Fichajes · Control Horario
+# Tikkin
 
-Aplicación web de control horario para empresa. Responsive, en 10 idiomas y con tema claro/oscuro. Se despliega un dominio por empresa cliente.
+Employee time clock for companies. Staff clock in and out with one tap from any device, and managers keep a clear, traceable record of every working hour.
 
-## Qué hace
+## Features
 
-- **Trabajador**: entra con NIF + PIN y ficha entrada/salida con un solo botón; consulta su historial y puede solicitar correcciones de un fichaje (incidencias).
-- **Admin**: panel con dashboard en vivo, gestión de usuarios, histórico de fichajes con corrección trazable (toda edición o borrado genera una incidencia con motivo), informes PDF por trabajador y configuración de la empresa.
-- **Cierre automático** de turnos por hora de cierre o duración máxima (comando programado).
+### For staff
 
-## Stack
+- Sign in with ID number and PIN
+- Clock in and out with a single button, marking each stop as a break or the end of the day
+- Personal history of entries and a yearly absence calendar in PDF
+- Request a correction, or an entry they forgot to clock, for the manager to approve
 
-Laravel 13 (PHP 8.3) · MySQL 8 · Blade + Tailwind CSS · yajra/DataTables · barryvdh/dompdf · Apache vía Laragon.
+### For managers
 
-## Puesta en marcha (desarrollo local)
+- Dashboard with who is working right now and live shift timers
+- Staff management with contracted hours per day, week or month and work patterns
+- Absences: vacation, public holidays, leave and sick leave, with a yearly calendar in PDF
+- Hours bank: extra hours paid out or taken as time off, with the yearly overtime cap tracked
+- Full history of time entries: every edit or deletion records who made it and why
+- Map of clock-ins and clock-outs when geolocation is enabled
+- PDF timesheets for any period, per employee or for everyone in a ZIP
+- Automatic closing of shifts left open, at a set time or after a maximum duration
+- Access log and "view as" another user, for the superadmin
 
-```bash
-composer install
-cp .env.example .env && php artisan key:generate
-php artisan migrate --seed
-php artisan storage:link
-```
+### Everywhere
 
-Local: `http://fichajes.test`. Credenciales de ejemplo (solo en local): admin
-`admin@test.es` / `admin1234`, trabajador NIF `12345678Z` / PIN `1234`.
+- Mobile first, with light and dark themes
+- 10 languages: English, Spanish, Catalan, Basque, Galician, French, German, Italian, Portuguese and Romanian
 
-Para el cierre automático, programar cada minuto: `php artisan schedule:run`.
+---
 
-## Actualizar en producción
+<div align="center">
 
-```bash
-git pull
-php artisan migrate --force
-```
+**Built with ❤️ using Laravel**
+
+</div>
