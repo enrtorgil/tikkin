@@ -48,9 +48,9 @@ html.dark {
 .brand-runner {
     position: absolute;
     left: 0.15em;
-    bottom: -0.1em;
-    width: 1.2em;
-    height: 1.2em;
+    bottom: -0.04em;
+    width: 1.1em;
+    height: 1.1em;
     opacity: 0;
 }
 
@@ -62,7 +62,7 @@ html.dark {
 .runner-speed {
     position: absolute;
     right: 70%;
-    bottom: 0.42em;
+    bottom: 0.36em;
     width: 0.8em;
     height: 0.4em;
     opacity: 0;
@@ -75,13 +75,13 @@ html.dark {
 
 .runner-wave {
     transform-box: view-box;
-    transform-origin: 11.8px 8px;
+    transform-origin: 12px 10.4px;
 }
 
 .brand-check {
     position: absolute;
-    left: 5.8em;
-    bottom: 0.92em;
+    left: 5.62em;
+    bottom: 0.8em;
     width: 0.55em;
     height: 0.55em;
     opacity: 0;
@@ -159,10 +159,10 @@ html.dark {
 
 @keyframes runner-wave {
     0% { transform: rotate(0deg); }
-    35% { transform: rotate(-120deg); }
-    55% { transform: rotate(-98deg); }
-    75% { transform: rotate(-120deg); }
-    100% { transform: rotate(-110deg); }
+    35% { transform: rotate(-100deg); }
+    55% { transform: rotate(-78deg); }
+    75% { transform: rotate(-100deg); }
+    100% { transform: rotate(-92deg); }
 }
 
 @keyframes brand-check-pop {
@@ -775,6 +775,21 @@ table.dataTable tbody tr.row-resolved>td {
 
 .map-card {
     max-height: 85vh;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 24px 60px -12px rgb(0 0 0 / 0.45);
+}
+
+.dark .map-card {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 24px 60px -12px rgb(0 0 0 / 0.85);
+}
+
+.map-card > header {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.map-card.is-dragging > header {
+    cursor: grabbing;
 }
 
 .dark .map-event,

@@ -102,7 +102,7 @@
 
     {{-- Sin capturar clics: el mapa se sigue usando con la ficha abierta --}}
     <div data-worker-modal class="pointer-events-none fixed inset-0 z-[1300] hidden items-center justify-center p-4">
-        <div class="map-card pointer-events-auto w-full max-w-md overflow-y-auto rounded-xl bg-white shadow-2xl dark:bg-neutral-900">
+        <div class="map-card pointer-events-auto w-full max-w-md overflow-y-auto rounded-xl bg-white dark:bg-neutral-900">
             <header class="flex items-start justify-between gap-3 border-b border-neutral-100 px-5 py-4 dark:border-neutral-800">
                 <div class="min-w-0">
                     <h2 data-worker-name class="truncate text-base font-semibold"></h2>
@@ -211,6 +211,42 @@
             const closeModal = () => modal.classList.replace('flex', 'hidden');
 
             modal.querySelector('[data-worker-close]').addEventListener('click', closeModal);
+
+            const card = modal.querySelector('.map-card');
+            const handle = card.querySelector('header');
+            let drag = null;
+            let offset = { x: 0, y: 0 };
+
+            handle.addEventListener('pointerdown', event => {
+                if (event.button !== 0 || event.target.closest('button')) return;
+                const rect = card.getBoundingClientRect();
+                drag = {
+                    x: event.clientX - offset.x,
+                    y: event.clientY - offset.y,
+                    left: rect.left - offset.x,
+                    top: rect.top - offset.y,
+                    width: rect.width,
+                    height: rect.height,
+                };
+                handle.setPointerCapture(event.pointerId);
+                card.classList.add('is-dragging');
+            });
+
+            handle.addEventListener('pointermove', event => {
+                if (! drag) return;
+                offset = {
+                    x: Math.min(Math.max(event.clientX - drag.x, -drag.left), innerWidth - drag.left - drag.width),
+                    y: Math.min(Math.max(event.clientY - drag.y, -drag.top), innerHeight - drag.top - drag.height),
+                };
+                card.style.transform = `translate(${offset.x}px, ${offset.y}px)`;
+            });
+
+            const stopDrag = () => {
+                drag = null;
+                card.classList.remove('is-dragging');
+            };
+            handle.addEventListener('pointerup', stopDrag);
+            handle.addEventListener('pointercancel', stopDrag);
             document.addEventListener('keydown', event => {
                 if (event.key !== 'Escape') return;
                 closeModal();

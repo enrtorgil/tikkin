@@ -286,6 +286,7 @@
 
         const art = document.querySelector('[data-login-art]');
         if (art) {
+            art.addEventListener('mousedown', event => event.preventDefault());
             const rows = [...art.querySelectorAll('[data-row]')];
             rows.forEach(row => row.addEventListener('click', () => row.classList.toggle('is-done')));
             art.querySelector('[data-press]').addEventListener('click', () => {
