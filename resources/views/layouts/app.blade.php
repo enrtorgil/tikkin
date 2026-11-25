@@ -175,7 +175,9 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
             </svg>
         </button>
-        @include('partials.logo', ['compact' => true])
+        <a href="{{ route('panel.dashboard') }}" class="focus:outline-none">
+            @include('partials.logo', ['compact' => true])
+        </a>
     </div>
     @include('partials.theme-toggle')
 </header>
