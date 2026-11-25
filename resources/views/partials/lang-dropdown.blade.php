@@ -10,7 +10,7 @@
     </button>
 
     <div data-dropdown-menu
-         class="absolute right-0 z-50 mt-1.5 hidden max-h-80 w-44 overflow-y-auto rounded-md border border-neutral-200 bg-white shadow-lg dark:border-neutral-800 dark:bg-neutral-900">
+         class="absolute right-0 z-50 mt-1.5 hidden w-44 overflow-hidden rounded-md border border-neutral-200 bg-white shadow-lg dark:border-neutral-800 dark:bg-neutral-900">
         @foreach ($languages as $locale => $name)
             <a href="{{ route('locale.switch', $locale) }}"
                class="flex items-center gap-3 px-3.5 py-2.5 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800 {{ ! $loop->last ? 'border-b border-neutral-100 dark:border-neutral-800' : '' }} {{ app()->getLocale() === $locale ? 'font-semibold text-neutral-900 dark:text-white' : 'text-neutral-600 dark:text-neutral-300' }}">

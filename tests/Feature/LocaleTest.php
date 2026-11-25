@@ -55,4 +55,36 @@ class LocaleTest extends TestCase
     {
         $this->get('/language/nl')->assertNotFound();
     }
+
+    public function test_the_selector_offers_only_the_visible_languages(): void
+    {
+        $response = $this->get('/login')->assertOk();
+
+        foreach (SetLocale::LANGUAGES as $locale => $name) {
+            $response->assertSee(route('locale.switch', $locale), false);
+        }
+
+        foreach (SetLocale::HIDDEN_LANGUAGES as $locale => $name) {
+            $response->assertDontSee(route('locale.switch', $locale), false);
+            $response->assertDontSee($name);
+        }
+    }
+
+    /** Apagado no es borrado: las traducciones siguen, pero no se pueden elegir. */
+    public function test_a_hidden_language_cannot_be_chosen(): void
+    {
+        foreach (array_keys(SetLocale::HIDDEN_LANGUAGES) as $locale) {
+            $this->assertFileExists(lang_path("{$locale}/app.php"));
+            $this->get("/language/{$locale}")->assertNotFound();
+        }
+    }
+
+    /** Quien lo tenía elegido antes de apagarlo vuelve al idioma por defecto. */
+    public function test_a_hidden_language_saved_in_the_session_falls_back_to_the_default(): void
+    {
+        $this->withSession(['locale' => 'ca'])
+            ->get('/login')
+            ->assertOk()
+            ->assertSee('Administración');
+    }
 }

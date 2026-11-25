@@ -7,8 +7,11 @@ use Illuminate\Translation\MessageSelector;
 use Tests\TestCase;
 
 /**
- * Con nueve idiomas, una clave nueva se olvida en alguno sin que nadie lo note:
+ * Con diez idiomas, una clave nueva se olvida en alguno sin que nadie lo note:
  * Laravel cae al idioma por defecto en silencio. Estas pruebas hacen ruido.
+ *
+ * Revisan también los idiomas apagados (`SetLocale::HIDDEN_LANGUAGES`): así se
+ * pueden volver a encender sin descubrir que se quedaron atrás.
  */
 class TranslationParityTest extends TestCase
 {
@@ -121,7 +124,7 @@ class TranslationParityTest extends TestCase
         $problems = [];
         $js = file_get_contents(public_path('js/app.js'));
 
-        foreach (array_keys(SetLocale::LANGUAGES) as $locale) {
+        foreach ($this->allLocales() as $locale) {
             if (! is_file(resource_path("views/partials/flags/{$locale}.blade.php"))) {
                 $problems[] = "falta la bandera de «{$locale}»";
             }
@@ -138,7 +141,13 @@ class TranslationParityTest extends TestCase
     /** @return list<string> */
     private function otherLocales(): array
     {
-        return array_values(array_diff(array_keys(SetLocale::LANGUAGES), [self::REFERENCE]));
+        return array_values(array_diff($this->allLocales(), [self::REFERENCE]));
+    }
+
+    /** @return list<string> */
+    private function allLocales(): array
+    {
+        return array_keys(SetLocale::LANGUAGES + SetLocale::HIDDEN_LANGUAGES);
     }
 
     /**

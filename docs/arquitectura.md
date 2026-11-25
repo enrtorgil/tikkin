@@ -182,8 +182,11 @@ El **saldo se calcula a cierre del último día completo**: la jornada en curso 
 
 ## Convenciones
 
-- **i18n**: 10 idiomas — `es` (por defecto), las cooficiales `ca`/`gl`/`eu`, y
-  `en`, `fr`, `ro`, `pt`, `it`, `de`. `trans()` nativo, sin paquetes.
+- **i18n**: 10 idiomas traducidos, 6 visibles: `es` (por defecto), `en`, `fr`, `de`,
+  `pt` e `it`. Los otros cuatro (`ca` valenciano, `gl`, `eu`, `ro`) están apagados en
+  `SetLocale::HIDDEN_LANGUAGES`: no salen en el selector, la ruta no los acepta y quien
+  los tenía en sesión vuelve al español. Encender uno = pasar su línea a `LANGUAGES`.
+  `trans()` nativo, sin paquetes.
   El orden de `SetLocale::LANGUAGES` **es** el del selector y va por utilidad,
   no alfabético. Middleware `SetLocale` + `/language/{locale}`.
   Los nombres de campo de validación se traducen con `attributes()` en cada FormRequest.
