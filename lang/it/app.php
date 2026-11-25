@@ -110,7 +110,6 @@ return [
 
     'clock' => [
         'title' => 'Timbra',
-        'tagline' => 'La tua rilevazione presenze di fiducia',
         'greeting' => 'Ciao, :name',
         'clocked_in' => 'Turno in corso',
         'not_clocked_in' => 'Fuori turno',

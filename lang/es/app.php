@@ -110,7 +110,6 @@ return [
 
     'clock' => [
         'title' => 'Fichar',
-        'tagline' => 'Tu control horario de confianza',
         'greeting' => 'Hola, :name',
         'clocked_in' => 'Turno en curso',
         'not_clocked_in' => 'Fuera de turno',

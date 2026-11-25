@@ -46,7 +46,7 @@
     <div class="w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl shadow-brand-950/30 ring-1 ring-black/5 dark:bg-neutral-900 dark:ring-white/10">
 
         <div class="flex items-center justify-between gap-3 border-b border-neutral-100 px-4 py-4 dark:border-white/5 sm:px-8">
-            @include('partials.logo', ['tagline' => true])
+            @include('partials.logo')
             <div class="flex items-center gap-2">
                 @include('partials.theme-toggle')
                 @include('partials.lang-dropdown')
@@ -65,29 +65,38 @@
                 @else
                     <svg viewBox="0 0 460 250" fill="none" class="login-art w-full max-w-md self-center" aria-hidden="true" data-login-art>
                         <rect x="30" y="214" width="400" height="7" rx="3.5" fill="var(--color-brand-200)"/>
-                        <path d="M93 190 v-26" stroke="var(--color-brand-500)" stroke-width="3" stroke-linecap="round"/>
-                        <path d="M93 172 c0-11-9-17-20-17 0 13 9 17 20 17Z" fill="var(--color-brand-300)"/>
-                        <path d="M93 162 c0-11 9-17 20-17 0 13-9 17-20 17Z" fill="var(--color-brand-400)"/>
-                        <path d="M79 190 h28 l-4 24 h-20 Z" fill="var(--color-brand-200)"/>
-                        <rect x="130" y="64" width="220" height="150" rx="14" fill="var(--color-brand-950)"/>
-                        <circle cx="240" cy="70" r="2.5" fill="var(--color-brand-900)"/>
-                        <rect x="140" y="76" width="200" height="128" rx="8" fill="#ffffff"/>
-                        <circle cx="185" cy="112" r="21" fill="var(--color-brand-100)"/>
-                        <circle cx="185" cy="106" r="8" fill="var(--color-brand-500)"/>
-                        <path d="M170 124 a15 11 0 0 1 30 0" fill="var(--color-brand-500)"/>
-                        <rect x="161" y="143" width="48" height="7" rx="3.5" fill="var(--color-brand-200)"/>
-                        <rect x="168" y="156" width="34" height="7" rx="3.5" fill="var(--color-brand-100)"/>
-                        @foreach ([[88, 64, true], [116, 50, true], [144, 57, false]] as [$y, $width, $done])
-                            <g data-row @class(['is-done' => $done])>
-                                <rect class="row-bg" x="220" y="{{ $y }}" width="108" height="23" rx="7" fill="var(--color-brand-50)"/>
-                                <circle class="row-dot" cx="233" cy="{{ $y + 11.5 }}" r="7"/>
-                                <path class="row-tick" d="M230 {{ $y + 11.5 }} l2.2 2.2 4-4.4" pathLength="1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                <rect class="row-bar" x="246" y="{{ $y + 8 }}" width="{{ $width }}" height="7" rx="3.5"/>
+                        <g class="art-plant">
+                            <rect x="64" y="140" width="58" height="74" fill="transparent"/>
+                            <g class="art-leaves">
+                                <path d="M93 190 v-26" stroke="var(--color-brand-500)" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M93 172 c0-11-9-17-20-17 0 13 9 17 20 17Z" fill="var(--color-brand-300)"/>
+                                <path d="M93 162 c0-11 9-17 20-17 0 13-9 17-20 17Z" fill="var(--color-brand-400)"/>
                             </g>
-                        @endforeach
-                        <g data-press>
-                            <rect class="press-bg" x="220" y="175" width="108" height="18" rx="9" fill="var(--color-brand-600)"/>
-                            <rect x="253" y="181" width="42" height="6" rx="3" fill="var(--color-brand-300)"/>
+                            <path d="M79 190 h28 l-4 24 h-20 Z" fill="var(--color-brand-200)"/>
+                        </g>
+                        <g transform="translate(24 0)">
+                            <g class="art-tablet">
+                                <rect x="130" y="64" width="220" height="150" rx="14" fill="var(--color-brand-950)"/>
+                                <circle cx="240" cy="70" r="2.5" fill="var(--color-brand-900)"/>
+                                <rect x="140" y="76" width="200" height="128" rx="8" fill="#ffffff"/>
+                                <circle cx="185" cy="112" r="21" fill="var(--color-brand-100)"/>
+                                <circle cx="185" cy="106" r="8" fill="var(--color-brand-500)"/>
+                                <path d="M170 124 a15 11 0 0 1 30 0" fill="var(--color-brand-500)"/>
+                                <rect x="161" y="143" width="48" height="7" rx="3.5" fill="var(--color-brand-200)"/>
+                                <rect x="168" y="156" width="34" height="7" rx="3.5" fill="var(--color-brand-100)"/>
+                                @foreach ([[88, 64, true], [116, 50, true], [144, 57, false]] as [$y, $width, $done])
+                                    <g data-row @class(['is-done' => $done])>
+                                        <rect class="row-bg" x="220" y="{{ $y }}" width="108" height="23" rx="7" fill="var(--color-brand-50)"/>
+                                        <circle class="row-dot" cx="233" cy="{{ $y + 11.5 }}" r="7"/>
+                                        <path class="row-tick" d="M230 {{ $y + 11.5 }} l2.2 2.2 4-4.4" pathLength="1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <rect class="row-bar" x="246" y="{{ $y + 8 }}" width="{{ $width }}" height="7" rx="3.5"/>
+                                    </g>
+                                @endforeach
+                                <g data-press>
+                                    <rect class="press-bg" x="220" y="175" width="108" height="18" rx="9" fill="var(--color-brand-600)"/>
+                                    <rect x="253" y="181" width="42" height="6" rx="3" fill="var(--color-brand-300)"/>
+                                </g>
+                            </g>
                         </g>
                     </svg>
                 @endif

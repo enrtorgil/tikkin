@@ -110,7 +110,6 @@ return [
 
     'clock' => [
         'title' => 'Clock in',
-        'tagline' => 'Time tracking you can trust',
         'greeting' => 'Hi, :name',
         'clocked_in' => 'Shift in progress',
         'not_clocked_in' => 'Off shift',

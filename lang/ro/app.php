@@ -110,7 +110,6 @@ return [
 
     'clock' => [
         'title' => 'Pontează',
-        'tagline' => 'Pontajul tău de încredere',
         'greeting' => 'Bună, :name',
         'clocked_in' => 'Tură în desfășurare',
         'not_clocked_in' => 'În afara turei',

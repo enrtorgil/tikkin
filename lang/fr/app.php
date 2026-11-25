@@ -110,7 +110,6 @@ return [
 
     'clock' => [
         'title' => 'Pointer',
-        'tagline' => 'Votre suivi du temps en toute confiance',
         'greeting' => 'Bonjour, :name',
         'clocked_in' => 'Poste en cours',
         'not_clocked_in' => 'Pas en poste',

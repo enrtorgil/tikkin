@@ -110,7 +110,6 @@ return [
 
     'clock' => [
         'title' => 'Stempeln',
-        'tagline' => 'Ihre verlässliche Zeiterfassung',
         'greeting' => 'Hallo, :name',
         'clocked_in' => 'Schicht läuft',
         'not_clocked_in' => 'Außerhalb der Schicht',

@@ -110,7 +110,6 @@ return [
 
     'clock' => [
         'title' => 'Fitxatu',
-        'tagline' => 'Zure ordutegi-kontrol fidagarria',
         'greeting' => 'Kaixo, :name',
         'clocked_in' => 'Txanda martxan',
         'not_clocked_in' => 'Txandatik kanpo',

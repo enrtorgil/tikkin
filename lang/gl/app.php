@@ -110,7 +110,6 @@ return [
 
     'clock' => [
         'title' => 'Fichar',
-        'tagline' => 'O teu control horario de confianza',
         'greeting' => 'Ola, :name',
         'clocked_in' => 'Quenda en curso',
         'not_clocked_in' => 'Fóra de quenda',

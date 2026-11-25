@@ -34,8 +34,7 @@ class ClockHistoryTest extends TestCase
             ->assertSee('<a href="'.route('clock.show').'" class="focus:outline-none">', false);
     }
 
-    /** El trabajador ve el nombre de la app con su lema, no el de la empresa. */
-    public function test_the_brand_shows_the_app_name_with_its_tagline(): void
+    public function test_the_brand_shows_the_app_name_not_the_company(): void
     {
         Setting::set('company_name', 'Empresa Demo S.L.');
 
@@ -43,7 +42,6 @@ class ClockHistoryTest extends TestCase
             ->get('/clock/history')
             ->assertOk()
             ->assertSee('Tikk<span class="brand-in', false)
-            ->assertSee(__('app.clock.tagline'))
             ->assertDontSee('Empresa Demo S.L.');
     }
 
