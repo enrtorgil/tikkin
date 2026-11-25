@@ -177,8 +177,8 @@ class BrandPalette
     }
 
     /**
-     * El `.ico` de respaldo se queda en naranja: es binario y no se puede recolorear
-     * sin una librería de imagen.
+     * Los iconos de respaldo de `public/` salen de la paleta por defecto, no de la elegida:
+     * son ficheros. Se regeneran con `php artisan brand:icons`.
      */
     public static function faviconDataUri(?string $key = null): string
     {
