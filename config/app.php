@@ -67,11 +67,6 @@ return [
 
     'timezone' => 'Europe/Madrid',
 
-    /*
-    | Demo pública: datos que se reinician cada noche, acceso con un clic y las
-    | cuentas de acceso protegidas. Nunca en una instalación real.
-    */
-
     'demo' => (bool) env('APP_DEMO', false),
 
     /*

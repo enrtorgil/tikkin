@@ -16,7 +16,7 @@ class Demo
 
     public const STAFF_SIZE = 18;
 
-    /** Barrios de València y pueblos de alrededor, en tierra firme: [lat, lng]. */
+    /** Barrios y pueblos del área de València: [lat, lng]. */
     private const PLACES = [
         [39.4699, -0.3763], [39.4600, -0.3740], [39.4850, -0.3580], [39.4800, -0.3950],
         [39.4600, -0.3970], [39.4780, -0.3410], [39.4670, -0.3390], [39.4500, -0.3500],
@@ -31,7 +31,7 @@ class Demo
         return (bool) config('app.demo');
     }
 
-    /** Las cuentas que ofrece el login de la demo: nadie las puede cambiar ni desactivar. */
+    /** Cuentas del acceso con un clic. */
     public static function protects(User $user): bool
     {
         return self::enabled() && (
@@ -40,13 +40,7 @@ class Demo
         );
     }
 
-    /**
-     * Una ubicación de fichaje: casi siempre cerca del sitio habitual de ese trabajador
-     * y a veces en otro, como quien visita a un cliente. La dispersión es en campana
-     * alrededor del sitio, para que el mapa salga en grupos y no en un cuadrado.
-     *
-     * @return array{0: float, 1: float}
-     */
+    /** @return array{0: float, 1: float} */
     public static function coords(?int $userId = null): array
     {
         $usual = $userId !== null && mt_rand(1, 100) <= 70;
@@ -63,19 +57,13 @@ class Demo
         return sprintf('%08d%s', $number % 100_000_000, 'TRWAGMYFPDXBNJZSQVHLCKE'[$number % 23]);
     }
 
-    /** @return list<string> NIF de la plantilla que ficha sola */
+    /** @return list<string> */
     public static function staffNifs(): array
     {
         return array_map(fn (int $i) => self::nif(20_000_001 + $i), range(0, self::STAFF_SIZE - 1));
     }
 
-    /**
-     * Turnos de un día para un trabajador de la plantilla, siempre los mismos para
-     * ese día: entrada hacia las 8, pausa para comer y salida según su contrato.
-     * Algunos días alguien falta o llega tarde.
-     *
-     * @return list<array{in: Carbon, out: Carbon, reason: string}>
-     */
+    /** @return list<array{in: Carbon, out: Carbon, reason: string}> */
     public static function plan(User $worker, Carbon $day): array
     {
         $seed = crc32($day->toDateString().'|'.$worker->id);

@@ -43,7 +43,6 @@ class DashboardRosterTest extends TestCase
         $response->assertSee('data-start="'.today()->setTime(9, 35)->timestamp.'" data-base="3600"', false);
     }
 
-    /** Con un día pasado, la lista cuadra con las tarjetas en vez de enseñar el estado de hoy. */
     public function test_a_past_day_lists_who_clocked_in_that_day(): void
     {
         $admin = User::factory()->admin()->create();

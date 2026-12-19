@@ -41,8 +41,7 @@ class DashboardController extends Controller
 
         $maxDurationEnabled = Setting::enabled('feature_duracion_maxima');
 
-        // Hoy, en vivo (en turno / en pausa / finalizado / sin fichar). Un día pasado
-        // no tiene estados en vivo: cada trabajador fichó o no, como en las tarjetas.
+        // Un día pasado no tiene estados en vivo: fichó o no fichó.
         $roster = $day->isToday()
             ? $this->roster($openEntries, $maxDurationEnabled)
             : $this->rosterOn($day);
@@ -163,11 +162,7 @@ class DashboardController extends Controller
             ->values();
     }
 
-    /**
-     * Estado del personal en un día pasado: fichó (con sus horas) o no fichó.
-     *
-     * @return Collection<int, object>
-     */
+    /** @return Collection<int, object> */
     private function rosterOn(Carbon $day)
     {
         $entries = TimeEntry::query()

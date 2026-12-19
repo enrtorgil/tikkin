@@ -55,7 +55,6 @@ class DemoTest extends TestCase
         $this->assertSame($planned - 1, TimeEntry::query()->count());
     }
 
-    /** Fuera de local las contraseñas serían aleatorias, y los botones del login no entrarían. */
     public function test_the_demo_seeds_the_public_admin_credentials(): void
     {
         config(['app.demo' => true]);

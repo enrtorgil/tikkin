@@ -9,11 +9,7 @@ use App\Support\Demo;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 
-/**
- * Hace fichar a la plantilla de la demo según su plan del día, para que el panel
- * tenga gente en turno, en pausa y sin fichar a cualquier hora. Cada paso se hace
- * una sola vez: si un visitante borra o cambia un fichaje, no se vuelve a crear.
- */
+/** Cada paso se hace una sola vez: si un visitante cambia un fichaje, no se rehace. */
 class DemoTick extends Command
 {
     protected $signature = 'demo:tick';

@@ -12,14 +12,7 @@ use App\Support\Demo;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 
-/**
- * Datos de demostración: una plantilla de trabajadores con histórico realista de
- * los últimos 12 meses (jornadas ≈ contrato, saltando festivos/vacaciones/bajas)
- * para que la bolsa de horas y los informes cuadren. En local siembra también la
- * actividad de hoy; en la demo pública la va creando `demo:tick` a lo largo del día.
- *
- * Solo en local o con APP_DEMO. Idempotente: los trabajadores se identifican por NIF.
- */
+/** Plantilla con 12 meses de historial. En la demo pública, el día de hoy lo crea `demo:tick`. */
 class DemoSeeder extends Seeder
 {
     /** Nombres para la plantilla de demo. */
@@ -92,13 +85,7 @@ class DemoSeeder extends Seeder
         }
     }
 
-    /**
-     * Solicitudes de corrección de ejemplo: pendientes para que el admin las resuelva,
-     * y aprobadas o rechazadas para que se vea el historial. Las aprobadas dejan el
-     * fichaje cambiado, como si las hubiera aprobado el admin.
-     *
-     * @param  Collection<int, User>  $workers
-     */
+    /** @param  Collection<int, User>  $workers */
     private function seedIncidents($workers): void
     {
         TimeEntryIncident::query()->whereIn('user_id', $workers->pluck('id'))->delete();
@@ -190,7 +177,7 @@ class DemoSeeder extends Seeder
         $incident->save();
     }
 
-    /** El sábado más reciente sin fichajes ni ausencias de ese trabajador. */
+    /** Último sábado sin fichajes ni ausencias. */
     private function freeSaturday(User $worker): ?Carbon
     {
         $day = today()->previous(Carbon::SATURDAY);
@@ -211,13 +198,12 @@ class DemoSeeder extends Seeder
         return null;
     }
 
-    /** Primer día del histórico: el mismo día de hace 12 meses, desde principio de mes. */
     private function windowStart(): Carbon
     {
         return today()->subMonths(12)->startOfMonth();
     }
 
-    /** La fecha más reciente ya pasada con ese mes y día (para los ejemplos con fecha fija). */
+    /** Última fecha ya pasada con ese mes y día. */
     private function lastPast(string $monthDay): string
     {
         $date = Carbon::parse(today()->year.'-'.$monthDay);
@@ -225,7 +211,6 @@ class DemoSeeder extends Seeder
         return ($date->isFuture() ? $date->subYear() : $date)->toDateString();
     }
 
-    /** Ficha de empresa inventada, para que los informes de la demo salgan completos. */
     private function seedCompany(): void
     {
         Setting::set('company_name', 'Empresa Demo S.L.');
@@ -510,8 +495,7 @@ class DemoSeeder extends Seeder
      */
     private function row(int $userId, Carbon $in, Carbon $out, string $endReason): array
     {
-        // Solo se geolocalizan los últimos 30 días: sembrar el año entero llenaría el
-        // mapa de puntos sin aportar nada a la demo.
+        // Solo los últimos 30 días, para no saturar el mapa.
         $located = $in->gte(today()->subDays(30));
 
         return [

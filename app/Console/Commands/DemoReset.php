@@ -7,7 +7,6 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
-/** Vuelve a dejar la demo como recién instalada, con el historial hasta ayer y el día de hoy en marcha. */
 class DemoReset extends Command
 {
     protected $signature = 'demo:reset';
