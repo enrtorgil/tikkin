@@ -33,33 +33,10 @@ Employee time clock for companies. Staff clock in and out with one tap from any 
 - Mobile first, with light and dark themes
 - 6 languages: Spanish, English, French, German, Portuguese and Italian
 
-## Getting started
-
-Requires PHP 8.3, Composer and MySQL 8.
-
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate:fresh --seed
-```
-
-The seeders create the admin accounts and, in a local environment, demo staff with this year's history. Their credentials are in [docs/usuarios-demo.md](docs/usuarios-demo.md).
-
-Shifts left open are closed by a scheduled command, so production needs the system cron:
-
-```
-* * * * * php artisan schedule:run
-```
-
-Run the tests with `php artisan test`. They use the database in `phpunit.xml` and wipe it, so reseed it afterwards.
-
-Architecture, conventions and data model are documented in [docs/arquitectura.md](docs/arquitectura.md) (Spanish).
-
 ---
 
 <div align="center">
 
-Private project. All rights reserved.
+**Built with ❤️ using Laravel**
 
 </div>
