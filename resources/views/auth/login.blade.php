@@ -205,11 +205,11 @@
                 </div>
 
                 @if (\App\Support\Demo::enabled())
-                    @php($demoButton = 'w-full rounded-lg px-3 py-2 text-sm font-semibold text-brand-700 ring-1 ring-inset ring-neutral-300 transition hover:bg-neutral-50 dark:text-brand-300 dark:ring-neutral-700 dark:hover:bg-white/5')
+                    @php($demoButton = 'w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm font-semibold text-brand-700 transition hover:bg-neutral-50 dark:border-neutral-700 dark:text-brand-300 dark:hover:bg-white/5')
                     <div class="mt-6 border-t border-neutral-100 pt-5 dark:border-white/5">
                         <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">{{ __('app.demo.access_title') }}</p>
                         <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{{ __('app.demo.access_hint') }}</p>
-                        <div class="mt-3 grid grid-cols-3 gap-2">
+                        <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
                             <form method="POST" action="{{ route('worker.login.attempt') }}">
                                 @csrf
                                 <input type="hidden" name="nif" value="{{ \App\Support\Demo::WORKER_NIF }}">
