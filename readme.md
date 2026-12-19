@@ -5,6 +5,8 @@
 
 Employee time clock for companies. Staff clock in and out with one tap from any device, and managers keep a clear, traceable record of every working hour.
 
+**Live demo:** [tikkin.enrtorgil.dpdns.org](https://tikkin.enrtorgil.dpdns.org) - one-click access as worker, admin or superadmin. Data resets every night.
+
 ## Features
 
 ### For staff
