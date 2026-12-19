@@ -19,225 +19,34 @@ html.dark {
     margin-left: 0.06em;
 }
 
-.brand-track {
-    position: relative;
-    display: inline-block;
+.brand-check {
     width: 0;
-    height: 1em;
-    transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.brand:hover .brand-track {
-    width: 6.6em;
-}
-
-.brand-step {
-    position: absolute;
-    bottom: -0.05em;
-    width: 0.13em;
-    height: 0.08em;
-    border-radius: 1em;
-    background: currentColor;
-    opacity: 0;
-}
-
-.brand-step.is-up {
-    bottom: 0.04em;
-}
-
-.brand-runner {
-    position: absolute;
-    left: 0.15em;
-    bottom: -0.04em;
-    width: 1.1em;
-    height: 1.1em;
-    opacity: 0;
-}
-
-.runner-figure {
-    width: 100%;
-    height: 100%;
-}
-
-.runner-speed {
-    position: absolute;
-    right: 70%;
-    bottom: 0.36em;
-    width: 0.8em;
-    height: 0.4em;
-    opacity: 0;
-    transform-origin: 100% 50%;
-}
-
-.runner-stand {
-    opacity: 0;
-}
-
-.runner-wave {
-    transform-box: view-box;
-    transform-origin: 12px 10.4px;
-}
-
-.brand-clock {
-    position: absolute;
-    left: 5.66em;
-    bottom: -0.02em;
-    width: 0.8em;
-    height: 0.8em;
+    height: 0.62em;
+    margin-left: 0;
     overflow: visible;
-    opacity: 0;
-    transform: scale(0.4);
+    transition: width 0.3s ease, margin-left 0.3s ease;
 }
 
-.brand-clock circle {
-    transform-box: fill-box;
-    transform-origin: center;
-}
-
-.clock-ripple {
-    opacity: 0;
-}
-
-.clock-tick {
+.brand-check path {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.25s ease-in;
 }
 
-.brand:hover .brand-runner {
-    animation: runner-go 1.25s linear forwards;
+.brand:hover .brand-check {
+    width: 0.62em;
+    margin-left: 0.22em;
 }
 
-.brand:hover .runner-frames {
-    animation: runner-cycle 0.32s steps(4) infinite;
-}
-
-.brand:hover .runner-speed {
-    animation: speed-flicker 0.12s linear infinite alternate, speed-show 1.25s forwards;
-}
-
-.brand:hover .brand-step {
-    animation: step-print 1.8s ease-out forwards;
-}
-
-.brand:hover .runner-run {
-    animation: runner-hide 0s 1.25s forwards;
-}
-
-.brand:hover .runner-stand {
-    animation: runner-show 0s 1.25s forwards;
-}
-
-.brand:hover .runner-wave {
-    animation: runner-press 0.9s 1.25s ease-in-out forwards;
-}
-
-.brand:hover .runner-figure {
-    animation: runner-hop 0.45s 1.65s ease-out forwards;
-}
-
-.brand:hover .brand-clock {
-    animation: clock-in 0.35s 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) forwards, clock-press 0.5s 1.45s ease-out;
-}
-
-.brand:hover .clock-face {
-    animation: clock-fill 0.2s 1.45s forwards;
-}
-
-.brand:hover .clock-hands {
-    animation: runner-hide 0.15s 1.45s forwards;
-}
-
-.brand:hover .clock-tick {
-    animation: clock-tick 0.35s 1.55s ease-out forwards;
-}
-
-.brand:hover .clock-ripple {
-    animation: clock-ripple 0.7s 1.45s ease-out;
-}
-
-@keyframes runner-go {
-    0% { opacity: 0; transform: translateX(0); }
-    8% { opacity: 1; }
-    85% { transform: translateX(4.2em); animation-timing-function: ease-out; }
-    100% { opacity: 1; transform: translateX(4.7em); }
-}
-
-@keyframes runner-cycle {
-    to { transform: translateX(-96px); }
-}
-
-@keyframes speed-flicker {
-    from { transform: scaleX(0.7); }
-    to { transform: scaleX(1); }
-}
-
-@keyframes speed-show {
-    0% { opacity: 0; }
-    12%, 75% { opacity: 0.55; }
-    100% { opacity: 0; }
-}
-
-@keyframes step-print {
-    0% { opacity: 0; transform: scale(0.3); }
-    12% { opacity: 0.45; transform: scale(1); }
-    60% { opacity: 0.3; }
-    100% { opacity: 0; transform: scale(1); }
-}
-
-@keyframes runner-hide {
-    to { opacity: 0; }
-}
-
-@keyframes runner-show {
-    to { opacity: 1; }
-}
-
-@keyframes runner-press {
-    0% { transform: rotate(0deg); }
-    22%, 42% { transform: rotate(-52deg); }
-    70% { transform: rotate(-92deg); }
-    85% { transform: rotate(-78deg); }
-    100% { transform: rotate(-84deg); }
-}
-
-@keyframes runner-hop {
-    0% { transform: translate(0, 0); }
-    40% { transform: translate(-0.14em, -0.14em); }
-    100% { transform: translate(-0.3em, 0); }
-}
-
-@keyframes clock-in {
-    to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes clock-press {
-    0%, 100% { transform: scale(1); }
-    25% { transform: scale(0.88); }
-    60% { transform: scale(1.12); }
-}
-
-@keyframes clock-fill {
-    to { fill: currentColor; }
-}
-
-@keyframes clock-tick {
-    to { stroke-dashoffset: 0; }
-}
-
-@keyframes clock-ripple {
-    from { opacity: 0.6; transform: scale(1); }
-    to { opacity: 0; transform: scale(1.8); }
+.brand:hover .brand-check path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.45s 0.15s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .brand:hover .brand-track {
-        width: 0;
-    }
-
-    .brand-step,
-    .brand-runner,
-    .brand-clock {
-        display: none;
+    .brand-check,
+    .brand-check path {
+        transition: none;
     }
 }
 
