@@ -16,9 +16,15 @@ class Demo
 
     public const STAFF_SIZE = 18;
 
-    public const LAT = 39.4699;
-
-    public const LNG = -0.3763;
+    /** Barrios de València y pueblos de alrededor, en tierra firme: [lat, lng]. */
+    private const PLACES = [
+        [39.4699, -0.3763], [39.4600, -0.3740], [39.4850, -0.3580], [39.4800, -0.3950],
+        [39.4600, -0.3970], [39.4780, -0.3410], [39.4670, -0.3390], [39.4500, -0.3500],
+        [39.5090, -0.4130], [39.5030, -0.4400], [39.4750, -0.4170], [39.4370, -0.4650],
+        [39.5000, -0.3520], [39.4930, -0.4640], [39.4810, -0.4400], [39.4030, -0.4030],
+        [39.4280, -0.4180], [39.4650, -0.4280], [39.4570, -0.4610], [39.5200, -0.4110],
+        [39.5450, -0.3950], [39.4220, -0.3900], [39.4380, -0.3780], [39.4900, -0.3800],
+    ];
 
     public static function enabled(): bool
     {
@@ -34,10 +40,22 @@ class Demo
         );
     }
 
-    /** @return array{0: float, 1: float} */
-    public static function coords(): array
+    /**
+     * Una ubicación de fichaje: casi siempre cerca del sitio habitual de ese trabajador
+     * y a veces en otro, como quien visita a un cliente. La dispersión es en campana
+     * alrededor del sitio, para que el mapa salga en grupos y no en un cuadrado.
+     *
+     * @return array{0: float, 1: float}
+     */
+    public static function coords(?int $userId = null): array
     {
-        return [self::LAT + mt_rand(-40, 40) / 1000, self::LNG + mt_rand(-40, 40) / 1000];
+        $usual = $userId !== null && mt_rand(1, 100) <= 70;
+        [$lat, $lng] = self::PLACES[$usual ? $userId % count(self::PLACES) : mt_rand(0, count(self::PLACES) - 1)];
+
+        $radius = sqrt(-2 * log(max(mt_rand() / mt_getrandmax(), 1e-9))) * 0.0045;
+        $angle = mt_rand() / mt_getrandmax() * 2 * M_PI;
+
+        return [round($lat + $radius * sin($angle), 7), round($lng + $radius * 1.3 * cos($angle), 7)];
     }
 
     public static function nif(int $number): string

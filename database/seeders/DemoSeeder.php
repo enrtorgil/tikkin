@@ -6,6 +6,7 @@ use App\Models\Absence;
 use App\Models\HoursAdjustment;
 use App\Models\Setting;
 use App\Models\TimeEntry;
+use App\Models\TimeEntryIncident;
 use App\Models\User;
 use App\Support\Demo;
 use Illuminate\Database\Seeder;
@@ -82,12 +83,132 @@ class DemoSeeder extends Seeder
         $fullDayAbsences = $this->seedAbsences($workers);
         $this->seedHistory($workers, $fullDayAbsences);
         $this->seedAdjustments($workers);
+        $this->seedIncidents($workers);
 
         if (Demo::enabled()) {
             $this->seedCompany();
         } else {
             $this->seedToday($workers);
         }
+    }
+
+    /**
+     * Solicitudes de corrección de ejemplo: pendientes para que el admin las resuelva,
+     * y aprobadas o rechazadas para que se vea el historial. Las aprobadas dejan el
+     * fichaje cambiado, como si las hubiera aprobado el admin.
+     *
+     * @param  Collection<int, User>  $workers
+     */
+    private function seedIncidents($workers): void
+    {
+        TimeEntryIncident::query()->whereIn('user_id', $workers->pluck('id'))->delete();
+
+        $admin = User::query()->where('email', AdminSeeder::ADMIN_EMAIL)->value('id');
+
+        $requests = [
+            [0, 'edit', TimeEntry::END_BREAK, 1, TimeEntryIncident::STATUS_PENDING, 'Llegué antes, pero el móvil no tenía cobertura y fiché más tarde.'],
+            [0, 'saturday', null, 0, TimeEntryIncident::STATUS_PENDING, 'Vine el sábado por la mañana a hacer inventario y no fiché.'],
+            [0, 'stay', TimeEntry::END_SHIFT, 12, TimeEntryIncident::STATUS_APPROVED, 'Me quedé a cerrar con un cliente y se me olvidó fichar la salida.'],
+            [0, 'delete', TimeEntry::END_BREAK, 25, TimeEntryIncident::STATUS_REJECTED, 'Creo que este fichaje está duplicado.'],
+            [2, 'edit', TimeEntry::END_BREAK, 0, TimeEntryIncident::STATUS_PENDING, 'Fiché la entrada al llegar al aparcamiento, no en la oficina.'],
+            [4, 'stay', TimeEntry::END_SHIFT, 2, TimeEntryIncident::STATUS_PENDING, 'Salí más tarde por una reunión que se alargó.'],
+            [7, 'saturday', null, 0, TimeEntryIncident::STATUS_APPROVED, 'Turno extra del sábado para la entrega del pedido.'],
+            [10, 'stay', TimeEntry::END_SHIFT, 8, TimeEntryIncident::STATUS_REJECTED, 'Me quedé media hora más acabando el informe.'],
+            [13, 'delete', TimeEntry::END_BREAK, 3, TimeEntryIncident::STATUS_PENDING, 'Fiché por error desde el móvil de un compañero.'],
+        ];
+
+        foreach ($requests as [$index, $kind, $reason, $skip, $status, $text]) {
+            $worker = $workers->get($index);
+
+            if ($kind === 'saturday') {
+                $day = $this->freeSaturday($worker);
+
+                if ($day === null) {
+                    continue;
+                }
+
+                $newIn = $day->copy()->setTime(9, 0);
+                $newOut = $day->copy()->setTime(13, 0);
+                $entry = $status === TimeEntryIncident::STATUS_APPROVED
+                    ? TimeEntry::query()->create(['user_id' => $worker->id, 'clock_in' => $newIn, 'clock_out' => $newOut, 'end_reason' => TimeEntry::END_SHIFT, 'edited_by' => $admin])
+                    : null;
+
+                $this->incident($worker, $entry, TimeEntryIncident::ACTION_CREATE, $status, $text, null, null, $newIn, $newOut, $admin, $day);
+
+                continue;
+            }
+
+            $entry = $worker->timeEntries()
+                ->where('end_reason', $reason)
+                ->whereDate('clock_in', '<', today())
+                ->orderByDesc('clock_in')
+                ->skip($skip)
+                ->first();
+
+            if ($entry === null) {
+                continue;
+            }
+
+            $oldIn = $entry->clock_in->copy();
+            $oldOut = $entry->clock_out?->copy();
+
+            [$action, $newIn, $newOut] = match ($kind) {
+                'edit' => [TimeEntryIncident::ACTION_EDIT, $oldIn->copy()->subMinutes(20), $oldOut],
+                'stay' => [TimeEntryIncident::ACTION_EDIT, $oldIn, $oldOut?->copy()->addMinutes(35)],
+                default => [TimeEntryIncident::ACTION_DELETE, null, null],
+            };
+
+            if ($status === TimeEntryIncident::STATUS_APPROVED) {
+                $entry->update(['clock_in' => $newIn, 'clock_out' => $newOut, 'edited_by' => $admin]);
+            }
+
+            $this->incident($worker, $entry, $action, $status, $text, $oldIn, $oldOut, $newIn, $newOut, $admin, $oldIn);
+        }
+    }
+
+    private function incident(User $worker, ?TimeEntry $entry, string $action, string $status, string $reason, ?Carbon $oldIn, ?Carbon $oldOut, ?Carbon $newIn, ?Carbon $newOut, ?int $admin, Carbon $day): void
+    {
+        $requested = $day->copy()->addDay()->setTime(mt_rand(8, 18), mt_rand(0, 59))->min(now());
+        $resolved = $status === TimeEntryIncident::STATUS_PENDING ? null : $requested->copy()->addHours(mt_rand(2, 30))->min(now());
+
+        $incident = new TimeEntryIncident([
+            'time_entry_id' => $entry?->id,
+            'user_id' => $worker->id,
+            'created_by' => $worker->id,
+            'action' => $action,
+            'status' => $status,
+            'resolved_by' => $resolved ? $admin : null,
+            'resolved_at' => $resolved,
+            'reason' => $reason,
+            'old_clock_in' => $oldIn,
+            'old_clock_out' => $oldOut,
+            'new_clock_in' => $newIn,
+            'new_clock_out' => $newOut,
+        ]);
+        $incident->created_at = $requested;
+        $incident->updated_at = $resolved ?? $requested;
+        $incident->save();
+    }
+
+    /** El sábado más reciente sin fichajes ni ausencias de ese trabajador. */
+    private function freeSaturday(User $worker): ?Carbon
+    {
+        $day = today()->previous(Carbon::SATURDAY);
+
+        for ($i = 0; $i < 8; $i++, $day->subWeek()) {
+            $busy = $worker->timeEntries()->whereDate('clock_in', $day)->exists()
+                || Absence::query()
+                    ->where(fn ($query) => $query->where('user_id', $worker->id)->orWhereNull('user_id'))
+                    ->whereDate('start_date', '<=', $day)
+                    ->whereDate('end_date', '>=', $day)
+                    ->exists();
+
+            if (! $busy) {
+                return $day->copy();
+            }
+        }
+
+        return null;
     }
 
     /** Primer día del histórico: el mismo día de hace 12 meses, desde principio de mes. */
@@ -361,16 +482,14 @@ class DemoSeeder extends Seeder
                 TimeEntry::query()->create([
                     'user_id' => $worker->id,
                     'clock_in' => now()->copy()->subHours(mt_rand(11, 14)),
-                    'latitude' => Demo::LAT + mt_rand(-40, 40) / 1000,
-                    'longitude' => Demo::LNG + mt_rand(-40, 40) / 1000,
+                    ...$this->located($worker->id),
                 ]);
             } elseif ($i < 9) {
                 // Turno abierto normal iniciado esta mañana.
                 TimeEntry::query()->create([
                     'user_id' => $worker->id,
                     'clock_in' => now()->copy()->subMinutes(mt_rand(45, 240)),
-                    'latitude' => Demo::LAT + mt_rand(-40, 40) / 1000,
-                    'longitude' => Demo::LNG + mt_rand(-40, 40) / 1000,
+                    ...$this->located($worker->id),
                 ]);
             } elseif ($i < 15) {
                 // Jornada de hoy ya cerrada: la mitad en pausa (reanudará), la mitad finalizada.
@@ -400,13 +519,19 @@ class DemoSeeder extends Seeder
             'clock_in' => $in,
             'clock_out' => $out,
             'end_reason' => $endReason,
-            'latitude' => $located ? Demo::LAT + mt_rand(-40, 40) / 1000 : null,
-            'longitude' => $located ? Demo::LNG + mt_rand(-40, 40) / 1000 : null,
-            'clock_out_latitude' => $located ? Demo::LAT + mt_rand(-40, 40) / 1000 : null,
-            'clock_out_longitude' => $located ? Demo::LNG + mt_rand(-40, 40) / 1000 : null,
+            ...$this->located($located ? $userId : null),
+            ...$this->located($located ? $userId : null, 'clock_out_'),
             'created_at' => $out,
             'updated_at' => $out,
         ];
+    }
+
+    /** @return array<string, float|null> */
+    private function located(?int $userId, string $prefix = ''): array
+    {
+        [$lat, $lng] = $userId !== null ? Demo::coords($userId) : [null, null];
+
+        return [$prefix.'latitude' => $lat, $prefix.'longitude' => $lng];
     }
 
     /**

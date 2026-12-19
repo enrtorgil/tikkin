@@ -41,9 +41,11 @@ class DashboardController extends Controller
 
         $maxDurationEnabled = Setting::enabled('feature_duracion_maxima');
 
-        // Roster en vivo: cada trabajador activo con su estado de hoy
-        // (en turno / jornada finalizada / sin fichar) para las pestañas de abajo.
-        $roster = $this->roster($openEntries, $maxDurationEnabled);
+        // Hoy, en vivo (en turno / en pausa / finalizado / sin fichar). Un día pasado
+        // no tiene estados en vivo: cada trabajador fichó o no, como en las tarjetas.
+        $roster = $day->isToday()
+            ? $this->roster($openEntries, $maxDurationEnabled)
+            : $this->rosterOn($day);
 
         // Geolocalización: el fichaje con ubicación más reciente DE CADA TRABAJADOR, sin
         // atarlo al día elegido arriba. Un trabajador con varias pausas ese día genera
@@ -158,6 +160,40 @@ class DashboardController extends Controller
                     ? str_pad((string) $row->clockIn->timestamp, 12, '0', STR_PAD_LEFT)
                     : mb_strtolower($row->name),
             ))
+            ->values();
+    }
+
+    /**
+     * Estado del personal en un día pasado: fichó (con sus horas) o no fichó.
+     *
+     * @return Collection<int, object>
+     */
+    private function rosterOn(Carbon $day)
+    {
+        $entries = TimeEntry::query()
+            ->whereBetween('clock_in', [$day->copy()->startOfDay(), $day->copy()->endOfDay()])
+            ->get(['id', 'user_id', 'clock_in', 'clock_out'])
+            ->groupBy('user_id');
+
+        return User::query()
+            ->where('active', true)
+            ->where('role', User::ROLE_USER)
+            ->get(['id', 'name'])
+            ->map(function (User $user) use ($entries) {
+                $own = $entries->get($user->id) ?? collect();
+
+                return (object) [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'status' => $own->isEmpty() ? 'absent' : 'done',
+                    'clockIn' => null,
+                    'segmentStart' => null,
+                    'workedBefore' => 0,
+                    'todaySeconds' => (int) $own->sum(fn (TimeEntry $entry) => $entry->durationInSeconds()),
+                    'overMax' => false,
+                ];
+            })
+            ->sortBy(fn (object $row) => ($row->status === 'absent' ? '0-' : '1-').mb_strtolower($row->name))
             ->values();
     }
 

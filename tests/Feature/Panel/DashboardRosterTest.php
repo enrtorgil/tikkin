@@ -43,6 +43,30 @@ class DashboardRosterTest extends TestCase
         $response->assertSee('data-start="'.today()->setTime(9, 35)->timestamp.'" data-base="3600"', false);
     }
 
+    /** Con un día pasado, la lista cuadra con las tarjetas en vez de enseñar el estado de hoy. */
+    public function test_a_past_day_lists_who_clocked_in_that_day(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $worked = User::factory()->worker()->create(['name' => 'Ana Trabajó']);
+        User::factory()->worker()->create(['name' => 'Bea Faltó']);
+        $day = today()->subDays(3);
+
+        TimeEntry::factory()->for($worked)->create([
+            'clock_in' => $day->copy()->setTime(8, 0),
+            'clock_out' => $day->copy()->setTime(15, 0),
+        ]);
+        TimeEntry::factory()->for($worked)->create([
+            'clock_in' => today()->setTime(8, 0),
+            'clock_out' => null,
+        ]);
+
+        $roster = $this->actingAs($admin)->get('/panel?day='.$day->toDateString())->assertOk()->viewData('roster');
+
+        $this->assertSame('done', $roster->firstWhere('name', 'Ana Trabajó')->status);
+        $this->assertSame(7 * 3600, $roster->firstWhere('name', 'Ana Trabajó')->todaySeconds);
+        $this->assertSame('absent', $roster->firstWhere('name', 'Bea Faltó')->status);
+    }
+
     public function test_max_duration_alert_counts_the_session_like_auto_close(): void
     {
         Setting::set('feature_duracion_maxima', '1');

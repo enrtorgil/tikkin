@@ -42,7 +42,7 @@ class DemoTick extends Command
 
                 if ($shift['in']->lte($now) && ! Cache::has("{$key}:in")) {
                     $busy = $worker->timeEntries()->whereNull('clock_out')->exists();
-                    [$lat, $lng] = Demo::coords();
+                    [$lat, $lng] = Demo::coords($worker->id);
 
                     $entry = $busy ? null : TimeEntry::query()->create([
                         'user_id' => $worker->id,
@@ -55,7 +55,7 @@ class DemoTick extends Command
                 }
 
                 if ($shift['out']->lte($now) && Cache::has("{$key}:in") && ! Cache::has("{$key}:out")) {
-                    [$lat, $lng] = Demo::coords();
+                    [$lat, $lng] = Demo::coords($worker->id);
 
                     TimeEntry::query()->whereNull('clock_out')->find(Cache::get("{$key}:in"))?->update([
                         'clock_out' => $shift['out'],

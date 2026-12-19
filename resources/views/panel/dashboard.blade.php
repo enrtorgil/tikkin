@@ -231,7 +231,7 @@
                             @endif
                             <span class="rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:ring-amber-500/25">{{ __('app.dashboard.status_paused') }}</span>
                         @elseif ($row->status === 'done')
-                            <span class="tabular-nums text-neutral-500 dark:text-neutral-400">{{ Duration::format($row->todaySeconds) }} {{ __('app.dashboard.today_short') }}</span>
+                            <span class="tabular-nums text-neutral-500 dark:text-neutral-400">{{ Duration::format($row->todaySeconds) }}@if ($isToday) {{ __('app.dashboard.today_short') }}@endif</span>
                             <span class="hidden rounded-md bg-neutral-100 px-2 py-0.5 text-xs text-neutral-500 dark:bg-white/5 dark:text-neutral-400 sm:inline">{{ __('app.dashboard.status_done') }}</span>
                         @else
                             <span class="rounded-md bg-red-50 px-2 py-0.5 text-xs font-medium text-red-600 ring-1 ring-inset ring-red-200 dark:bg-red-500/10 dark:text-red-400 dark:ring-red-500/25">{{ __('app.dashboard.filter_absent') }}</span>

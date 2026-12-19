@@ -307,7 +307,7 @@ class ClockController extends Controller
         $longitude = $geolocation ? ($validated['longitude'] ?? null) : null;
 
         if (Demo::enabled() && $latitude !== null) {
-            [$latitude, $longitude] = Demo::coords();
+            [$latitude, $longitude] = Demo::coords($user->id);
         }
 
         $coords = ['latitude' => $latitude, 'longitude' => $longitude];
