@@ -21,7 +21,7 @@ html.dark {
 
 .brand-check {
     width: 0;
-    height: 0.62em;
+    height: 0.6em;
     margin-left: 0;
     overflow: visible;
     transition: width 0.3s ease, margin-left 0.3s ease;
@@ -34,8 +34,8 @@ html.dark {
 }
 
 .brand:hover .brand-check {
-    width: 0.62em;
-    margin-left: 0.22em;
+    width: 0.78em;
+    margin-left: 0.32em;
 }
 
 .brand:hover .brand-check path {
