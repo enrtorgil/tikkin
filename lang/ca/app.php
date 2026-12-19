@@ -444,6 +444,13 @@ return [
         'auto_close_reason' => 'Tancament automàtic del torn (va superar l’hora de tancament o la durada màxima). Revisa-ho i sol·licita una correcció si no és correcte.',
     ],
 
+    'demo' => [
+        'banner' => 'Demo: les dades es reinicien cada nit.',
+        'access_title' => 'Accés a la demo',
+        'access_hint' => 'Entra amb un clic amb qualsevol dels perfils.',
+        'locked' => 'A la demo no es poden canviar els comptes d’accés.',
+    ],
+
     'impersonation' => [
         'view_as' => 'Mostra com a…',
         'subtitle' => 'Entra al compte d’un administrador o treballador per veure exactament el que veu.',

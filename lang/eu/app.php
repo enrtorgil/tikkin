@@ -444,6 +444,13 @@ return [
         'auto_close_reason' => 'Txandaren ixte automatikoa (ixte-ordua edo gehienezko iraupena gainditu du). Berrikusi eta eskatu zuzenketa bat zuzena ez bada.',
     ],
 
+    'demo' => [
+        'banner' => 'Demoa: datuak gauero berrezartzen dira.',
+        'access_title' => 'Demoaren sarbidea',
+        'access_hint' => 'Sartu klik batekin edozein profilekin.',
+        'locked' => 'Demoan ezin dira sarbide-kontuak aldatu.',
+    ],
+
     'impersonation' => [
         'view_as' => 'Ikusi honela…',
         'subtitle' => 'Sartu administratzaile edo langile baten kontuan, hark ikusten duena zehazki ikusteko.',

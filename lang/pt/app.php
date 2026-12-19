@@ -444,6 +444,13 @@ return [
         'auto_close_reason' => 'Fecho automático do turno (ultrapassou a hora de fecho ou a duração máxima). Verifique e peça correção se não estiver correto.',
     ],
 
+    'demo' => [
+        'banner' => 'Demo: os dados são repostos todas as noites.',
+        'access_title' => 'Acesso à demo',
+        'access_hint' => 'Entre com um clique com qualquer um dos perfis.',
+        'locked' => 'Na demo não é possível alterar as contas de acesso.',
+    ],
+
     'impersonation' => [
         'view_as' => 'Ver como…',
         'subtitle' => 'Entre na conta de um administrador ou trabalhador para ver exatamente o que ele vê.',

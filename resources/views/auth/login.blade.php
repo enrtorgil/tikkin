@@ -36,6 +36,8 @@
 
 <body class="min-h-screen bg-brand-100 text-neutral-800 antialiased dark:bg-neutral-950 dark:text-neutral-100">
 
+@include('partials.demo-banner')
+
 {{-- Fondo dividido solo en escritorio; en móvil se ve el body --}}
 <div class="fixed inset-0 hidden lg:block" aria-hidden="true">
     <div class="absolute inset-y-0 left-0 w-1/2 bg-brand-100 dark:bg-neutral-950"></div>
@@ -201,6 +203,33 @@
                         </form>
                     </div>
                 </div>
+
+                @if (\App\Support\Demo::enabled())
+                    @php($demoButton = 'w-full rounded-lg px-3 py-2 text-sm font-semibold text-brand-700 ring-1 ring-inset ring-neutral-300 transition hover:bg-neutral-50 dark:text-brand-300 dark:ring-neutral-700 dark:hover:bg-white/5')
+                    <div class="mt-6 border-t border-neutral-100 pt-5 dark:border-white/5">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">{{ __('app.demo.access_title') }}</p>
+                        <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{{ __('app.demo.access_hint') }}</p>
+                        <div class="mt-3 grid grid-cols-3 gap-2">
+                            <form method="POST" action="{{ route('worker.login.attempt') }}">
+                                @csrf
+                                <input type="hidden" name="nif" value="{{ \App\Support\Demo::WORKER_NIF }}">
+                                <input type="hidden" name="pin" value="{{ \App\Support\Demo::WORKER_PIN }}">
+                                <button type="submit" class="{{ $demoButton }}">{{ __('app.users.roles.user') }}</button>
+                            </form>
+                            @foreach ([
+                                'admin' => [\Database\Seeders\AdminSeeder::ADMIN_EMAIL, \Database\Seeders\AdminSeeder::ADMIN_PASSWORD],
+                                'superadmin' => [\Database\Seeders\AdminSeeder::SUPERADMIN_EMAIL, \Database\Seeders\AdminSeeder::SUPERADMIN_PASSWORD],
+                            ] as $role => [$email, $password])
+                                <form method="POST" action="{{ route('login.attempt') }}">
+                                    @csrf
+                                    <input type="hidden" name="email" value="{{ $email }}">
+                                    <input type="hidden" name="password" value="{{ $password }}">
+                                    <button type="submit" class="{{ $demoButton }}">{{ __('app.users.roles.'.$role) }}</button>
+                                </form>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </div>
         </div>
     </div>

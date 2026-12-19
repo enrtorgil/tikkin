@@ -7,6 +7,7 @@
       $size     string  — tamaño del avatar (def. 'size-20').
       $textSize string  — tamaño de las iniciales (def. 'text-2xl').
 --}}
+@unless (\App\Support\Demo::enabled())
 @php($initials = collect(explode(' ', trim($name)))->filter()->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->take(2)->implode(''))
 @php($vertical = $vertical ?? false)
 @php($size = $size ?? 'size-20')
@@ -40,3 +41,4 @@
         <p class="text-xs text-neutral-500 dark:text-neutral-400">{{ __('app.profile.photo_hint') }}</p>
     </div>
 </div>
+@endunless

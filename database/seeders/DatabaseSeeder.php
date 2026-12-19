@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
             SettingsSeeder::class,
         ]);
 
-        if (app()->environment('local')) {
+        if (app()->environment('local') || config('app.demo')) {
             $this->call(DemoSeeder::class);
         }
     }

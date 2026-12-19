@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Demo;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -74,7 +75,7 @@ class AccessLog extends Model
             'identifier' => $identifier,
             'event' => $event,
             'target_user_id' => $targetUserId,
-            'ip' => request()?->ip(),
+            'ip' => Demo::enabled() ? null : request()?->ip(),
             'user_agent' => request()?->userAgent(),
         ]);
     }

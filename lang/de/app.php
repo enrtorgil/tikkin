@@ -444,6 +444,13 @@ return [
         'auto_close_reason' => 'Automatischer Schichtabschluss (Abschlusszeit oder Höchstdauer überschritten). Prüfen Sie das und beantragen Sie eine Korrektur, falls es nicht stimmt.',
     ],
 
+    'demo' => [
+        'banner' => 'Demo: Die Daten werden jede Nacht zurückgesetzt.',
+        'access_title' => 'Demo-Zugang',
+        'access_hint' => 'Mit einem Klick mit einem der Profile anmelden.',
+        'locked' => 'Die Zugangskonten der Demo können nicht geändert werden.',
+    ],
+
     'impersonation' => [
         'view_as' => 'Ansehen als…',
         'subtitle' => 'Steigen Sie in das Konto einer Administratorin, eines Administrators oder eines Mitarbeiters ein, um genau das zu sehen, was diese Person sieht.',

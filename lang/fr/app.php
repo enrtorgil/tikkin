@@ -444,6 +444,13 @@ return [
         'auto_close_reason' => 'Fermeture automatique du poste (heure de fermeture ou durée maximale dépassée). Vérifiez-le et demandez une correction si ce n’est pas correct.',
     ],
 
+    'demo' => [
+        'banner' => 'Démo : les données sont réinitialisées chaque nuit.',
+        'access_title' => 'Accès à la démo',
+        'access_hint' => 'Connectez-vous en un clic avec l’un des profils.',
+        'locked' => 'Les comptes d’accès de la démo ne peuvent pas être modifiés.',
+    ],
+
     'impersonation' => [
         'view_as' => 'Voir en tant que…',
         'subtitle' => 'Entrez dans le compte d’un administrateur ou d’un salarié pour voir exactement ce qu’il voit.',

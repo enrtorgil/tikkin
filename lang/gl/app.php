@@ -444,6 +444,13 @@ return [
         'auto_close_reason' => 'Peche automático da quenda (superou a hora de peche ou a duración máxima). Revísao e solicita unha corrección se non é correcto.',
     ],
 
+    'demo' => [
+        'banner' => 'Demo: os datos reinícianse cada noite.',
+        'access_title' => 'Acceso á demo',
+        'access_hint' => 'Entra cun clic con calquera dos perfís.',
+        'locked' => 'Na demo non se poden cambiar as contas de acceso.',
+    ],
+
     'impersonation' => [
         'view_as' => 'Ver como…',
         'subtitle' => 'Entra na conta dun administrador ou traballador para ver exactamente o que ve.',

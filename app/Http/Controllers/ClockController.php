@@ -7,6 +7,7 @@ use App\Models\Setting;
 use App\Models\TimeEntry;
 use App\Models\TimeEntryIncident;
 use App\Support\AbsenceCalendar;
+use App\Support\Demo;
 use App\Support\HoursBalance;
 use App\Support\Impersonation;
 use App\Support\WorkerReport;
@@ -304,6 +305,10 @@ class ClockController extends Controller
         $geolocation = Setting::enabled('feature_geolocalizacion');
         $latitude = $geolocation ? ($validated['latitude'] ?? null) : null;
         $longitude = $geolocation ? ($validated['longitude'] ?? null) : null;
+
+        if (Demo::enabled() && $latitude !== null) {
+            [$latitude, $longitude] = Demo::coords();
+        }
 
         $coords = ['latitude' => $latitude, 'longitude' => $longitude];
         $exitCoords = ['clock_out_latitude' => $latitude, 'clock_out_longitude' => $longitude];

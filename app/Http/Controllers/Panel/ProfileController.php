@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Panel;
 
 use App\Http\Controllers\Controller;
 use App\Support\Avatar;
+use App\Support\Demo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -28,6 +29,10 @@ class ProfileController extends Controller
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
             'current_password' => ['nullable', 'required_with:password', 'current_password'],
         ]);
+
+        if (Demo::protects($user) && ($validated['email'] !== $user->email || filled($validated['password'] ?? null))) {
+            return back()->withInput()->withErrors(['email' => __('app.demo.locked')]);
+        }
 
         $user->fill([
             'name' => $validated['name'],

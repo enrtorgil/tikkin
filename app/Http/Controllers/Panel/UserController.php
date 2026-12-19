@@ -10,6 +10,7 @@ use App\Models\Absence;
 use App\Models\HoursAdjustment;
 use App\Models\User;
 use App\Support\Avatar;
+use App\Support\Demo;
 use App\Support\HoursBalance;
 use App\Support\Impersonation;
 use Illuminate\Http\JsonResponse;
@@ -176,6 +177,10 @@ class UserController extends Controller
     {
         $this->ensureCanManage($user);
 
+        if (Demo::protects($user)) {
+            return back()->withInput()->withErrors(['name' => __('app.demo.locked')]);
+        }
+
         $data = $request->validated();
         $data['active'] = $request->boolean('active');
         unset($data['avatar'], $data['remove_avatar'], $data['work_pattern']);
@@ -208,6 +213,10 @@ class UserController extends Controller
     public function toggleActive(Request $request, User $user): RedirectResponse
     {
         $this->ensureCanManage($user);
+
+        if (Demo::protects($user)) {
+            return back()->withErrors(['active' => __('app.demo.locked')]);
+        }
 
         if ($user->is($request->user())) {
             return back()->withErrors(['active' => __('app.users.cannot_deactivate_self')]);

@@ -29,6 +29,7 @@
 
 <body class="min-h-screen bg-neutral-100 text-neutral-800 antialiased dark:bg-neutral-950 dark:text-neutral-200">
 
+@include('partials.demo-banner')
 @include('partials.impersonation-banner')
 
 @auth

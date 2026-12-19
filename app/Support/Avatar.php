@@ -14,7 +14,7 @@ class Avatar
      */
     public static function apply(User $user, ?UploadedFile $file, bool $remove = false): void
     {
-        if (! $file && ! $remove) {
+        if ((! $file && ! $remove) || Demo::enabled()) {
             return;
         }
 

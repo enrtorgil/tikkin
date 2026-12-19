@@ -4,19 +4,20 @@ namespace Database\Seeders;
 
 use App\Models\Absence;
 use App\Models\HoursAdjustment;
+use App\Models\Setting;
 use App\Models\TimeEntry;
 use App\Models\User;
+use App\Support\Demo;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 
 /**
- * Datos de demostración para desarrollo: una plantilla de trabajadores con
- * histórico realista de TODO el año en curso (jornadas ≈ contrato, saltando
- * festivos/vacaciones/bajas), turnos abiertos ahora mismo, alguno que supera su
- * duración máxima y actividad de hoy para comparar en el panel. El histórico anual
- * hace que la bolsa de horas y los informes cuadren (saldo ≈ 0 ± sesgo por trabajador).
+ * Datos de demostración: una plantilla de trabajadores con histórico realista de
+ * los últimos 12 meses (jornadas ≈ contrato, saltando festivos/vacaciones/bajas)
+ * para que la bolsa de horas y los informes cuadren. En local siembra también la
+ * actividad de hoy; en la demo pública la va creando `demo:tick` a lo largo del día.
  *
- * Solo se ejecuta en local. Idempotente: los trabajadores se identifican por NIF.
+ * Solo en local o con APP_DEMO. Idempotente: los trabajadores se identifican por NIF.
  */
 class DemoSeeder extends Seeder
 {
@@ -28,11 +29,6 @@ class DemoSeeder extends Seeder
         'Alba Sanchís', 'Iván Prieto', 'Marta Delgado', 'Sergio Campos',
         'Noelia Ferrer', 'Álvaro Ríos',
     ];
-
-    /** Coordenadas de referencia (área de Valencia) para la geolocalización de demo. */
-    private const LAT = 39.4699;
-
-    private const LNG = -0.3763;
 
     public function run(): void
     {
@@ -56,7 +52,7 @@ class DemoSeeder extends Seeder
 
         foreach (self::NAMES as $i => $name) {
             $workers->push(User::query()->updateOrCreate(
-                ['nif' => $this->nif(20_000_001 + $i)],
+                ['nif' => Demo::nif(20_000_001 + $i)],
                 $this->contractFor($i) + [
                     'name' => $name,
                     'pin' => '1234',
@@ -70,11 +66,11 @@ class DemoSeeder extends Seeder
 
         // Un par de trabajadores inactivos (histórico conservado, no fichan).
         User::query()->updateOrCreate(
-            ['nif' => $this->nif(20_000_901)],
+            ['nif' => Demo::nif(20_000_901)],
             ['name' => 'Cristina Bravo', 'pin' => '1234', 'role' => User::ROLE_USER, 'active' => false],
         );
         User::query()->updateOrCreate(
-            ['nif' => $this->nif(20_000_902)],
+            ['nif' => Demo::nif(20_000_902)],
             ['name' => 'Óscar Peña', 'pin' => '1234', 'role' => User::ROLE_USER, 'active' => false],
         );
 
@@ -85,8 +81,35 @@ class DemoSeeder extends Seeder
         // festivos/vacaciones/bajas), así trabajado ≈ objetivo y el saldo cuadra.
         $fullDayAbsences = $this->seedAbsences($workers);
         $this->seedHistory($workers, $fullDayAbsences);
-        $this->seedToday($workers);
         $this->seedAdjustments($workers);
+
+        if (Demo::enabled()) {
+            $this->seedCompany();
+        } else {
+            $this->seedToday($workers);
+        }
+    }
+
+    /** Primer día del histórico: el mismo día de hace 12 meses, desde principio de mes. */
+    private function windowStart(): Carbon
+    {
+        return today()->subMonths(12)->startOfMonth();
+    }
+
+    /** La fecha más reciente ya pasada con ese mes y día (para los ejemplos con fecha fija). */
+    private function lastPast(string $monthDay): string
+    {
+        $date = Carbon::parse(today()->year.'-'.$monthDay);
+
+        return ($date->isFuture() ? $date->subYear() : $date)->toDateString();
+    }
+
+    /** Ficha de empresa inventada, para que los informes de la demo salgan completos. */
+    private function seedCompany(): void
+    {
+        Setting::set('company_name', 'Empresa Demo S.L.');
+        Setting::set('company_cif', 'B00000000');
+        Setting::set('company_address', 'Calle Mayor 1, 46001 Valencia');
     }
 
     /**
@@ -101,12 +124,10 @@ class DemoSeeder extends Seeder
         $ids = $workers->pluck('id');
         HoursAdjustment::query()->whereIn('user_id', $ids)->delete();
 
-        $year = now()->year;
-
         // «Worker» (superávit): se le pagan 4 h de la bolsa.
         HoursAdjustment::query()->create([
             'user_id' => $workers->first()->id,
-            'date' => "$year-06-30",
+            'date' => $this->lastPast('06-30'),
             'hours' => -4,
             'kind' => HoursAdjustment::KIND_PAID,
             'reason' => 'Compensación pagada en nómina de junio',
@@ -116,7 +137,7 @@ class DemoSeeder extends Seeder
         if ($workers->count() > 3) {
             HoursAdjustment::query()->create([
                 'user_id' => $workers->get(3)->id,
-                'date' => "$year-05-15",
+                'date' => $this->lastPast('05-15'),
                 'hours' => 2.5,
                 'kind' => HoursAdjustment::KIND_MANUAL,
                 'reason' => 'Ajuste por fichajes no registrados en la mudanza de oficina',
@@ -125,7 +146,7 @@ class DemoSeeder extends Seeder
     }
 
     /**
-     * Ausencias de demo del año en curso: festivos (nacionales/regional) para toda
+     * Ausencias de demo de cada año que toca el histórico: festivos (nacionales/regional) para toda
      * la plantilla y vacaciones (personales o de empresa) por trabajador, con sus
      * subtipos, para que el calendario de vacaciones tenga contenido.
      *
@@ -140,54 +161,56 @@ class DemoSeeder extends Seeder
         $workers = $workers->values();
         Absence::query()->whereIn('user_id', $workers->pluck('id'))->delete();
 
-        $year = now()->year;
         $now = now();
+        $start = $this->windowStart()->toDateString();
         $fullDay = [];
-
-        // Festivos que aplican a todos (una fila por trabajador, como el fan-out real).
-        $holidays = [
-            [Absence::SUBTYPE_NATIONAL, "$year-01-01"],
-            [Absence::SUBTYPE_NATIONAL, "$year-01-06"],
-            [Absence::SUBTYPE_NATIONAL, "$year-05-01"],
-            [Absence::SUBTYPE_NATIONAL, "$year-08-15"],
-            [Absence::SUBTYPE_NATIONAL, "$year-10-12"],
-            [Absence::SUBTYPE_NATIONAL, "$year-12-06"],
-            [Absence::SUBTYPE_NATIONAL, "$year-12-25"],
-            [Absence::SUBTYPE_REGIONAL, "$year-10-09"],
-        ];
-
         $rows = [];
 
-        foreach ($workers as $i => $worker) {
-            foreach ($holidays as [$subtype, $date]) {
-                $rows[] = $this->absenceRow($worker->id, Absence::TYPE_HOLIDAY, $subtype, $date, $date, $now);
-                $fullDay[$worker->id][] = ['from' => $date, 'to' => $date];
+        $add = function (int $userId, string $type, ?string $subtype, string $from, string $to) use (&$rows, &$fullDay, $start, $now) {
+            if ($to < $start) {
+                return;
             }
 
-            // Vacaciones: personales (verano) para unos, de empresa (Navidad) para otros.
-            if ($i % 3 === 0) {
-                $rows[] = $this->absenceRow($worker->id, Absence::TYPE_VACATION, Absence::SUBTYPE_PERSONAL, "$year-08-03", "$year-08-14", $now);
-                $fullDay[$worker->id][] = ['from' => "$year-08-03", 'to' => "$year-08-14"];
-            } elseif ($i % 3 === 1) {
-                $rows[] = $this->absenceRow($worker->id, Absence::TYPE_VACATION, Absence::SUBTYPE_COMPANY, "$year-12-26", "$year-12-31", $now);
-                $fullDay[$worker->id][] = ['from' => "$year-12-26", 'to' => "$year-12-31"];
-            }
+            $rows[] = $this->absenceRow($userId, $type, $subtype, $from, $to, $now);
+            $fullDay[$userId][] = ['from' => $from, 'to' => $to];
+        };
 
-            // Alguna ausencia (baja de varios días o permiso de una hora suelta).
-            if ($i % 4 === 2) {
-                $rows[] = $this->absenceRow($worker->id, Absence::TYPE_LEAVE, Absence::SUBTYPE_SICK, "$year-03-09", "$year-03-13", $now);
-                $fullDay[$worker->id][] = ['from' => "$year-03-09", 'to' => "$year-03-13"];
-            } elseif ($i % 4 === 3) {
-                // Permiso de un día completo (p. ej. mudanza): no ficha ese día.
-                $rows[] = $this->absenceRow($worker->id, Absence::TYPE_LEAVE, Absence::SUBTYPE_PERMIT, "$year-06-15", "$year-06-15", $now);
-                $fullDay[$worker->id][] = ['from' => "$year-06-15", 'to' => "$year-06-15"];
-            }
+        foreach (range((int) substr($start, 0, 4), today()->year) as $year) {
+            // Festivos que aplican a todos (una fila por trabajador, como el fan-out real).
+            $holidays = [
+                [Absence::SUBTYPE_NATIONAL, "$year-01-01"],
+                [Absence::SUBTYPE_NATIONAL, "$year-01-06"],
+                [Absence::SUBTYPE_NATIONAL, "$year-05-01"],
+                [Absence::SUBTYPE_NATIONAL, "$year-08-15"],
+                [Absence::SUBTYPE_NATIONAL, "$year-10-12"],
+                [Absence::SUBTYPE_NATIONAL, "$year-12-06"],
+                [Absence::SUBTYPE_NATIONAL, "$year-12-25"],
+                [Absence::SUBTYPE_REGIONAL, "$year-10-09"],
+            ];
 
-            // «Worker» (superávit): libranza a cuenta de la bolsa. No ficha ese día y
-            // su ajuste time_off enlazado lo genera seedAdjustments (Compensation::sync).
-            if ($i === 0) {
-                $rows[] = $this->absenceRow($worker->id, Absence::TYPE_LEAVE, Absence::SUBTYPE_COMPENSATION, "$year-06-23", "$year-06-23", $now);
-                $fullDay[$worker->id][] = ['from' => "$year-06-23", 'to' => "$year-06-23"];
+            foreach ($workers as $i => $worker) {
+                foreach ($holidays as [$subtype, $date]) {
+                    $add($worker->id, Absence::TYPE_HOLIDAY, $subtype, $date, $date);
+                }
+
+                // Vacaciones: personales (verano) para unos, de empresa (Navidad) para otros.
+                if ($i % 3 === 0) {
+                    $add($worker->id, Absence::TYPE_VACATION, Absence::SUBTYPE_PERSONAL, "$year-08-03", "$year-08-14");
+                } elseif ($i % 3 === 1) {
+                    $add($worker->id, Absence::TYPE_VACATION, Absence::SUBTYPE_COMPANY, "$year-12-26", "$year-12-31");
+                }
+
+                // Alguna ausencia: una baja de varios días o un permiso de un día completo.
+                if ($i % 4 === 2) {
+                    $add($worker->id, Absence::TYPE_LEAVE, Absence::SUBTYPE_SICK, "$year-03-09", "$year-03-13");
+                } elseif ($i % 4 === 3) {
+                    $add($worker->id, Absence::TYPE_LEAVE, Absence::SUBTYPE_PERMIT, "$year-06-15", "$year-06-15");
+                }
+
+                // «Worker» (superávit): libranza a cuenta de la bolsa.
+                if ($i === 0) {
+                    $add($worker->id, Absence::TYPE_LEAVE, Absence::SUBTYPE_COMPENSATION, "$year-06-23", "$year-06-23");
+                }
             }
         }
 
@@ -199,7 +222,7 @@ class DemoSeeder extends Seeder
     }
 
     /**
-     * Histórico de TODO el año en curso (1-ene → ayer): cada día que le toca trabajar
+     * Histórico de los últimos 12 meses (hasta ayer): cada día que le toca trabajar
      * SEGÚN SU PATRÓN y que no sea festivo/vacaciones/baja, una jornada ≈ contrato
      * diario (partida con pausa, o continua si es a tiempo parcial), con ruido y un
      * pequeño sesgo por trabajador para que la bolsa muestre superávit/déficit realistas.
@@ -210,7 +233,7 @@ class DemoSeeder extends Seeder
     private function seedHistory($workers, array $fullDayAbsences): void
     {
         $rows = [];
-        $start = Carbon::create(now()->year, 1, 1);
+        $start = $this->windowStart();
         $end = today()->subDay();
 
         foreach ($workers->values() as $i => $worker) {
@@ -338,16 +361,16 @@ class DemoSeeder extends Seeder
                 TimeEntry::query()->create([
                     'user_id' => $worker->id,
                     'clock_in' => now()->copy()->subHours(mt_rand(11, 14)),
-                    'latitude' => self::LAT + mt_rand(-40, 40) / 1000,
-                    'longitude' => self::LNG + mt_rand(-40, 40) / 1000,
+                    'latitude' => Demo::LAT + mt_rand(-40, 40) / 1000,
+                    'longitude' => Demo::LNG + mt_rand(-40, 40) / 1000,
                 ]);
             } elseif ($i < 9) {
                 // Turno abierto normal iniciado esta mañana.
                 TimeEntry::query()->create([
                     'user_id' => $worker->id,
                     'clock_in' => now()->copy()->subMinutes(mt_rand(45, 240)),
-                    'latitude' => self::LAT + mt_rand(-40, 40) / 1000,
-                    'longitude' => self::LNG + mt_rand(-40, 40) / 1000,
+                    'latitude' => Demo::LAT + mt_rand(-40, 40) / 1000,
+                    'longitude' => Demo::LNG + mt_rand(-40, 40) / 1000,
                 ]);
             } elseif ($i < 15) {
                 // Jornada de hoy ya cerrada: la mitad en pausa (reanudará), la mitad finalizada.
@@ -368,19 +391,19 @@ class DemoSeeder extends Seeder
      */
     private function row(int $userId, Carbon $in, Carbon $out, string $endReason): array
     {
-        // Solo se geolocaliza el mes en curso: es el rango por defecto del mapa, y
-        // sembrar el año entero lo llenaría de puntos sin aportar nada a la demo.
-        $located = $in->gte(now()->startOfMonth());
+        // Solo se geolocalizan los últimos 30 días: sembrar el año entero llenaría el
+        // mapa de puntos sin aportar nada a la demo.
+        $located = $in->gte(today()->subDays(30));
 
         return [
             'user_id' => $userId,
             'clock_in' => $in,
             'clock_out' => $out,
             'end_reason' => $endReason,
-            'latitude' => $located ? self::LAT + mt_rand(-40, 40) / 1000 : null,
-            'longitude' => $located ? self::LNG + mt_rand(-40, 40) / 1000 : null,
-            'clock_out_latitude' => $located ? self::LAT + mt_rand(-40, 40) / 1000 : null,
-            'clock_out_longitude' => $located ? self::LNG + mt_rand(-40, 40) / 1000 : null,
+            'latitude' => $located ? Demo::LAT + mt_rand(-40, 40) / 1000 : null,
+            'longitude' => $located ? Demo::LNG + mt_rand(-40, 40) / 1000 : null,
+            'clock_out_latitude' => $located ? Demo::LAT + mt_rand(-40, 40) / 1000 : null,
+            'clock_out_longitude' => $located ? Demo::LNG + mt_rand(-40, 40) / 1000 : null,
             'created_at' => $out,
             'updated_at' => $out,
         ];
@@ -402,11 +425,5 @@ class DemoSeeder extends Seeder
             'created_at' => $now,
             'updated_at' => $now,
         ];
-    }
-
-    /** NIF válido: 8 dígitos + letra de control. */
-    private function nif(int $number): string
-    {
-        return sprintf('%08d%s', $number % 100_000_000, 'TRWAGMYFPDXBNJZSQVHLCKE'[$number % 23]);
     }
 }

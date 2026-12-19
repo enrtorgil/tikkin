@@ -17,6 +17,7 @@
 </head>
 <body class="min-h-screen bg-neutral-100 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
 
+@include('partials.demo-banner')
 @include('partials.impersonation-banner')
 
 <main class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 py-5 lg:max-w-4xl">

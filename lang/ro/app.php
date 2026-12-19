@@ -444,6 +444,13 @@ return [
         'auto_close_reason' => 'Închidere automată a turei (a depășit ora de închidere sau durata maximă). Verific-o și cere o corectare dacă nu este corectă.',
     ],
 
+    'demo' => [
+        'banner' => 'Demo: datele se resetează în fiecare noapte.',
+        'access_title' => 'Acces demo',
+        'access_hint' => 'Intră cu un clic cu oricare dintre profiluri.',
+        'locked' => 'În demo, conturile de acces nu pot fi modificate.',
+    ],
+
     'impersonation' => [
         'view_as' => 'Vezi ca…',
         'subtitle' => 'Intră în contul unui administrator sau angajat ca să vezi exact ce vede el.',

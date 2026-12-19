@@ -444,6 +444,13 @@ return [
         'auto_close_reason' => 'Shift closed automatically (exceeded the closing time or the maximum duration). Review it and request a correction if it is wrong.',
     ],
 
+    'demo' => [
+        'banner' => 'Demo: data resets every night.',
+        'access_title' => 'Demo access',
+        'access_hint' => 'Sign in with one click as any of the roles.',
+        'locked' => 'The demo sign-in accounts cannot be changed.',
+    ],
+
     'impersonation' => [
         'view_as' => 'View as…',
         'subtitle' => 'Step into an administrator or worker account to see exactly what they see.',
