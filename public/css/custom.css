@@ -824,6 +824,26 @@ table.dataTable tbody tr.row-resolved>td {
     isolation: isolate;
 }
 
+.geo-card {
+    isolation: isolate;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
+}
+
+.geo-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--color-neutral-200);
+    pointer-events: none;
+}
+
+.dark .geo-card::after {
+    box-shadow: inset 0 0 0 1px var(--color-neutral-800);
+}
+
 .marker-cluster span {
     color: #171717;
 }

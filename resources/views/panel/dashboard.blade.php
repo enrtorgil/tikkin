@@ -126,7 +126,7 @@
                         @php($secs = $geo->durationInSeconds())
                         @php($max = $maxDurationEnabled ? $geo->user->effectiveMaxShiftDuration() : null)
                         @php($pct = $max ? max(4, min(100, (int) round($secs / ($max * 60) * 100))) : null)
-                        <article class="relative h-44 w-64 shrink-0 select-none overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900">
+                        <article class="geo-card relative h-44 w-64 shrink-0 select-none overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-900">
                             <div data-map data-lat="{{ $geo->latitude }}" data-lng="{{ $geo->longitude }}" class="absolute inset-0 z-0"></div>
                             <div class="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-neutral-950/90 via-neutral-950/25 to-transparent"></div>
                             @if ($geo->isOpen())
