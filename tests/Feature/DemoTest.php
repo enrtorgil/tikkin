@@ -5,8 +5,10 @@ namespace Tests\Feature;
 use App\Models\TimeEntry;
 use App\Models\User;
 use App\Support\Demo;
+use Database\Seeders\AdminSeeder;
 use Database\Seeders\SettingsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
 class DemoTest extends TestCase
@@ -51,6 +53,16 @@ class DemoTest extends TestCase
         TimeEntry::query()->first()->delete();
         $this->artisan('demo:tick')->assertSuccessful();
         $this->assertSame($planned - 1, TimeEntry::query()->count());
+    }
+
+    /** Fuera de local las contraseñas serían aleatorias, y los botones del login no entrarían. */
+    public function test_the_demo_seeds_the_public_admin_credentials(): void
+    {
+        config(['app.demo' => true]);
+        $this->seed(AdminSeeder::class);
+
+        $this->assertTrue(Auth::validate(['email' => AdminSeeder::ADMIN_EMAIL, 'password' => AdminSeeder::ADMIN_PASSWORD]));
+        $this->assertTrue(Auth::validate(['email' => AdminSeeder::SUPERADMIN_EMAIL, 'password' => AdminSeeder::SUPERADMIN_PASSWORD]));
     }
 
     public function test_the_demo_sign_in_accounts_cannot_be_changed(): void

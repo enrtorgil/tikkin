@@ -3,12 +3,13 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Support\Demo;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
 class AdminSeeder extends Seeder
 {
-    /** Credenciales de desarrollo. En cualquier otro entorno vienen del `.env`. */
+    /** Credenciales de desarrollo y de la demo pública. En cualquier otro entorno vienen del `.env`. */
     public const SUPERADMIN_EMAIL = 'superadmin@test.es';
 
     public const SUPERADMIN_PASSWORD = 'superadmin1234';
@@ -19,7 +20,7 @@ class AdminSeeder extends Seeder
 
     public function run(): void
     {
-        $local = app()->environment('local');
+        $local = app()->environment('local') || Demo::enabled();
 
         $this->ensure(
             'Superadmin',
