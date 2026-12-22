@@ -35,6 +35,14 @@ Employee time clock for companies. Staff clock in and out with one tap from any 
 - Mobile first, with light and dark themes
 - 6 languages: Spanish, English, French, German, Portuguese and Italian
 
+## Support
+
+If Tikkin is useful to you, you can support its development on **[GitHub Sponsors](https://github.com/sponsors/enrtorgil)**.
+
+## License
+
+Released under the [GNU Affero General Public License v3.0](LICENSE). You can use, study and change it; if you share a modified version, or run one for others over a network, its source code has to be published under the same license.
+
 ---
 
 <div align="center">
