@@ -7,13 +7,17 @@
       $size     string  — tamaño del avatar (def. 'size-20').
       $textSize string  — tamaño de las iniciales (def. 'text-2xl').
 --}}
-@unless (\App\Support\Demo::enabled())
+@php($editable = ! \App\Support\Demo::enabled())
 @php($initials = collect(explode(' ', trim($name)))->filter()->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->take(2)->implode(''))
 @php($vertical = $vertical ?? false)
 @php($size = $size ?? 'size-20')
 @php($textSize = $textSize ?? 'text-2xl')
 @php($inputId = 'avatar-'.\Illuminate\Support\Str::random(6))
 <div class="{{ $vertical ? 'flex flex-col items-center gap-8 text-center' : 'flex items-center gap-5' }}" data-avatar-uploader>
+    @unless ($editable)
+        <img src="{{ $url }}" alt="{{ $name }}" class="{{ $size }} shrink-0 rounded-full object-cover {{ $url ? '' : 'hidden' }}">
+        <span class="{{ $size }} grid shrink-0 place-items-center rounded-full bg-brand-500/15 {{ $textSize }} font-semibold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300 {{ $url ? 'hidden' : '' }}">{{ $initials }}</span>
+    @else
     <label for="{{ $inputId }}" title="{{ __('app.profile.change_photo') }}" class="group relative block shrink-0 cursor-pointer">
         <img data-avatar-preview src="{{ $url }}" alt="{{ $name }}" class="{{ $size }} rounded-full object-cover {{ $url ? '' : 'hidden' }}">
         <span data-avatar-fallback class="{{ $size }} grid place-items-center rounded-full bg-brand-500/15 {{ $textSize }} font-semibold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300 {{ $url ? 'hidden' : '' }}">{{ $initials }}</span>
@@ -40,5 +44,5 @@
         </div>
         <p class="text-xs text-neutral-500 dark:text-neutral-400">{{ __('app.profile.photo_hint') }}</p>
     </div>
+    @endunless
 </div>
-@endunless
