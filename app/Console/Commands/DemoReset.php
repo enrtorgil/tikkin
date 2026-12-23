@@ -21,9 +21,9 @@ class DemoReset extends Command
             return self::FAILURE;
         }
 
+        Storage::disk('public')->deleteDirectory('avatars');
         $this->call('migrate:fresh', ['--seed' => true, '--force' => true]);
         Cache::flush();
-        Storage::disk('public')->deleteDirectory('avatars');
         $this->call('demo:tick');
 
         return self::SUCCESS;

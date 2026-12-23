@@ -11,6 +11,8 @@ use App\Models\User;
 use App\Support\Demo;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /** Plantilla con 12 meses de historial. En la demo pública, el día de hoy lo crea `demo:tick`. */
 class DemoSeeder extends Seeder
@@ -68,6 +70,8 @@ class DemoSeeder extends Seeder
             ['name' => 'Óscar Peña', 'pin' => '1234', 'role' => User::ROLE_USER, 'active' => false],
         );
 
+        $this->seedPhotos($workers);
+
         // Empezamos de cero con los fichajes de la plantilla de demo.
         TimeEntry::query()->whereIn('user_id', $workers->pluck('id'))->delete();
 
@@ -82,6 +86,26 @@ class DemoSeeder extends Seeder
             $this->seedCompany();
         } else {
             $this->seedToday($workers);
+        }
+    }
+
+    /**
+     * Retratos de stock en resources/sample, por nombre de pila (licencia de Unsplash).
+     *
+     * @param  Collection<int, User>  $workers
+     */
+    private function seedPhotos($workers): void
+    {
+        foreach ($workers as $worker) {
+            $name = Str::slug(Str::before($worker->name, ' '));
+            $file = resource_path("sample/{$name}.webp");
+
+            if (! is_file($file)) {
+                continue;
+            }
+
+            Storage::disk('public')->put("avatars/{$name}.webp", (string) file_get_contents($file));
+            $worker->update(['avatar_path' => "avatars/{$name}.webp"]);
         }
     }
 
